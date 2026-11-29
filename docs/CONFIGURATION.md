@@ -1,0 +1,94 @@
+# Configuration guide
+
+Press **OK** on the remote (or MENU) on the dashboard → **Settings**. Navigation:
+UP/DOWN move, RIGHT enters a category, LEFT/RIGHT adjust values on rows marked ‹ ›, OK opens
+lists, time pickers and text input, BACK returns to the category list / closes.
+Changes apply immediately and are saved automatically.
+
+## Location
+- **Choose a city**: presets for the UAE, GCC and major cities worldwide (sets coordinates,
+  time zone and a common local calculation method).
+- **Latitude / Longitude**: enter exact coordinates (e.g. of your masjid). Validated ranges.
+- **Time zone**: an IANA zone (default *Asia/Dubai*) or **Use the device time zone**.
+
+## Prayer times
+- **Calculation method**: UAE (Dubai) 18.2°/18.2° *(default)*, Muslim World League, Egyptian,
+  Karachi, Umm al-Qura, Moonsighting Committee, ISNA, Kuwait, Qatar, Singapore, Turkey,
+  Tehran, or **Custom angles** (Fajr/Isha angle or Isha interval).
+- **Asr method**: Standard (Shafi'i, Maliki, Hanbali) or Hanafi.
+- **High-latitude rule**: Automatic, middle of the night, one-seventh, twilight angle.
+- **Adjustments**: ±30 minutes per prayer (to match a local timetable exactly).
+- **Hijri date adjustment**: ±3 days, because the calculated (Umm al-Qura) calendar can
+  differ from local moon sighting. **Advance Hijri date at Maghrib** is optional.
+- **Count down to sunrise after Fajr**.
+
+> Always compare the first days with your local authority's published timetable
+> (e.g. UAE: the official Awqaf timetable) and use the per-prayer adjustments if needed.
+
+## Iqamah
+- **Show iqamah times** and **Iqamah countdown after adhan**.
+- Per prayer: **Minutes after adhan** or **Fixed time** (if a fixed time would fall before the
+  adhan, the minutes value is used and the time is marked as adjusted).
+- **Different on Fridays** (e.g. a later Isha on Friday nights). Other weekday overrides can
+  be set from the phone panel JSON.
+
+## Jumu'ah
+Up to four congregation times (default 12:30 and 13:30), on/off, and the khutbah + prayer
+duration used for the "prayer in progress" state. On Fridays the Dhuhr column becomes Jumu'ah.
+
+## Ramadan & Eid
+- **Ramadan mode**: Automatic (from the adjusted Hijri date), On, or Off.
+- **Imsak before Fajr** (default 10 min; 0 hides imsak) and **fasting progress**.
+- **Eid mode**: automatic dates from the Hijri calendar (1 Shawwal, 10 Dhu al-Hijjah) or
+  manual dates; **Eid prayer times** (set the official time; otherwise "sunrise + 20 min" is
+  shown and marked *approx.*); countdown days; greeting text in English and Arabic.
+
+## Display
+Theme (Midnight Teal, Desert Night, Emerald, High contrast), 24-hour clock, seconds, clock
+style, animation (full/reduced/off), brightness, overscan margin, numerals (0123 / ٠١٢٣),
+bilingual names, burn-in protection, pre-prayer window, prayer-time screen and its duration,
+prayer-in-progress and after-prayer durations, calm display during prayer.
+
+## Night mode
+Automatic window (default 23:00–05:00), style (dimmed / minimal / dark screen), night
+brightness, and **wake before Fajr** (default 30 min). Night mode never activates during
+adhan, iqamah or prayer states. The dark-screen style only applies when explicitly chosen.
+
+## Language
+English or العربية (full right-to-left layout).
+
+## Content & announcements
+Toggle Qur'an verses, du'a, dhikr, reminders and announcements; translation on/off;
+rotation speed. Announcements (English and optional Arabic, optional date window) can be
+added on the TV or from the phone panel.
+
+## Audio
+Off by default. When enabled: built-in gentle chime or an uploaded adhan recording (upload
+from the phone panel), per-prayer selection, relative volume, silent during night mode, test
+button. Audio plays only at the adhan moment (never replayed after a restart).
+
+## Weather
+On/off, refresh interval (15–360 min), °C/°F, humidity, service URL and optional API key
+(Open-Meteo compatible). If unavailable, the last data is shown with a small "offline"
+mark; after 24 h it is hidden. The prayer display never depends on weather.
+
+## Kiosk & security
+See INSTALL_MI_BOX.md §4–5 (kiosk, auto-start, Home app, PIN, recovery). Also: run the
+first-time setup again, reset all settings.
+
+## Phone admin panel
+1. **Settings → Phone admin panel → Allow phone admin on this Wi-Fi**.
+2. On a phone on the same network open the address shown (e.g. `http://192.168.1.50:8080`).
+3. Enter the 6-digit pairing code shown on the TV.
+
+The panel edits location, prayer method and offsets, iqamah, Jumu'ah, Ramadan/Eid, display,
+night mode, content, announcements, audio (including uploading an adhan file) and weather.
+It cannot change the kiosk PIN or the panel itself. The service is also advertised via
+DNS-SD as "SalahView" (`_http._tcp`); a plain `salahview.local` host name is **not**
+guaranteed to resolve on every phone/router, so the TV always shows its IP address.
+
+## Preview modes
+Menu → **Preview modes**: jump to Fajr/Dhuhr/Maghrib/Isha adhan, sunrise countdown, pre-prayer,
+iqamah countdown, prayer in progress, after prayer, midnight transition, Jumu'ah, Ramadan
+fasting/iftar/suhoor, Eid countdown/day, night mode, offline. A "PREVIEW" badge is shown;
+Menu → **Exit preview** returns to real time. Real settings are never modified.
