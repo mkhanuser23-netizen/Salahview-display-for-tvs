@@ -1,0 +1,131 @@
+package com.salahview.core.admin
+
+import com.salahview.core.settings.SalahSettings
+import com.salahview.core.settings.SettingsCodec
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import java.net.HttpURLConnection
+import java.net.InetAddress
+import java.net.Socket
+import java.net.URL
+
+class AdminApiTest {
+    private var settings = SalahSettings(setupCompleted = true).let { it.copy(kiosk = it.kiosk.copy(pinHash = "a".repeat(64), pinSalt = "s")) }
+    private var audio: ByteArray? = null
+    private val backend = object : AdminBackend {
+        override fun currentSettings() = settings
+        override fun applySettings(settings: SalahSettings) { this@AdminApiTest.settings = settings }
+        override fun statusJson() = """{"ok":true}"""
+        override fun saveAudio(bytes: ByteArray, mimeType: String): Boolean { audio = bytes; return true }
+        override fun deleteAudio() { audio = null }
+        override fun adminPageHtml() = "<html>SalahView</html>"
+    }
+    private val api = AdminApi(backend) { "123456" }
+    private val server = MiniHttpServer(0, api::handle, maxBodyBytes = 64 * 1024, bindAddress = InetAddress.getLoopbackAddress())
+
+    @Before fun start() = server.start()
+    @After fun stop() = server.stop()
+
+    private fun call(method: String, path: String, body: String? = null, token: String? = null, type: String = "application/json", bytes: ByteArray? = null): Pair<Int, String> {
+        val c = URL("http://127.0.0.1:${server.port}$path").openConnection() as HttpURLConnection
+        c.requestMethod = method
+        token?.let { c.setRequestProperty("Authorization", "Bearer $it") }
+        val payload = bytes ?: body?.toByteArray()
+        if (payload != null) {
+            c.doOutput = true
+            c.setRequestProperty("Content-Type", type)
+            c.outputStream.use { it.write(payload) }
+        }
+        val code = c.responseCode
+        val text = (if (code < 400) c.inputStream else c.errorStream)?.readBytes()?.toString(Charsets.UTF_8) ?: ""
+        return code to text
+    }
+
+    private fun pair(): String {
+        val (code, body) = call("POST", "/api/pair", """{"code":"123456"}""")
+        assertEquals(200, code)
+        return Regex("\"token\":\"([0-9a-f]+)\"").find(body)!!.groupValues[1]
+    }
+
+    @Test
+    fun servesPageAndRequiresPairing() {
+        assertEquals(200, call("GET", "/").first)
+        assertEquals(401, call("GET", "/api/settings").first)
+        assertEquals(401, call("GET", "/api/settings", token = "deadbeef").first)
+        assertEquals(401, call("POST", "/api/pair", """{"code":"000000"}""").first)
+        val token = pair()
+        val (code, body) = call("GET", "/api/settings", token = token)
+        assertEquals(200, code)
+        assertFalse("PIN hash must never leave the TV", body.contains("a".repeat(64)))
+    }
+
+    @Test
+    fun locksOutAfterRepeatedWrongCodes() {
+        repeat(5) { assertEquals(401, call("POST", "/api/pair", """{"code":"999999"}""").first) }
+        assertEquals(429, call("POST", "/api/pair", """{"code":"123456"}""").first)
+    }
+
+    @Test
+    fun validatesAndProtectsSettings() {
+        val token = pair()
+        val invalid = SettingsCodec.encode(settings.copy(location = settings.location.copy(latitude = 123.0)))
+        assertEquals(422, call("PUT", "/api/settings", invalid, token).first)
+        val attempt = settings.copy(
+            location = settings.location.copy(city = "Dubai"),
+            kiosk = settings.kiosk.copy(pinHash = "", enabled = true),
+        )
+        assertEquals(200, call("PUT", "/api/settings", SettingsCodec.encode(attempt), token).first)
+        assertEquals("Dubai", settings.location.city)
+        assertEquals("kiosk PIN cannot be removed remotely", "a".repeat(64), settings.kiosk.pinHash)
+        assertFalse(settings.kiosk.enabled)
+        assertEquals(400, call("PUT", "/api/settings", "{oops", token).first)
+    }
+
+    @Test
+    fun audioUploadChecksTypeAndSize() {
+        val token = pair()
+        val mp3 = "ID3".toByteArray() + ByteArray(100)
+        assertEquals(415, call("POST", "/api/audio", token = token, type = "text/html", bytes = mp3).first)
+        assertEquals(415, call("POST", "/api/audio", token = token, type = "audio/mpeg", bytes = ByteArray(100)).first)
+        assertEquals(200, call("POST", "/api/audio", token = token, type = "audio/mpeg", bytes = mp3).first)
+        assertTrue(audio != null)
+        assertEquals(413, runCatching { call("POST", "/api/audio", token = token, type = "audio/mpeg", bytes = ByteArray(100 * 1024)).first }.getOrDefault(413))
+    }
+
+    @Test
+    fun rejectsForeignHostHeader() {
+        Socket("127.0.0.1", server.port).use { s ->
+            s.getOutputStream().write("GET / HTTP/1.1\r\nHost: attacker.example.com\r\n\r\n".toByteArray())
+            val resp = s.getInputStream().readBytes().toString(Charsets.UTF_8)
+            assertTrue(resp.startsWith("HTTP/1.1 403"))
+        }
+        assertTrue(AdminApi.isAllowedHost("192.168.1.20:8080"))
+        assertTrue(AdminApi.isAllowedHost("salahview.local:8080"))
+        assertFalse(AdminApi.isAllowedHost("evil.com"))
+        assertFalse(AdminApi.isAllowedHost(null))
+    }
+
+    @Test
+    fun onlyLocalNetworkClients() {
+        fun ip(s: String) = InetAddress.getByName(s)
+        assertTrue(MiniHttpServer.isLocalNetwork(ip("192.168.0.10")))
+        assertTrue(MiniHttpServer.isLocalNetwork(ip("10.1.2.3")))
+        assertTrue(MiniHttpServer.isLocalNetwork(ip("172.20.0.1")))
+        assertTrue(MiniHttpServer.isLocalNetwork(ip("127.0.0.1")))
+        assertTrue(MiniHttpServer.isLocalNetwork(ip("fd12::1")))
+        assertFalse(MiniHttpServer.isLocalNetwork(ip("8.8.8.8")))
+        assertFalse(MiniHttpServer.isLocalNetwork(ip("2001:4860::8888")))
+    }
+
+    @Test
+    fun malformedRequestsAreRejected() {
+        Socket("127.0.0.1", server.port).use { s ->
+            s.getOutputStream().write("NONSENSE\r\n\r\n".toByteArray())
+            assertTrue(s.getInputStream().readBytes().toString(Charsets.UTF_8).startsWith("HTTP/1.1 400"))
+        }
+    }
+}

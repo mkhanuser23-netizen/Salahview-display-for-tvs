@@ -1,0 +1,513 @@
+{
+ "version": 1,
+ "sources": {
+  "quran": "Qur'an Arabic text: The Noble Qur'an Encyclopedia (quranenc.com, KFGQPC Uthmani). English: Saheeh International (via tanzil.net). Packaged by quran-json (CC BY-SA 4.0)."
+ },
+ "items": [
+  {
+   "id": "q2-152",
+   "type": "QURAN",
+   "arabic": "فَٱذۡكُرُونِيٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِي وَلَا تَكۡفُرُونِ ﴿١٥٢﴾",
+   "english": "So remember Me; I will remember you. And be grateful to Me and do not deny Me",
+   "reference": "Al-Baqarah 2:152",
+   "referenceArabic": "البقرة ٢:١٥٢",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q2-153",
+   "type": "QURAN",
+   "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ ﴿١٥٣﴾",
+   "english": "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient",
+   "reference": "Al-Baqarah 2:153",
+   "referenceArabic": "البقرة ٢:١٥٣",
+   "source": "quran",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "q2-186",
+   "type": "QURAN",
+   "arabic": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌۖ أُجِيبُ دَعۡوَةَ ٱلدَّاعِ إِذَا دَعَانِۖ فَلۡيَسۡتَجِيبُواْ لِي وَلۡيُؤۡمِنُواْ بِي لَعَلَّهُمۡ يَرۡشُدُونَ ﴿١٨٦﴾",
+   "english": "And when My servants ask you, [O Muhammad], concerning Me - indeed I am near. I respond to the invocation of the supplicant when he calls upon Me. So let them respond to Me [by obedience] and believe in Me that they may be [rightly] guided",
+   "reference": "Al-Baqarah 2:186",
+   "referenceArabic": "البقرة ٢:١٨٦",
+   "source": "quran",
+   "contexts": [
+    "GENERAL",
+    "RAMADAN"
+   ]
+  },
+  {
+   "id": "q13-28",
+   "type": "QURAN",
+   "arabic": "ٱلَّذِينَ ءَامَنُواْ وَتَطۡمَئِنُّ قُلُوبُهُم بِذِكۡرِ ٱللَّهِۗ أَلَا بِذِكۡرِ ٱللَّهِ تَطۡمَئِنُّ ٱلۡقُلُوبُ ﴿٢٨﴾",
+   "english": "Those who have believed and whose hearts are assured by the remembrance of Allah. Unquestionably, by the remembrance of Allah hearts are assured",
+   "reference": "Ar-Ra'd 13:28",
+   "referenceArabic": "الرعد ١٣:٢٨",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q39-53",
+   "type": "QURAN",
+   "arabic": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ ﴿٥٣﴾",
+   "english": "Say, \"O My servants who have transgressed against themselves [by sinning], do not despair of the mercy of Allah. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful",
+   "reference": "Az-Zumar 39:53",
+   "referenceArabic": "الزمر ٣٩:٥٣",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q40-60",
+   "type": "QURAN",
+   "arabic": "وَقَالَ رَبُّكُمُ ٱدۡعُونِيٓ أَسۡتَجِبۡ لَكُمۡۚ إِنَّ ٱلَّذِينَ يَسۡتَكۡبِرُونَ عَنۡ عِبَادَتِي سَيَدۡخُلُونَ جَهَنَّمَ دَاخِرِينَ ﴿٦٠﴾",
+   "english": "And your Lord says, \"Call upon Me; I will respond to you.\" Indeed, those who disdain My worship will enter Hell [rendered] contemptible",
+   "reference": "Ghafir 40:60",
+   "referenceArabic": "غافر ٤٠:٦٠",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q94-5-6",
+   "type": "QURAN",
+   "arabic": "فَإِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرًا ﴿٥﴾ إِنَّ مَعَ ٱلۡعُسۡرِ يُسۡرࣰا ﴿٦﴾",
+   "english": "(5) For indeed, with hardship [will be] ease (6) Indeed, with hardship [will be] ease",
+   "reference": "Ash-Sharh 94:5-6",
+   "referenceArabic": "الشرح ٩٤:٥-٦",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q2-45",
+   "type": "QURAN",
+   "arabic": "وَٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلۡخَٰشِعِينَ ﴿٤٥﴾",
+   "english": "And seek help through patience and prayer, and indeed, it is difficult except for the humbly submissive [to Allah]",
+   "reference": "Al-Baqarah 2:45",
+   "referenceArabic": "البقرة ٢:٤٥",
+   "source": "quran",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "q33-41-42",
+   "type": "QURAN",
+   "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرࣰا كَثِيرࣰا ﴿٤١﴾ وَسَبِّحُوهُ بُكۡرَةࣰ وَأَصِيلًا ﴿٤٢﴾",
+   "english": "(41) O you who have believed, remember Allah with much remembrance (42) And exalt Him morning and afternoon",
+   "reference": "Al-Ahzab 33:41-42",
+   "referenceArabic": "الأحزاب ٣٣:٤١-٤٢",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q112-1-4",
+   "type": "QURAN",
+   "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾ ٱللَّهُ ٱلصَّمَدُ ﴿٢﴾ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ﴿٣﴾ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ﴿٤﴾",
+   "english": "(1) Say, \"He is Allah, [who is] One (2) Allah, the Eternal Refuge (3) He neither begets nor is born (4) Nor is there to Him any equivalent",
+   "reference": "Al-Ikhlas 112:1-4",
+   "referenceArabic": "الإخلاص ١١٢:١-٤",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q20-14",
+   "type": "QURAN",
+   "arabic": "إِنَّنِيٓ أَنَا ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعۡبُدۡنِي وَأَقِمِ ٱلصَّلَوٰةَ لِذِكۡرِيٓ ﴿١٤﴾",
+   "english": "Indeed, I am Allah. There is no deity except Me, so worship Me and establish prayer for My remembrance",
+   "reference": "Taha 20:14",
+   "referenceArabic": "طه ٢٠:١٤",
+   "source": "quran",
+   "contexts": [
+    "SALAH"
+   ]
+  },
+  {
+   "id": "q2-238",
+   "type": "QURAN",
+   "arabic": "حَٰفِظُواْ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلۡوُسۡطَىٰ وَقُومُواْ لِلَّهِ قَٰنِتِينَ ﴿٢٣٨﴾",
+   "english": "Maintain with care the [obligatory] prayers and [in particular] the middle prayer and stand before Allah, devoutly obedient",
+   "reference": "Al-Baqarah 2:238",
+   "referenceArabic": "البقرة ٢:٢٣٨",
+   "source": "quran",
+   "contexts": [
+    "SALAH"
+   ]
+  },
+  {
+   "id": "q11-114",
+   "type": "QURAN",
+   "arabic": "وَأَقِمِ ٱلصَّلَوٰةَ طَرَفَيِ ٱلنَّهَارِ وَزُلَفࣰا مِّنَ ٱلَّيۡلِۚ إِنَّ ٱلۡحَسَنَٰتِ يُذۡهِبۡنَ ٱلسَّيِّـَٔاتِۚ ذَٰلِكَ ذِكۡرَىٰ لِلذَّـٰكِرِينَ ﴿١١٤﴾",
+   "english": "And establish prayer at the two ends of the day and at the approach of the night. Indeed, good deeds do away with misdeeds. That is a reminder for those who remember",
+   "reference": "Hud 11:114",
+   "referenceArabic": "هود ١١:١١٤",
+   "source": "quran",
+   "contexts": [
+    "SALAH"
+   ]
+  },
+  {
+   "id": "q23-1-2",
+   "type": "QURAN",
+   "arabic": "قَدۡ أَفۡلَحَ ٱلۡمُؤۡمِنُونَ ﴿١﴾ ٱلَّذِينَ هُمۡ فِي صَلَاتِهِمۡ خَٰشِعُونَ ﴿٢﴾",
+   "english": "(1) Certainly will the believers have succeeded (2) They who are during their prayer humbly submissive",
+   "reference": "Al-Mu'minun 23:1-2",
+   "referenceArabic": "المؤمنون ٢٣:١-٢",
+   "source": "quran",
+   "contexts": [
+    "SALAH"
+   ]
+  },
+  {
+   "id": "q29-45",
+   "type": "QURAN",
+   "arabic": "ٱتۡلُ مَآ أُوحِيَ إِلَيۡكَ مِنَ ٱلۡكِتَٰبِ وَأَقِمِ ٱلصَّلَوٰةَۖ إِنَّ ٱلصَّلَوٰةَ تَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِۗ وَلَذِكۡرُ ٱللَّهِ أَكۡبَرُۗ وَٱللَّهُ يَعۡلَمُ مَا تَصۡنَعُونَ ﴿٤٥﴾",
+   "english": "Recite, [O Muhammad], what has been revealed to you of the Book and establish prayer. Indeed, prayer prohibits immorality and wrongdoing, and the remembrance of Allah is greater. And Allah knows that which you do",
+   "reference": "Al-'Ankabut 29:45",
+   "referenceArabic": "العنكبوت ٢٩:٤٥",
+   "source": "quran",
+   "contexts": [
+    "SALAH"
+   ]
+  },
+  {
+   "id": "q62-9",
+   "type": "QURAN",
+   "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِذَا نُودِيَ لِلصَّلَوٰةِ مِن يَوۡمِ ٱلۡجُمُعَةِ فَٱسۡعَوۡاْ إِلَىٰ ذِكۡرِ ٱللَّهِ وَذَرُواْ ٱلۡبَيۡعَۚ ذَٰلِكُمۡ خَيۡرࣱ لَّكُمۡ إِن كُنتُمۡ تَعۡلَمُونَ ﴿٩﴾",
+   "english": "O you who have believed, when [the adhan] is called for the prayer on the day of Jumu'ah [Friday], then proceed to the remembrance of Allah and leave trade. That is better for you, if you only knew",
+   "reference": "Al-Jumu'ah 62:9",
+   "referenceArabic": "الجمعة ٦٢:٩",
+   "source": "quran",
+   "contexts": [
+    "FRIDAY"
+   ]
+  },
+  {
+   "id": "q62-10",
+   "type": "QURAN",
+   "arabic": "فَإِذَا قُضِيَتِ ٱلصَّلَوٰةُ فَٱنتَشِرُواْ فِي ٱلۡأَرۡضِ وَٱبۡتَغُواْ مِن فَضۡلِ ٱللَّهِ وَٱذۡكُرُواْ ٱللَّهَ كَثِيرࣰا لَّعَلَّكُمۡ تُفۡلِحُونَ ﴿١٠﴾",
+   "english": "And when the prayer has been concluded, disperse within the land and seek from the bounty of Allah, and remember Allah often that you may succeed",
+   "reference": "Al-Jumu'ah 62:10",
+   "referenceArabic": "الجمعة ٦٢:١٠",
+   "source": "quran",
+   "contexts": [
+    "FRIDAY"
+   ]
+  },
+  {
+   "id": "q2-183",
+   "type": "QURAN",
+   "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ ﴿١٨٣﴾",
+   "english": "O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous",
+   "reference": "Al-Baqarah 2:183",
+   "referenceArabic": "البقرة ٢:١٨٣",
+   "source": "quran",
+   "contexts": [
+    "RAMADAN"
+   ]
+  },
+  {
+   "id": "q97-1-3",
+   "type": "QURAN",
+   "arabic": "إِنَّآ أَنزَلۡنَٰهُ فِي لَيۡلَةِ ٱلۡقَدۡرِ ﴿١﴾ وَمَآ أَدۡرَىٰكَ مَا لَيۡلَةُ ٱلۡقَدۡرِ ﴿٢﴾ لَيۡلَةُ ٱلۡقَدۡرِ خَيۡرࣱ مِّنۡ أَلۡفِ شَهۡرࣲ ﴿٣﴾",
+   "english": "(1) Indeed, We sent the Qur'an down during the Night of Decree (2) And what can make you know what is the Night of Decree (3) The Night of Decree is better than a thousand months",
+   "reference": "Al-Qadr 97:1-3",
+   "referenceArabic": "القدر ٩٧:١-٣",
+   "source": "quran",
+   "contexts": [
+    "RAMADAN"
+   ]
+  },
+  {
+   "id": "q87-14-15",
+   "type": "QURAN",
+   "arabic": "قَدۡ أَفۡلَحَ مَن تَزَكَّىٰ ﴿١٤﴾ وَذَكَرَ ٱسۡمَ رَبِّهِۦ فَصَلَّىٰ ﴿١٥﴾",
+   "english": "(14) He has certainly succeeded who purifies himself (15) And mentions the name of his Lord and prays",
+   "reference": "Al-A'la 87:14-15",
+   "referenceArabic": "الأعلى ٨٧:١٤-١٥",
+   "source": "quran",
+   "contexts": [
+    "EID"
+   ]
+  },
+  {
+   "id": "q108-1-3",
+   "type": "QURAN",
+   "arabic": "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ ﴿٢﴾ إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ ﴿٣﴾",
+   "english": "(1) Indeed, We have granted you, [O Muhammad], al-Kawthar (2) So pray to your Lord and sacrifice [to Him alone] (3) Indeed, your enemy is the one cut off",
+   "reference": "Al-Kawthar 108:1-3",
+   "referenceArabic": "الكوثر ١٠٨:١-٣",
+   "source": "quran",
+   "contexts": [
+    "EID"
+   ]
+  },
+  {
+   "id": "q22-37",
+   "type": "QURAN",
+   "arabic": "لَن يَنَالَ ٱللَّهَ لُحُومُهَا وَلَا دِمَآؤُهَا وَلَٰكِن يَنَالُهُ ٱلتَّقۡوَىٰ مِنكُمۡۚ كَذَٰلِكَ سَخَّرَهَا لَكُمۡ لِتُكَبِّرُواْ ٱللَّهَ عَلَىٰ مَا هَدَىٰكُمۡۗ وَبَشِّرِ ٱلۡمُحۡسِنِينَ ﴿٣٧﴾",
+   "english": "Their meat will not reach Allah, nor will their blood, but what reaches Him is piety from you. Thus have We subjected them to you that you may glorify Allah for that [to] which He has guided you; and give good tidings to the doers of good",
+   "reference": "Al-Hajj 22:37",
+   "referenceArabic": "الحج ٢٢:٣٧",
+   "source": "quran",
+   "contexts": [
+    "EID"
+   ]
+  },
+  {
+   "id": "q2-201",
+   "type": "DUA",
+   "arabic": "وَمِنۡهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةࣰ وَفِي ٱلۡأٓخِرَةِ حَسَنَةࣰ وَقِنَا عَذَابَ ٱلنَّارِ ﴿٢٠١﴾",
+   "english": "But among them is he who says, \"Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire",
+   "reference": "Al-Baqarah 2:201",
+   "referenceArabic": "البقرة ٢:٢٠١",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q3-8",
+   "type": "DUA",
+   "arabic": "رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ ﴿٨﴾",
+   "english": "[Who say], \"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower",
+   "reference": "Ali 'Imran 3:8",
+   "referenceArabic": "آل عمران ٣:٨",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q7-23",
+   "type": "DUA",
+   "arabic": "قَالَا رَبَّنَا ظَلَمۡنَآ أَنفُسَنَا وَإِن لَّمۡ تَغۡفِرۡ لَنَا وَتَرۡحَمۡنَا لَنَكُونَنَّ مِنَ ٱلۡخَٰسِرِينَ ﴿٢٣﴾",
+   "english": "They said, \"Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers",
+   "reference": "Al-A'raf 7:23",
+   "referenceArabic": "الأعراف ٧:٢٣",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q14-40",
+   "type": "DUA",
+   "arabic": "رَبِّ ٱجۡعَلۡنِي مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِيۚ رَبَّنَا وَتَقَبَّلۡ دُعَآءِ ﴿٤٠﴾",
+   "english": "My Lord, make me an establisher of prayer, and [many] from my descendants. Our Lord, and accept my supplication",
+   "reference": "Ibrahim 14:40",
+   "referenceArabic": "ابراهيم ١٤:٤٠",
+   "source": "quran",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "q14-41",
+   "type": "DUA",
+   "arabic": "رَبَّنَا ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِلۡمُؤۡمِنِينَ يَوۡمَ يَقُومُ ٱلۡحِسَابُ ﴿٤١﴾",
+   "english": "Our Lord, forgive me and my parents and the believers the Day the account is established",
+   "reference": "Ibrahim 14:41",
+   "referenceArabic": "ابراهيم ١٤:٤١",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q17-24",
+   "type": "DUA",
+   "arabic": "وَٱخۡفِضۡ لَهُمَا جَنَاحَ ٱلذُّلِّ مِنَ ٱلرَّحۡمَةِ وَقُل رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرࣰا ﴿٢٤﴾",
+   "english": "And lower to them the wing of humility out of mercy and say, \"My Lord, have mercy upon them as they brought me up [when I was] small",
+   "reference": "Al-Isra 17:24",
+   "referenceArabic": "الإسراء ١٧:٢٤",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q25-74",
+   "type": "DUA",
+   "arabic": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعۡيُنࣲ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا ﴿٧٤﴾",
+   "english": "And those who say, \"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us an example for the righteous",
+   "reference": "Al-Furqan 25:74",
+   "referenceArabic": "الفرقان ٢٥:٧٤",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q23-118",
+   "type": "DUA",
+   "arabic": "وَقُل رَّبِّ ٱغۡفِرۡ وَٱرۡحَمۡ وَأَنتَ خَيۡرُ ٱلرَّـٰحِمِينَ ﴿١١٨﴾",
+   "english": "And, [O Muhammad], say, \"My Lord, forgive and have mercy, and You are the best of the merciful",
+   "reference": "Al-Mu'minun 23:118",
+   "referenceArabic": "المؤمنون ٢٣:١١٨",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q20-25-28",
+   "type": "DUA",
+   "arabic": "قَالَ رَبِّ ٱشۡرَحۡ لِي صَدۡرِي ﴿٢٥﴾ وَيَسِّرۡ لِيٓ أَمۡرِي ﴿٢٦﴾ وَٱحۡلُلۡ عُقۡدَةࣰ مِّن لِّسَانِي ﴿٢٧﴾ يَفۡقَهُواْ قَوۡلِي ﴿٢٨﴾",
+   "english": "(25) [Moses] said, \"My Lord, expand for me my breast [with assurance] (26) And ease for me my task (27) And untie the knot from my tongue (28) That they may understand my speech",
+   "reference": "Taha 20:25-28",
+   "referenceArabic": "طه ٢٠:٢٥-٢٨",
+   "source": "quran",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "q21-87",
+   "type": "DUA",
+   "arabic": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبࣰا فَظَنَّ أَن لَّن نَّقۡدِرَ عَلَيۡهِ فَنَادَىٰ فِي ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبۡحَٰنَكَ إِنِّي كُنتُ مِنَ ٱلظَّـٰلِمِينَ ﴿٨٧﴾",
+   "english": "And [mention] the man of the fish, when he went off in anger and thought that We would not decree [anything] upon him. And he called out within the darknesses, \"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers",
+   "reference": "Al-Anbya 21:87",
+   "referenceArabic": "الأنبياء ٢١:٨٧",
+   "source": "quran",
+   "contexts": [
+    "GENERAL",
+    "NIGHT"
+   ]
+  },
+  {
+   "id": "dh1",
+   "type": "DHIKR",
+   "arabic": "سُبْحَانَ اللَّهِ",
+   "english": "SubhanAllah — Glory be to Allah",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "dh2",
+   "type": "DHIKR",
+   "arabic": "الْحَمْدُ لِلَّهِ",
+   "english": "Alhamdulillah — All praise is due to Allah",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "dh3",
+   "type": "DHIKR",
+   "arabic": "اللَّهُ أَكْبَرُ",
+   "english": "Allahu Akbar — Allah is the Greatest",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "dh4",
+   "type": "DHIKR",
+   "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ",
+   "english": "La ilaha illa Allah — There is no deity except Allah",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "dh5",
+   "type": "DHIKR",
+   "arabic": "أَسْتَغْفِرُ اللَّهَ",
+   "english": "Astaghfirullah — I seek Allah's forgiveness",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "dh6",
+   "type": "DHIKR",
+   "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+   "english": "SubhanAllahi wa bihamdihi — Glory and praise be to Allah",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "dh7",
+   "type": "DHIKR",
+   "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+   "english": "La hawla wa la quwwata illa billah — There is no power nor strength except through Allah",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "r1",
+   "type": "REMINDER",
+   "arabic": "يرجى إغلاق الهاتف المحمول قبل الصلاة",
+   "english": "Please silence your mobile phone before the prayer.",
+   "contexts": [
+    "GENERAL",
+    "SALAH"
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "REMINDER",
+   "arabic": "يرجى تسوية الصفوف وسد الفرج",
+   "english": "Please straighten the rows and close the gaps.",
+   "contexts": [
+    "SALAH"
+   ]
+  },
+  {
+   "id": "r3",
+   "type": "REMINDER",
+   "arabic": "حافظوا على نظافة المسجد",
+   "english": "Please help keep the mosque clean.",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "r4",
+   "type": "REMINDER",
+   "arabic": "يرجى الحفاظ على الهدوء داخل المصلى",
+   "english": "Kindly keep the prayer hall quiet.",
+   "contexts": [
+    "GENERAL"
+   ]
+  },
+  {
+   "id": "r5",
+   "type": "REMINDER",
+   "arabic": "احرص على شرب الماء الكافي وقت السحور",
+   "english": "Remember to drink enough water at suhoor.",
+   "contexts": [
+    "RAMADAN"
+   ]
+  }
+ ]
+}

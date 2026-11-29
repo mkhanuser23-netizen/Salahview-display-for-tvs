@@ -69,7 +69,7 @@ object HijriCalendar {
         if (remaining >= 0) {
             for (yi in UmmAlQuraData.MONTH_MASKS.indices) {
                 val mask = UmmAlQuraData.MONTH_MASKS[yi]
-                val yearLen = 354 + Integer.bitCount(mask)
+                val yearLen = 348 + Integer.bitCount(mask)
                 if (remaining < yearLen) {
                     for (m in 1..12) {
                         val len = if (mask and (1 shl (m - 1)) != 0) 30 else 29
@@ -87,7 +87,7 @@ object HijriCalendar {
         if (h.year in UmmAlQuraData.FIRST_YEAR..UmmAlQuraData.LAST_YEAR) {
             var days = UmmAlQuraData.FIRST_EPOCH_DAY
             for (y in UmmAlQuraData.FIRST_YEAR until h.year) {
-                days += 354 + Integer.bitCount(UmmAlQuraData.MONTH_MASKS[y - UmmAlQuraData.FIRST_YEAR])
+                days += 348 + Integer.bitCount(UmmAlQuraData.MONTH_MASKS[y - UmmAlQuraData.FIRST_YEAR])
             }
             for (m in 1 until h.month) days += lengthOfMonth(h.year, m)
             return days + h.day - 1
