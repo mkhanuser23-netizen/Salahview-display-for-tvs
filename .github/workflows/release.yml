@@ -63,7 +63,7 @@ jobs:
 
       - name: Collect files
         run: |
-          VERSION="${TAG#v}"
+          VERSION="${TAG#[vV]}"
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk "dist/SalahView-${VERSION}-debug.apk"
           if [ "$SIGNED" = "true" ]; then
@@ -72,7 +72,16 @@ jobs:
           fi
           ls -la dist
 
+      # Release published on the website: only attach files, keep the title and notes you wrote.
       - uses: softprops/action-gh-release@v2
+        if: github.event_name != 'push'
+        with:
+          tag_name: ${{ env.TAG }}
+          files: dist/*
+
+      # Tag pushed from git: create the release with default notes.
+      - uses: softprops/action-gh-release@v2
+        if: github.event_name == 'push'
         with:
           tag_name: ${{ env.TAG }}
           name: SalahView ${{ env.TAG }}
@@ -82,8 +91,3 @@ jobs:
 
             Download **SalahView-*-debug.apk** below and sideload it onto a Mi Box / Android TV stick
             (ADB, or a "Send Files to TV" app). Full steps: docs/INSTALL_MI_BOX.md.
-
-            - Prayer times calculated on the device, Abu Dhabi by default
-            - Separate adhan and iqamah, Jumu'ah, Ramadan and Eid modes
-            - Hijri date, Qiblah, English and Arabic, works offline
-            - Menu → Preview modes shows every prayer state immediately
