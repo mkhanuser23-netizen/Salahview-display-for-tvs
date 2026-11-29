@@ -1,0 +1,89 @@
+name: Release
+
+# Builds SalahView and attaches the APK to a GitHub Release.
+# Runs when a version tag (v1.0.0, v1.1.0, …) is pushed, when a release is published
+# from the GitHub website, or manually from the Actions tab.
+on:
+  push:
+    tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach the APK to (e.g. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Signing key (optional)
+        # Add repository secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+        # to also publish a release-signed APK and AAB (see docs/BUILD_AND_RELEASE.md).
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            printf "storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n" \
+              "$RUNNER_TEMP/upload.jks" "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > keystore.properties
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Test and build
+        run: |
+          chmod +x gradlew
+          ./gradlew :core:test assembleDebug --no-daemon
+          if [ "$SIGNED" = "true" ]; then ./gradlew assembleRelease bundleRelease --no-daemon; fi
+
+      - name: Collect files
+        run: |
+          VERSION="${TAG#v}"
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/SalahView-${VERSION}-debug.apk"
+          if [ "$SIGNED" = "true" ]; then
+            cp app/build/outputs/apk/release/app-release.apk "dist/SalahView-${VERSION}.apk"
+            cp app/build/outputs/bundle/release/app-release.aab "dist/SalahView-${VERSION}.aab"
+          fi
+          ls -la dist
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: SalahView ${{ env.TAG }}
+          files: dist/*
+          body: |
+            SalahView — Android TV prayer display.
+
+            Download **SalahView-*-debug.apk** below and sideload it onto a Mi Box / Android TV stick
+            (ADB, or a "Send Files to TV" app). Full steps: docs/INSTALL_MI_BOX.md.
+
+            - Prayer times calculated on the device, Abu Dhabi by default
+            - Separate adhan and iqamah, Jumu'ah, Ramadan and Eid modes
+            - Hijri date, Qiblah, English and Arabic, works offline
+            - Menu → Preview modes shows every prayer state immediately
