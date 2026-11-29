@@ -2,7 +2,7 @@
 
 ## Development setup
 
-1. Install **JDK 17 or newer** and the **Android SDK** (Android Studio Narwhal+ includes both).
+1. Install **JDK 21 or newer** (the reference library used by the tests needs 21) and the **Android SDK** (Android Studio Narwhal+ includes both).
    Required SDK packages: `platforms;android-36`, `build-tools;36.0.0`, `platform-tools`.
 2. Clone the repository and create `local.properties`:
    ```

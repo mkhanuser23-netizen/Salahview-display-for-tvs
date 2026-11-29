@@ -60,7 +60,7 @@ All screenshots are rendered by the automated test suite from the real app code
 ## Quick start
 
 ```bash
-# Requirements: JDK 17+ and the Android SDK (platform 36, build-tools 36)
+# Requirements: JDK 21+ and the Android SDK (platform 36, build-tools 36)
 echo "sdk.dir=$ANDROID_HOME" > local.properties
 ./gradlew test            # 91 unit, engine, UI and screenshot tests
 ./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.apk
