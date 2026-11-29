@@ -1,0 +1,79 @@
+package com.salahview.tv
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.salahview.core.settings.AppLanguage
+import com.salahview.core.settings.SalahSettings
+import com.salahview.tv.ui.MainViewModel
+import com.salahview.tv.ui.ThemeScope
+import com.salahview.tv.ui.demo.DemoScreen
+import com.salahview.tv.ui.menu.MenuItem
+import com.salahview.tv.ui.menu.MenuOverlay
+import com.salahview.tv.ui.qibla.QiblaScreen
+import com.salahview.tv.ui.settings.DialogHost
+import com.salahview.tv.ui.settings.DialogSpec
+import com.salahview.tv.ui.settings.SettingsScreen
+import com.salahview.tv.ui.setup.SetupWizard
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi")
+class ScreensScreenshotTest {
+    @get:Rule val compose = createComposeRule()
+    private val base = SalahSettings(setupCompleted = true)
+
+    private fun vm() = MainViewModel(ApplicationProvider.getApplicationContext())
+
+    @Test fun settings_prayer() {
+        val vm = vm()
+        compose.setContent { ThemeScope(base, false) { SettingsScreen(vm, base, {}, {}) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/20_settings.png")
+    }
+
+    @Test fun settings_arabic() {
+        val s = base.copy(language = AppLanguage.ARABIC)
+        val vm = vm()
+        compose.setContent { ThemeScope(s, false) { SettingsScreen(vm, s, {}, {}) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/21_settings_arabic.png")
+    }
+
+    @Test fun setup_welcome() {
+        val s = SalahSettings()
+        compose.setContent { ThemeScope(s, false) { SetupWizard(s, {}, {}) } }
+        compose.onRoot().captureRoboImage("build/screenshots/22_setup_welcome.png")
+    }
+
+    @Test fun qibla() {
+        compose.setContent { ThemeScope(base, false) { QiblaScreen(base) {} } }
+        compose.onRoot().captureRoboImage("build/screenshots/23_qibla.png")
+    }
+
+    @Test fun demo() {
+        compose.setContent { ThemeScope(base, false) { DemoScreen({}, {}) } }
+        compose.onRoot().captureRoboImage("build/screenshots/24_preview_modes.png")
+    }
+
+    @Test fun menu() {
+        compose.setContent {
+            ThemeScope(base, false) {
+                MenuOverlay(listOf(MenuItem("Back to display") {}, MenuItem("Settings") {}, MenuItem("Qiblah") {}, MenuItem("Preview modes") {}, MenuItem("Close SalahView") {})) {}
+            }
+        }
+        compose.onRoot().captureRoboImage("build/screenshots/25_menu.png")
+    }
+
+    @Test fun pinDialog() {
+        compose.setContent { ThemeScope(base, false) { DialogHost(DialogSpec.Pin("Enter admin PIN") { false }) {} } }
+        compose.onRoot().captureRoboImage("build/screenshots/26_pin.png")
+    }
+}

@@ -1,0 +1,140 @@
+package com.salahview.tv.ui
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.salahview.core.content.ContentContext
+import com.salahview.core.content.ContentItem
+import com.salahview.core.content.ContentRotator
+import com.salahview.core.schedule.ScheduleEngine
+import com.salahview.core.settings.SalahSettings
+import com.salahview.core.state.DisplayState
+import com.salahview.core.state.Overrides
+import com.salahview.core.state.Phase
+import com.salahview.core.state.PrayerStateEngine
+import com.salahview.core.time.OffsetTimeSource
+import com.salahview.core.time.TimeSource
+import com.salahview.tv.SalahViewApp
+import com.salahview.tv.demo.DemoScenario
+import com.salahview.tv.demo.DemoState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import java.time.Duration
+import java.time.ZoneId
+
+/** Everything the dashboard needs for one frame. */
+data class Frame(val state: DisplayState, val content: ContentItem?, val contentKey: Long, val demo: DemoState?)
+
+class MainViewModel(app: Application) : AndroidViewModel(app) {
+    private val container = (app as SalahViewApp).container
+    val settingsRepo = container.settings
+    val weather = container.weather
+    val admin = container.admin
+    val audio = container.audio
+    val demo = container.demo
+
+    /** Bumped when the device clock or time zone changes, to rebuild time-zone-dependent state. */
+    private val clockEpoch = MutableStateFlow(0)
+
+    val settings: StateFlow<SalahSettings> = settingsRepo.settings
+
+    /** Settings as displayed (preview overrides applied). */
+    val effectiveSettings: StateFlow<SalahSettings> = combine(settingsRepo.settings, demo.state) { s, d ->
+        d?.settingsOverride?.invoke(s) ?: s
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, settingsRepo.current)
+
+    private data class Engines(val schedule: ScheduleEngine, val state: PrayerStateEngine, val time: TimeSource, val overrides: Overrides, val demo: DemoState?)
+
+    private val engines = combine(effectiveSettings, demo.state, clockEpoch) { s, d, _ ->
+        val schedule = ScheduleEngine(s, ZoneId.systemDefault())
+        Engines(
+            schedule = schedule,
+            state = PrayerStateEngine(schedule),
+            time = if (d == null) TimeSource.SYSTEM else OffsetTimeSource(TimeSource.SYSTEM, d.clockOffsetMillis),
+            overrides = Overrides(forceNight = d?.forceNight == true),
+            demo = d,
+        )
+    }
+
+    /**
+     * Ticks once per wall-clock second. Each tick re-reads the clock, so suspension,
+     * sleep, NTP or manual time changes are reflected immediately and nothing drifts.
+     * Collection stops while the activity is in the background (WhileSubscribed).
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val frame: StateFlow<Frame?> = engines.flatMapLatest { e ->
+        flow {
+            var playlistKey: Any? = null
+            var playlist: List<ContentItem> = emptyList()
+            while (true) {
+                val now = e.time.now()
+                val state = e.state.evaluate(now, e.overrides)
+                val s = e.schedule.settings
+                val contexts = contextsFor(state)
+                val key = Triple(contexts, state.today.date, s.content)
+                if (key != playlistKey) {
+                    playlist = ContentRotator.playlist(container.content.pack, s.content, contexts, state.today.date)
+                    playlistKey = key
+                }
+                val idx = ContentRotator.indexAt(now.epochSecond, s.content.rotationSeconds, playlist.size)
+                val slot = Math.floorDiv(now.epochSecond, s.content.rotationSeconds.toLong())
+                emit(Frame(state, playlist.getOrNull(idx), slot, e.demo))
+                maybePlayAudio(state, s, e.demo != null)
+                val ms = 1000 - Math.floorMod(now.toEpochMilli(), 1000L)
+                delay(ms.coerceIn(20L, 1000L) + 2)
+            }
+        }
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(3_000), null)
+
+    private fun contextsFor(s: DisplayState): Set<ContentContext> = buildSet {
+        add(ContentContext.GENERAL)
+        if (s.isFriday) add(ContentContext.FRIDAY)
+        if (s.ramadan != null) add(ContentContext.RAMADAN)
+        if (s.eid != null) add(ContentContext.EID)
+        if (s.phase != Phase.NORMAL) add(ContentContext.SALAH)
+        if (s.isNight) add(ContentContext.NIGHT)
+    }
+
+    private var lastPlayedKey: String? = null
+
+    private fun maybePlayAudio(state: DisplayState, s: SalahSettings, isDemo: Boolean) {
+        val e = state.activeEvent ?: return
+        if (state.phase != Phase.PRAYER_TIME) return
+        val key = "${e.prayer}-${e.adhan.epochSecond}"
+        if (key == lastPlayedKey) return
+        lastPlayedKey = key
+        // Only right at the adhan: never replay a missed adhan after a restart or wake-up.
+        if (Duration.between(e.adhan, state.now).seconds > 90) return
+        if (!s.audio.enabled || !s.audio.playsFor(e.prayer)) return
+        if (s.audio.muteDuringNight && state.isNight && !isDemo) return
+        audio.play(s.audio)
+    }
+
+    fun onClockChanged() { clockEpoch.value++ }
+
+    fun startDemo(scenario: DemoScenario) = demo.start(scenario, settingsRepo.current)
+    fun stopDemo() = demo.stop()
+
+    fun updateSettings(transform: (SalahSettings) -> SalahSettings) = settingsRepo.update(transform)
+
+    fun testAudio() = audio.play(settingsRepo.current.audio.copy(enabled = true))
+
+    override fun onCleared() {
+        settingsRepo.flush()
+        super.onCleared()
+    }
+
+    init {
+        viewModelScope.launch { /* keep effectiveSettings hot */ effectiveSettings.collect { } }
+    }
+}

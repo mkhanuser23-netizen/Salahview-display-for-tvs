@@ -1,0 +1,124 @@
+package com.salahview.tv
+
+import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.salahview.core.content.ContentContext
+import com.salahview.core.content.ContentPack
+import com.salahview.core.content.ContentRotator
+import com.salahview.core.content.ContentType
+import com.salahview.core.schedule.ScheduleEngine
+import com.salahview.core.settings.AppLanguage
+import com.salahview.core.settings.ModeSwitch
+import com.salahview.core.settings.NightStyle
+import com.salahview.core.settings.SalahSettings
+import com.salahview.core.state.Overrides
+import com.salahview.core.state.PrayerStateEngine
+import com.salahview.core.weather.WeatherCondition
+import com.salahview.core.weather.WeatherSnapshot
+import com.salahview.core.weather.WeatherView
+import com.salahview.tv.ui.Frame
+import com.salahview.tv.ui.ThemeScope
+import com.salahview.tv.ui.dashboard.Dashboard
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.time.LocalDate
+import java.time.ZoneId
+
+/**
+ * Renders real screens at TV resolutions:
+ *   1920×1080 → qualifiers w960dp-h540dp-xhdpi   (density 2.0)
+ *   1280×720  → qualifiers w960dp-h540dp-tvdpi   (density 1.33)
+ * PNGs are written to app/build/screenshots/ for visual review.
+ */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi")
+class ScreenshotTest {
+    @get:Rule val compose = createComposeRule()
+
+    private val zone = ZoneId.of("Asia/Dubai")
+    private val ctx: Context get() = ApplicationProvider.getApplicationContext()
+    private val pack by lazy { ctx.assets.open("content/content_pack.json").bufferedReader().use { ContentPack.parse(it.readText()) } }
+    private val weather = WeatherView(
+        WeatherSnapshot(27.4, 55, WeatherCondition.PARTLY_CLOUDY, true, "06:41", "17:33", System.currentTimeMillis(), 24.4539, 54.3773),
+        stale = false, lastAttemptFailed = false,
+    )
+
+    private fun frame(settings: SalahSettings, date: LocalDate, h: Int, m: Int, sec: Int = 18, overrides: Overrides = Overrides(), contentId: String? = null): Frame {
+        val engine = ScheduleEngine(settings, zone)
+        val now = date.atTime(h, m, sec).atZone(zone).toInstant()
+        val state = PrayerStateEngine(engine).evaluate(now, overrides)
+        val items = ContentRotator.playlist(pack, settings.content, setOf(ContentContext.GENERAL), date)
+        val item = contentId?.let { id -> pack.items.first { it.id == id } } ?: items.first { it.type == ContentType.QURAN }
+        return Frame(state, item, 1, null)
+    }
+
+    private fun shot(name: String, settings: SalahSettings, frame: Frame, weatherView: WeatherView? = weather) {
+        compose.setContent { Screen(settings, frame, weatherView) }
+        compose.onRoot().captureRoboImage("build/screenshots/$name.png")
+    }
+
+    @Composable
+    private fun Screen(settings: SalahSettings, frame: Frame, w: WeatherView?) {
+        ThemeScope(settings, frame.state.isNight) { Dashboard(frame, settings, w, null) }
+    }
+
+    private val base = SalahSettings(setupCompleted = true)
+    private val sunday = LocalDate.of(2026, 11, 29)
+
+    @Test fun dashboard_1080p_normal() = shot("01_dashboard_1080p", base, frame(base, sunday, 16, 42, contentId = "q13-28"))
+
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun dashboard_720p_normal() = shot("02_dashboard_720p", base, frame(base, sunday, 16, 42, contentId = "q13-28"))
+
+    @Test fun dashboard_prePrayer() = shot("03_pre_prayer", base, frame(base, sunday, 17, 25, contentId = "q2-45"))
+
+    private fun localOf(i: java.time.Instant) = i.atZone(zone).toLocalTime()
+    private fun at(t: java.time.LocalTime, plusSec: Long) = t.plusSeconds(plusSec)
+    private val maghrib get() = ScheduleEngine(base, zone).day(sunday).event(com.salahview.core.prayer.Prayer.MAGHRIB)!!
+
+    @Test fun dashboard_prayerTime() { val t = at(localOf(maghrib.adhan), 40); shot("04_prayer_time_maghrib", base, frame(base, sunday, t.hour, t.minute, t.second)) }
+
+    @Test fun dashboard_iqamahCountdown() { val t = at(localOf(maghrib.adhan), 5 * 60 + 12); shot("05_iqamah_countdown", base, frame(base, sunday, t.hour, t.minute, t.second, contentId = "dh1")) }
+
+    @Test fun dashboard_inPrayer() { val t = at(localOf(maghrib.iqamah!!), 90); shot("06_in_prayer", base, frame(base, sunday, t.hour, t.minute, t.second)) }
+
+    @Test fun dashboard_friday() = shot("07_friday_jumuah", base, frame(base, LocalDate.of(2026, 12, 4), 11, 5, contentId = "q62-9"))
+
+    @Test fun dashboard_ramadan() = shot("08_ramadan_fasting", base, frame(base, LocalDate.of(2027, 2, 15), 14, 2, contentId = "q2-183"))
+
+    @Test fun dashboard_eid() = shot("09_eid_countdown", base, frame(base, LocalDate.of(2027, 3, 7), 20, 15))
+
+    private val arabic = base.copy(language = AppLanguage.ARABIC)
+
+    @Test fun dashboard_arabic_1080p() = shot("10_arabic_rtl_1080p", arabic, frame(arabic, sunday, 16, 42, contentId = "q13-28"))
+
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun dashboard_arabic_720p() = shot("11_arabic_rtl_720p", arabic, frame(arabic, LocalDate.of(2026, 12, 4), 11, 5, contentId = "q62-9"))
+
+    @Test fun dashboard_night() = shot("12_night_dim", base, frame(base, sunday, 23, 40, contentId = "q21-87"))
+
+    private val blank = base.copy(night = base.night.copy(style = NightStyle.BLANK))
+    @Test fun dashboard_nightBlank() = shot("13_night_blank", blank, frame(blank, sunday, 23, 40))
+
+    @Test fun dashboard_offline() = shot("14_offline_weather", base, frame(base, sunday, 9, 30, contentId = "r1"),
+        weather.copy(stale = true, lastAttemptFailed = true))
+
+    private val ramadanForced = base.copy(ramadan = base.ramadan.copy(mode = ModeSwitch.ON), language = AppLanguage.ARABIC)
+    @Test fun dashboard_ramadanArabicSuhoor() = shot("15_ramadan_suhoor_arabic", ramadanForced, frame(ramadanForced, sunday, 4, 40, contentId = "q97-1-3"))
+
+    @Test fun dashboard_desertTheme12h() {
+        val s = base.copy(display = base.display.copy(theme = com.salahview.core.settings.ThemeId.DESERT_NIGHT, use24HourClock = false))
+        shot("16_desert_theme_12h", s, frame(s, sunday, 13, 5, contentId = "q2-201"))
+    }
+
+    @Test fun dashboard_afterIshaTomorrow() = shot("17_after_isha_tomorrow_fajr", base, frame(base, sunday, 21, 15, contentId = "q20-14"))
+}

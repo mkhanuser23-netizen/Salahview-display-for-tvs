@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalahView Admin</title>
+<style>
+  :root { --bg:#061219; --panel:#0b2129; --line:#1d3640; --text:#eef3f2; --dim:#a7b9ba; --faint:#6c8486; --accent:#63cfc3; --gold:#d9b872; --err:#f0a070; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Kufi Arabic",sans-serif; }
+  header { padding:20px 16px 8px; max-width:760px; margin:auto; display:flex; align-items:center; gap:10px; }
+  header h1 { font-weight:300; font-size:22px; margin:0; }
+  .star { width:12px; height:12px; background:var(--gold); clip-path:polygon(50% 0,62% 21%,85% 15%,79% 38%,100% 50%,79% 62%,85% 85%,62% 79%,50% 100%,38% 79%,15% 85%,21% 62%,0 50%,21% 38%,15% 15%,38% 21%); }
+  main { max-width:760px; margin:auto; padding:0 16px 120px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:14px 0; }
+  h2 { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin:0 0 8px; font-weight:600; }
+  label { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid var(--line); }
+  label:last-child { border-bottom:0; }
+  label span { color:var(--dim); }
+  input, select { background:#071820; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; min-width:0; max-width:55%; }
+  input[type=checkbox] { width:22px; height:22px; accent-color:var(--accent); }
+  button { background:var(--accent); color:#032; border:0; border-radius:20px; padding:10px 20px; font:inherit; font-weight:600; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--dim); border:1px solid var(--line); }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:#040c11ee; border-top:1px solid var(--line); padding:12px 16px; display:flex; gap:10px; justify-content:center; align-items:center; }
+  .msg { color:var(--dim); font-size:13px; } .msg.err { color:var(--err); } .msg.ok { color:var(--accent); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:6px 0; }
+  .row input { max-width:none; flex:1; }
+  .times td { padding:4px 10px 4px 0; } .times td:first-child { color:var(--dim); }
+  #login { max-width:380px; margin:12vh auto; text-align:center; }
+  #login input { max-width:none; width:100%; font-size:28px; text-align:center; letter-spacing:.4em; margin:14px 0; }
+  .hidden { display:none; }
+  small { color:var(--faint); }
+</style>
+</head>
+<body>
+<header><div class="star"></div><h1>SalahView</h1></header>
+
+<div id="login">
+  <p>Enter the 6-digit pairing code shown on the TV<br><small>Settings → Phone admin panel</small></p>
+  <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <button id="pairBtn">Connect</button>
+  <p id="loginMsg" class="msg"></p>
+</div>
+
+<main id="app" class="hidden">
+  <section><h2>Today</h2><table class="times" id="today"></table></section>
+  <div id="form"></div>
+  <section>
+    <h2>Jumu'ah times</h2>
+    <div id="jumuah"></div>
+    <button class="ghost" id="addJumuah" type="button">Add time</button>
+  </section>
+  <section>
+    <h2>Announcements</h2>
+    <div id="anns"></div>
+    <button class="ghost" id="addAnn" type="button">Add announcement</button>
+  </section>
+  <section>
+    <h2>Adhan audio</h2>
+    <p><small>Upload a recording you have the right to use (mp3, m4a, ogg or wav, max 8 MB). Then choose "Uploaded audio" under Audio and enable sound.</small></p>
+    <div class="row"><input type="file" id="audioFile" accept="audio/*"><button class="ghost" id="uploadAudio" type="button">Upload</button><button class="ghost" id="deleteAudio" type="button">Remove</button></div>
+    <p id="audioMsg" class="msg"></p>
+  </section>
+</main>
+<div class="bar hidden" id="bar"><span id="saveMsg" class="msg"></span><button id="saveBtn">Save to TV</button></div>
+
+<script>
+"use strict";
+let token = sessionStorage.getItem("svToken");
+let settings = null;
+const $ = (id) => document.getElementById(id);
+
+const METHODS = [["DUBAI","UAE (Dubai) 18.2°/18.2°"],["MUSLIM_WORLD_LEAGUE","Muslim World League"],["EGYPTIAN","Egyptian"],["KARACHI","Karachi"],["UMM_AL_QURA","Umm al-Qura"],["MOON_SIGHTING_COMMITTEE","Moonsighting Committee"],["NORTH_AMERICA","ISNA"],["KUWAIT","Kuwait"],["QATAR","Qatar"],["SINGAPORE","Singapore"],["TURKEY","Turkey"],["TEHRAN","Tehran"],["CUSTOM","Custom angles"]];
+const FIELDS = [
+  ["Location", [
+    ["location.city","City","text"],["location.country","Country","text"],
+    ["location.cityArabic","City (Arabic)","text"],["location.countryArabic","Country (Arabic)","text"],
+    ["location.latitude","Latitude","number"],["location.longitude","Longitude","number"],
+    ["location.timeZoneId","Time zone (e.g. Asia/Dubai)","text"],["location.useDeviceTimeZone","Use device time zone","bool"]]],
+  ["Prayer calculation", [
+    ["prayer.method","Method","select",METHODS],
+    ["prayer.madhab","Asr method","select",[["STANDARD","Standard (Shafi'i, Maliki, Hanbali)"],["HANAFI","Hanafi"]]],
+    ["prayer.highLatitudeRule","High-latitude rule","select",[["AUTO","Automatic"],["MIDDLE_OF_THE_NIGHT","Middle of the night"],["SEVENTH_OF_THE_NIGHT","One-seventh"],["TWILIGHT_ANGLE","Twilight angle"]]],
+    ["prayer.customFajrAngle","Custom Fajr angle","number"],["prayer.customIshaAngle","Custom Isha angle","number"],
+    ["prayer.offsets.fajr","Fajr adjustment (min)","int"],["prayer.offsets.sunrise","Sunrise adjustment (min)","int"],
+    ["prayer.offsets.dhuhr","Dhuhr adjustment (min)","int"],["prayer.offsets.asr","Asr adjustment (min)","int"],
+    ["prayer.offsets.maghrib","Maghrib adjustment (min)","int"],["prayer.offsets.isha","Isha adjustment (min)","int"],
+    ["prayer.hijriAdjustmentDays","Hijri adjustment (days, ±3)","int"],["prayer.hijriAdvanceAtMaghrib","Advance Hijri date at Maghrib","bool"]]],
+  ["Iqamah", [
+    ["iqamah.enabled","Show iqamah","bool"],["iqamah.countdownEnabled","Iqamah countdown","bool"],
+    ...["fajr","dhuhr","asr","maghrib","isha"].flatMap(p => [
+      [`iqamah.${p}.rule.mode`, `${cap(p)} mode`, "select", [["OFFSET","Minutes after adhan"],["FIXED","Fixed time"]]],
+      [`iqamah.${p}.rule.offsetMinutes`, `${cap(p)} minutes after adhan`, "int"],
+      [`iqamah.${p}.rule.fixedTime`, `${cap(p)} fixed time (HH:mm)`, "time"]])]],
+  ["Ramadan & Eid", [
+    ["ramadan.mode","Ramadan mode","select",[["AUTO","Automatic (Hijri)"],["ON","On"],["OFF","Off"]]],
+    ["ramadan.imsakMinutesBeforeFajr","Imsak before Fajr (min)","int"],
+    ["eid.enabled","Eid mode","bool"],["eid.fitrDate","Eid al-Fitr date (yyyy-mm-dd, blank = auto)","text"],
+    ["eid.adhaDate","Eid al-Adha date (blank = auto)","text"],["eid.fitrPrayerTime","Eid al-Fitr prayer (HH:mm)","time"],
+    ["eid.adhaPrayerTime","Eid al-Adha prayer (HH:mm)","time"],["eid.messageEnglish","Eid message (English)","text"],["eid.messageArabic","Eid message (Arabic)","text"]]],
+  ["Display", [
+    ["language","Language","select",[["ENGLISH","English"],["ARABIC","العربية"]]],
+    ["display.theme","Theme","select",[["MIDNIGHT_TEAL","Midnight Teal"],["DESERT_NIGHT","Desert Night"],["EMERALD","Emerald"],["HIGH_CONTRAST","High contrast"]]],
+    ["display.use24HourClock","24-hour clock","bool"],["display.showSeconds","Show seconds","bool"],
+    ["display.numerals","Numerals","select",[["WESTERN","0123456789"],["ARABIC_INDIC","٠١٢٣٤٥٦٧٨٩"]]],
+    ["display.animation","Animation","select",[["FULL","Full"],["REDUCED","Reduced"],["OFF","Off"]]],
+    ["display.brightness","Brightness (0.3–1)","number"],["display.overscanPercent","Screen margin %","int"],
+    ["display.bilingualNames","Bilingual names","bool"],["display.burnInProtection","Burn-in protection","bool"],
+    ["states.prePrayerMinutes","Pre-prayer window (min)","int"],["states.prayerTimeScreen","Prayer-time screen","bool"]]],
+  ["Night mode", [
+    ["night.enabled","Automatic night mode","bool"],["night.start","Starts (HH:mm)","time"],["night.end","Ends (HH:mm)","time"],
+    ["night.style","Style","select",[["DIM","Dimmed"],["MINIMAL","Minimal"],["BLANK","Dark screen"]]]]],
+  ["Content", [
+    ["content.enabled","Show content","bool"],["content.showQuran","Qur'an","bool"],["content.showDua","Du'a","bool"],
+    ["content.showDhikr","Dhikr","bool"],["content.showReminders","Reminders","bool"],["content.showAnnouncements","Announcements","bool"],
+    ["content.rotationSeconds","Rotation (seconds)","int"]]],
+  ["Audio", [
+    ["audio.enabled","Play sound at prayer time","bool"],
+    ["audio.source","Sound","select",[["CHIME","Built-in chime"],["CUSTOM_FILE","Uploaded audio"]]],
+    ["audio.volume","Volume (0.05–1)","number"],["audio.muteDuringNight","Silent in night mode","bool"]]],
+  ["Weather", [["weather.enabled","Show weather","bool"],["weather.refreshMinutes","Refresh (min)","int"],
+    ["weather.unit","Unit","select",[["CELSIUS","°C"],["FAHRENHEIT","°F"]]]]],
+];
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function get(o, path) { return path.split(".").reduce((a, k) => a == null ? a : a[k], o); }
+function set(o, path, v) { const ks = path.split("."); let a = o; ks.slice(0, -1).forEach(k => a = a[k]); a[ks[ks.length - 1]] = v; }
+function el(tag, attrs, ...kids) { const e = document.createElement(tag); Object.assign(e, attrs || {}); kids.forEach(k => e.append(k)); return e; }
+
+async function api(method, path, body, type) {
+  const headers = { "Authorization": "Bearer " + token };
+  if (body !== undefined) headers["Content-Type"] = type || "application/json";
+  const r = await fetch(path, { method, headers, body: body === undefined ? undefined : (type ? body : JSON.stringify(body)) });
+  if (r.status === 401) { sessionStorage.removeItem("svToken"); location.reload(); throw new Error("unauthorized"); }
+  const text = await r.text();
+  let data = null; try { data = JSON.parse(text); } catch (e) { data = { raw: text }; }
+  return { status: r.status, data };
+}
+
+$("pairBtn").onclick = async () => {
+  const r = await fetch("/api/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: $("code").value.trim() }) });
+  const d = await r.json().catch(() => ({}));
+  if (r.ok && d.token) { token = d.token; sessionStorage.setItem("svToken", token); start(); }
+  else $("loginMsg").textContent = r.status === 429 ? "Too many attempts. Try again in a few minutes." : "That code is not correct.";
+  $("loginMsg").className = "msg err";
+};
+
+function buildForm() {
+  const host = $("form"); host.innerHTML = "";
+  for (const [title, fields] of FIELDS) {
+    const sec = el("section", {}, el("h2", { textContent: title }));
+    for (const [path, label, type, options] of fields) {
+      let input; const v = get(settings, path);
+      if (type === "bool") { input = el("input", { type: "checkbox", checked: !!v }); input.onchange = () => set(settings, path, input.checked); }
+      else if (type === "select") {
+        input = el("select"); options.forEach(([val, lab]) => input.append(el("option", { value: val, textContent: lab, selected: val === v })));
+        input.onchange = () => set(settings, path, input.value);
+      } else {
+        input = el("input", { type: type === "time" ? "time" : (type === "text" ? "text" : "number"), value: v ?? "" });
+        if (type === "number") input.step = "any";
+        input.onchange = () => set(settings, path, type === "int" ? parseInt(input.value || "0", 10) : type === "number" ? parseFloat(input.value) : input.value);
+      }
+      sec.append(el("label", {}, el("span", { textContent: label }), input));
+    }
+    host.append(sec);
+  }
+  renderJumuah(); renderAnns();
+}
+
+function renderJumuah() {
+  const host = $("jumuah"); host.innerHTML = "";
+  host.append(el("label", {}, el("span", { textContent: "Jumu'ah enabled" }), (() => { const c = el("input", { type: "checkbox", checked: settings.jumuah.enabled }); c.onchange = () => settings.jumuah.enabled = c.checked; return c; })()));
+  settings.jumuah.times.forEach((t, i) => {
+    const inp = el("input", { type: "time", value: t }); inp.onchange = () => settings.jumuah.times[i] = inp.value;
+    const del = el("button", { className: "ghost", type: "button", textContent: "Remove" }); del.onclick = () => { settings.jumuah.times.splice(i, 1); renderJumuah(); };
+    host.append(el("div", { className: "row" }, inp, del));
+  });
+}
+$("addJumuah").onclick = () => { if (settings.jumuah.times.length < 4) { settings.jumuah.times.push("13:30"); renderJumuah(); } };
+
+function renderAnns() {
+  const host = $("anns"); host.innerHTML = "";
+  if (!settings.content.announcements.length) host.append(el("p", {}, el("small", { textContent: "No announcements." })));
+  settings.content.announcements.forEach((a, i) => {
+    const en = el("input", { value: a.text, placeholder: "English text" }); en.onchange = () => a.text = en.value;
+    const ar = el("input", { value: a.textArabic, placeholder: "النص العربي", dir: "rtl" }); ar.onchange = () => a.textArabic = ar.value;
+    const from = el("input", { type: "date", value: a.startDate }); from.onchange = () => a.startDate = from.value;
+    const to = el("input", { type: "date", value: a.endDate }); to.onchange = () => a.endDate = to.value;
+    const on = el("input", { type: "checkbox", checked: a.enabled }); on.onchange = () => a.enabled = on.checked;
+    const del = el("button", { className: "ghost", type: "button", textContent: "Delete" }); del.onclick = () => { settings.content.announcements.splice(i, 1); renderAnns(); };
+    host.append(el("div", { className: "row" }, en), el("div", { className: "row" }, ar), el("div", { className: "row" }, from, to, on, del), el("hr", { style: "border-color:#1d3640" }));
+  });
+}
+$("addAnn").onclick = () => { settings.content.announcements.push({ id: "w" + Date.now().toString(36), text: "", textArabic: "", enabled: true, startDate: "", endDate: "" }); renderAnns(); };
+
+$("saveBtn").onclick = async () => {
+  const r = await api("PUT", "/api/settings", settings);
+  const m = $("saveMsg");
+  if (r.status === 200) { m.textContent = "Saved. The TV has updated."; m.className = "msg ok"; await loadStatus(); }
+  else if (r.status === 422) { m.textContent = r.data.fields.map(f => f.message).join(" · "); m.className = "msg err"; }
+  else { m.textContent = "Could not save (" + r.status + ")."; m.className = "msg err"; }
+};
+
+$("uploadAudio").onclick = async () => {
+  const f = $("audioFile").files[0]; const m = $("audioMsg");
+  if (!f) return;
+  if (f.size > 8 * 1024 * 1024) { m.textContent = "File is larger than 8 MB."; m.className = "msg err"; return; }
+  const type = f.type || "audio/mpeg";
+  const r = await api("POST", "/api/audio", await f.arrayBuffer(), type);
+  m.textContent = r.status === 200 ? "Uploaded." : (r.data.error || "Upload failed."); m.className = "msg " + (r.status === 200 ? "ok" : "err");
+};
+$("deleteAudio").onclick = async () => { await api("DELETE", "/api/audio"); $("audioMsg").textContent = "Removed."; };
+
+async function loadStatus() {
+  const s = (await api("GET", "/api/status")).data;
+  const t = $("today"); t.innerHTML = "";
+  t.append(el("tr", {}, el("td", { textContent: s.location }), el("td", { textContent: s.date + " · " + s.hijri })));
+  s.prayers.forEach(p => t.append(el("tr", {}, el("td", { textContent: cap(p.prayer.toLowerCase()) }),
+    el("td", { textContent: p.adhan + (p.iqamah ? "   iqamah " + p.iqamah : "") + (p.jumuah ? "   Jumu'ah " + p.jumuah.join(", ") : "") }))));
+}
+
+async function start() {
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("bar").classList.remove("hidden");
+  settings = (await api("GET", "/api/settings")).data;
+  buildForm(); await loadStatus();
+}
+if (token) start();
+</script>
+</body>
+</html>

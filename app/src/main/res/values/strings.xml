@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">SalahView</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_jumuah">Jumu\'ah</string>
+    <string name="imsak">Imsak</string>
+    <string name="iftar">Iftar</string>
+
+    <!-- Dashboard -->
+    <string name="next_prayer">Next prayer</string>
+    <string name="approaching">Approaching</string>
+    <string name="remaining">remaining</string>
+    <string name="adhan">Adhan</string>
+    <string name="iqamah">Iqamah</string>
+    <string name="iqamah_in">Iqamah in</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="sunrise_ends_fajr">Fajr time ends at sunrise</string>
+    <string name="time_now_for">It is now time for %1$s</string>
+    <string name="prayer_in_progress">Prayer in progress</string>
+    <string name="silence_phone">Please silence your phone</string>
+    <string name="prayer_concluded">%1$s prayer concluded</string>
+    <string name="current_time_of">%1$s time</string>
+    <string name="duha_period">After sunrise · Dhuhr at %1$s</string>
+    <string name="jumuah_first">First</string>
+    <string name="jumuah_second">Second</string>
+    <string name="jumuah_third">Third</string>
+    <string name="jumuah_fourth">Fourth</string>
+    <string name="jumuah_today">Friday · Jumu\'ah</string>
+    <string name="ramadan_day">Ramadan · Day %1$s</string>
+    <string name="fasting_remaining">Iftar in %1$s</string>
+    <string name="suhoor_ends_in">Suhoor ends in %1$s</string>
+    <string name="unit_h">h</string>
+    <string name="unit_m">m</string>
+    <string name="unit_d">d</string>
+    <string name="eid_al_fitr">Eid al-Fitr</string>
+    <string name="eid_al_adha">Eid al-Adha</string>
+    <string name="eid_prayer">Eid prayer</string>
+    <string name="eid_in">Eid prayer in %1$s</string>
+    <string name="approximate">approx.</string>
+    <string name="weather_offline">offline</string>
+    <string name="demo_badge">PREVIEW</string>
+    <string name="label_quran">Qur\'an</string>
+    <string name="label_dua">Du\'a from the Qur\'an</string>
+    <string name="label_dhikr">Dhikr</string>
+    <string name="label_hadith">Hadith</string>
+    <string name="label_reminder">Reminder</string>
+    <string name="label_announcement">Announcement</string>
+    <string name="press_ok_for_menu">Press OK for menu</string>
+
+    <!-- Weather conditions -->
+    <string name="wx_clear">Clear</string>
+    <string name="wx_partly_cloudy">Partly cloudy</string>
+    <string name="wx_cloudy">Cloudy</string>
+    <string name="wx_fog">Fog</string>
+    <string name="wx_drizzle">Drizzle</string>
+    <string name="wx_rain">Rain</string>
+    <string name="wx_snow">Snow</string>
+    <string name="wx_thunder">Thunderstorm</string>
+    <string name="wx_dust">Dust</string>
+    <string name="wx_unknown">—</string>
+    <string name="humidity">Humidity %1$s%%</string>
+
+    <!-- Menu -->
+    <string name="menu_settings">Settings</string>
+    <string name="menu_qibla">Qiblah</string>
+    <string name="menu_demo">Preview modes</string>
+    <string name="menu_exit_demo">Exit preview</string>
+    <string name="menu_close">Close SalahView</string>
+    <string name="menu_back">Back to display</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Qiblah</string>
+    <string name="qibla_bearing">Direction from true north</string>
+    <string name="qibla_distance">Distance to the Ka\'bah: %1$s km</string>
+    <string name="qibla_no_sensor">This TV device has no compass, so SalahView cannot know which way the screen is facing. The bearing above is calculated for %1$s. Use a phone compass to find %2$s from true north and orient or mark your room accordingly.</string>
+    <string name="qibla_sensor_live">Live: using the device\'s orientation sensor. Hold the device flat for accuracy.</string>
+
+    <!-- Settings: common -->
+    <string name="settings_title">Settings</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="auto">Automatic</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="minutes_value">%1$s min</string>
+    <string name="minutes_after_adhan">%1$s min after adhan</string>
+    <string name="not_set">Not set</string>
+    <string name="back_hint">BACK returns to categories · LEFT/RIGHT adjust values</string>
+
+    <!-- Settings: categories -->
+    <string name="cat_location">Location</string>
+    <string name="cat_prayer">Prayer times</string>
+    <string name="cat_iqamah">Iqamah</string>
+    <string name="cat_jumuah">Jumu\'ah</string>
+    <string name="cat_ramadan_eid">Ramadan &amp; Eid</string>
+    <string name="cat_display">Display</string>
+    <string name="cat_night">Night mode</string>
+    <string name="cat_language">Language</string>
+    <string name="cat_content">Content</string>
+    <string name="cat_announcements">Announcements</string>
+    <string name="cat_audio">Audio</string>
+    <string name="cat_weather">Weather</string>
+    <string name="cat_kiosk">Kiosk &amp; security</string>
+    <string name="cat_remote">Phone admin panel</string>
+    <string name="cat_about">About</string>
+
+    <!-- Location -->
+    <string name="loc_preset">Choose a city</string>
+    <string name="loc_city">City name</string>
+    <string name="loc_country">Country</string>
+    <string name="loc_latitude">Latitude</string>
+    <string name="loc_longitude">Longitude</string>
+    <string name="loc_timezone">Time zone</string>
+    <string name="loc_device_tz">Use the device time zone</string>
+
+    <!-- Prayer -->
+    <string name="pr_method">Calculation method</string>
+    <string name="pr_madhab">Asr method</string>
+    <string name="pr_madhab_standard">Standard (Shafi\'i, Maliki, Hanbali)</string>
+    <string name="pr_madhab_hanafi">Hanafi</string>
+    <string name="pr_high_lat">High-latitude rule</string>
+    <string name="pr_hl_auto">Automatic</string>
+    <string name="pr_hl_middle">Middle of the night</string>
+    <string name="pr_hl_seventh">One-seventh of the night</string>
+    <string name="pr_hl_twilight">Twilight angle</string>
+    <string name="pr_custom_fajr">Custom Fajr angle</string>
+    <string name="pr_custom_isha">Custom Isha angle</string>
+    <string name="pr_custom_isha_interval">Custom Isha interval (0 = angle)</string>
+    <string name="pr_offset">%1$s adjustment</string>
+    <string name="pr_hijri_adjust">Hijri date adjustment</string>
+    <string name="pr_hijri_adjust_hint">Calculated Hijri dates may differ from local moon sighting</string>
+    <string name="pr_hijri_maghrib">Advance Hijri date at Maghrib</string>
+    <string name="pr_sunrise_countdown">Count down to sunrise after Fajr</string>
+    <string name="days_value">%1$s days</string>
+
+    <string name="method_DUBAI">UAE (Dubai) · 18.2° / 18.2°</string>
+    <string name="method_MUSLIM_WORLD_LEAGUE">Muslim World League · 18° / 17°</string>
+    <string name="method_EGYPTIAN">Egyptian General Authority · 19.5° / 17.5°</string>
+    <string name="method_KARACHI">Univ. of Islamic Sciences, Karachi · 18° / 18°</string>
+    <string name="method_UMM_AL_QURA">Umm al-Qura, Makkah · 18.5° / 90 min</string>
+    <string name="method_MOON_SIGHTING_COMMITTEE">Moonsighting Committee</string>
+    <string name="method_NORTH_AMERICA">ISNA (North America) · 15° / 15°</string>
+    <string name="method_KUWAIT">Kuwait · 18° / 17.5°</string>
+    <string name="method_QATAR">Qatar · 18° / 90 min</string>
+    <string name="method_SINGAPORE">Singapore (MUIS) · 20° / 18°</string>
+    <string name="method_TURKEY">Turkey (Diyanet) · 18° / 17°</string>
+    <string name="method_TEHRAN">Tehran (Geophysics) · 17.7° / 14°</string>
+    <string name="method_CUSTOM">Custom angles</string>
+
+    <!-- Iqamah -->
+    <string name="iq_enabled">Show iqamah times</string>
+    <string name="iq_countdown">Iqamah countdown after adhan</string>
+    <string name="iq_mode">%1$s iqamah</string>
+    <string name="iq_mode_offset">Minutes after adhan</string>
+    <string name="iq_mode_fixed">Fixed time</string>
+    <string name="iq_offset">%1$s · minutes after adhan</string>
+    <string name="iq_fixed">%1$s · fixed time</string>
+    <string name="iq_friday_override">%1$s · different on Fridays</string>
+
+    <!-- Jumuah -->
+    <string name="ju_enabled">Jumu\'ah on Fridays</string>
+    <string name="ju_time">Jumu\'ah %1$s</string>
+    <string name="ju_add">Add a Jumu\'ah time</string>
+    <string name="ju_duration">Khutbah + prayer duration</string>
+
+    <!-- Ramadan & Eid -->
+    <string name="ra_mode">Ramadan mode</string>
+    <string name="ra_imsak">Imsak before Fajr</string>
+    <string name="ra_progress">Show fasting progress</string>
+    <string name="eid_enabled">Eid mode</string>
+    <string name="eid_fitr_time">Eid al-Fitr prayer time</string>
+    <string name="eid_adha_time">Eid al-Adha prayer time</string>
+    <string name="eid_fitr_date">Eid al-Fitr date (blank = from Hijri)</string>
+    <string name="eid_adha_date">Eid al-Adha date (blank = from Hijri)</string>
+    <string name="eid_countdown_days">Show Eid countdown</string>
+    <string name="eid_message_en">Eid message (English)</string>
+    <string name="eid_message_ar">Eid message (Arabic)</string>
+    <string name="eid_time_auto">Sunrise + %1$s min (set official time)</string>
+
+    <!-- Display -->
+    <string name="di_theme">Theme</string>
+    <string name="theme_MIDNIGHT_TEAL">Midnight Teal</string>
+    <string name="theme_DESERT_NIGHT">Desert Night</string>
+    <string name="theme_EMERALD">Emerald</string>
+    <string name="theme_HIGH_CONTRAST">High contrast</string>
+    <string name="di_24h">24-hour clock</string>
+    <string name="di_seconds">Show seconds</string>
+    <string name="di_clock_style">Clock style</string>
+    <string name="clock_THIN">Elegant (thin)</string>
+    <string name="clock_BOLD">Strong (bold)</string>
+    <string name="di_animation">Animation</string>
+    <string name="anim_FULL">Full</string>
+    <string name="anim_REDUCED">Reduced</string>
+    <string name="anim_OFF">Off</string>
+    <string name="di_brightness">Brightness</string>
+    <string name="di_overscan">Screen margin (overscan)</string>
+    <string name="di_numerals">Numerals</string>
+    <string name="num_WESTERN">0123456789</string>
+    <string name="num_ARABIC_INDIC">٠١٢٣٤٥٦٧٨٩</string>
+    <string name="di_bilingual">Show names in both languages</string>
+    <string name="di_burnin">Burn-in protection</string>
+    <string name="di_pre_minutes">Pre-prayer alert window</string>
+    <string name="di_adhan_screen">Prayer-time screen</string>
+    <string name="di_adhan_minutes">Prayer-time screen duration</string>
+    <string name="di_prayer_minutes">Prayer-in-progress duration</string>
+    <string name="di_post_minutes">After-prayer duration</string>
+    <string name="di_dim_prayer">Calm display during prayer</string>
+    <string name="percent_value">%1$s%%</string>
+
+    <!-- Night -->
+    <string name="ni_enabled">Automatic night mode</string>
+    <string name="ni_start">Starts</string>
+    <string name="ni_end">Ends</string>
+    <string name="ni_style">Night style</string>
+    <string name="night_DIM">Dimmed (all information)</string>
+    <string name="night_MINIMAL">Minimal (clock and next prayer)</string>
+    <string name="night_BLANK">Dark screen (small drifting clock)</string>
+    <string name="ni_brightness">Night brightness</string>
+    <string name="ni_wake">Wake before Fajr</string>
+
+    <!-- Language -->
+    <string name="lang_english">English</string>
+    <string name="lang_arabic">العربية</string>
+
+    <!-- Content -->
+    <string name="co_enabled">Show Islamic content</string>
+    <string name="co_quran">Qur\'an verses</string>
+    <string name="co_dua">Du\'a</string>
+    <string name="co_dhikr">Dhikr</string>
+    <string name="co_reminders">Reminders</string>
+    <string name="co_announcements">Announcements</string>
+    <string name="co_translation">Show translation</string>
+    <string name="co_rotation">Rotation speed</string>
+    <string name="seconds_value">%1$s s</string>
+    <string name="co_sources">Qur\'an text: KFGQPC Uthmani (QuranEnc). English: Saheeh International. No hadith are bundled; add only content you have verified.</string>
+    <string name="an_add">Add announcement</string>
+    <string name="an_text">Announcement text (English)</string>
+    <string name="an_text_ar">Announcement text (Arabic, optional)</string>
+    <string name="an_empty">No announcements yet. You can also add them from a phone.</string>
+
+    <!-- Audio -->
+    <string name="au_enabled">Play sound at prayer time</string>
+    <string name="au_source">Sound</string>
+    <string name="au_chime">Gentle chime (built in)</string>
+    <string name="au_custom">Uploaded audio (adhan)</string>
+    <string name="au_custom_missing">Uploaded audio (none uploaded yet)</string>
+    <string name="au_for">Play for %1$s</string>
+    <string name="au_volume">Volume (relative to TV)</string>
+    <string name="au_night_mute">Silent during night mode</string>
+    <string name="au_test">Play test sound</string>
+    <string name="au_hint">Sound uses the TV\'s media volume. Upload an adhan recording you have the rights to from the phone admin panel.</string>
+
+    <!-- Weather -->
+    <string name="we_enabled">Show weather</string>
+    <string name="we_refresh">Refresh every</string>
+    <string name="we_unit">Temperature unit</string>
+    <string name="we_humidity">Show humidity</string>
+    <string name="we_url">Service URL</string>
+    <string name="we_key">API key (optional)</string>
+    <string name="we_hint">Weather by Open-Meteo. Only the rounded city coordinates are sent. Free for non-commercial use.</string>
+
+    <!-- Kiosk -->
+    <string name="ki_enabled">Kiosk mode</string>
+    <string name="ki_enabled_hint">BACK no longer leaves the display. Exit from Settings.</string>
+    <string name="ki_autostart">Start after the TV box boots</string>
+    <string name="ki_home">Offer SalahView as Home app</string>
+    <string name="ki_home_hint">Then choose SalahView when Android asks for a Home app (see the setup guide).</string>
+    <string name="ki_pin">Admin PIN</string>
+    <string name="ki_pin_set">Set or change PIN</string>
+    <string name="ki_pin_remove">Remove PIN</string>
+    <string name="ki_pin_none">No PIN — settings are unprotected</string>
+    <string name="ki_pin_active">PIN protects settings</string>
+    <string name="ki_rerun_setup">Run first-time setup again</string>
+    <string name="ki_reset">Reset all settings</string>
+    <string name="ki_reset_confirm">Reset every setting to the defaults?</string>
+    <string name="pin_enter">Enter admin PIN</string>
+    <string name="pin_new">Choose a 4–8 digit PIN</string>
+    <string name="pin_wrong">Incorrect PIN</string>
+    <string name="recovery_title">Owner recovery</string>
+    <string name="recovery_body">Turn off kiosk mode and remove the admin PIN?</string>
+    <string name="recovery_confirm">Turn off and remove PIN</string>
+
+    <!-- Remote admin -->
+    <string name="ra_enabled">Allow phone admin on this Wi-Fi</string>
+    <string name="ra_address">Open on your phone</string>
+    <string name="ra_code">Pairing code</string>
+    <string name="ra_new_code">Generate a new pairing code</string>
+    <string name="ra_no_network">Connect the TV box to Wi-Fi or Ethernet first</string>
+    <string name="ra_hint">Only devices on the same local network can connect. Never forward this port on your router.</string>
+    <string name="ra_failed">Could not start the admin panel (port in use?)</string>
+
+    <!-- Demo -->
+    <string name="demo_title">Preview modes</string>
+    <string name="demo_hint">Preview shifts SalahView\'s clock so you can check each state now. Real settings are not changed.</string>
+    <string name="demo_fajr">Fajr adhan (in 15 s)</string>
+    <string name="demo_sunrise">After Fajr · sunrise countdown</string>
+    <string name="demo_dhuhr">Dhuhr adhan</string>
+    <string name="demo_asr">Asr · pre-prayer</string>
+    <string name="demo_maghrib">Maghrib adhan</string>
+    <string name="demo_iqamah">Maghrib iqamah countdown</string>
+    <string name="demo_in_prayer">Prayer in progress</string>
+    <string name="demo_post">After prayer</string>
+    <string name="demo_isha">Isha adhan</string>
+    <string name="demo_midnight">Midnight transition</string>
+    <string name="demo_jumuah">Friday · Jumu\'ah</string>
+    <string name="demo_ramadan">Ramadan · fasting</string>
+    <string name="demo_iftar">Ramadan · iftar</string>
+    <string name="demo_suhoor">Ramadan · suhoor</string>
+    <string name="demo_eid_countdown">Eid countdown</string>
+    <string name="demo_eid_day">Eid day</string>
+    <string name="demo_night">Night mode</string>
+    <string name="demo_offline">Offline (no internet)</string>
+
+    <!-- About -->
+    <string name="ab_version">Version %1$s</string>
+    <string name="ab_privacy">SalahView collects no personal data and has no analytics. The only network requests are optional weather (rounded coordinates) and the optional local admin panel.</string>
+    <string name="ab_licenses">Fonts: Outfit, Noto Kufi Arabic, Amiri Quran (SIL OFL 1.1). Qur\'an data: quran-json (CC BY-SA 4.0). Prayer calculations: astronomical algorithms after J. Meeus, verified against the Adhan library.</string>
+
+    <!-- Setup wizard -->
+    <string name="wz_welcome_title">Welcome to SalahView</string>
+    <string name="wz_welcome_body">A calm, always-on prayer display for your home or masjid. Setup takes about a minute and can be changed later from Settings.</string>
+    <string name="wz_begin">Begin</string>
+    <string name="wz_next">Next</string>
+    <string name="wz_back">Back</string>
+    <string name="wz_location_title">Location</string>
+    <string name="wz_location_body">Prayer times are calculated from coordinates. Choose your city; you can enter exact coordinates later.</string>
+    <string name="wz_method_title">Calculation method</string>
+    <string name="wz_method_body">Use the convention followed by your local mosques or religious authority.</string>
+    <string name="wz_asr_title">Asr method</string>
+    <string name="wz_asr_body">The Hanafi school times Asr later (shadow twice the object\'s length).</string>
+    <string name="wz_iqamah_title">Iqamah</string>
+    <string name="wz_iqamah_body">Minutes between adhan and iqamah. Fixed times and Friday variations are available in Settings.</string>
+    <string name="wz_language_title">Language</string>
+    <string name="wz_theme_title">Theme</string>
+    <string name="wz_finish_title">All set</string>
+    <string name="wz_finish_body">SalahView will now show the prayer display. Press OK on the remote at any time for the menu.</string>
+    <string name="wz_start">Start SalahView</string>
+    <string name="wz_step">Step %1$s of %2$s</string>
+</resources>
