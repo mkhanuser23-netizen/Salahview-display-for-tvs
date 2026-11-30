@@ -53,7 +53,7 @@ fun BigClock(
             Column(Modifier.padding(start = 10.dp, bottom = (size.value * 0.02f).dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (!ui.use24h) {
                     BasicText(
-                        if (Formats.isPm(t)) (if (ui.isArabic) "م" else "PM") else (if (ui.isArabic) "ص" else "AM"),
+                        com.salahview.tv.ui.Labels.amPmText(Formats.isPm(t), ui),
                         style = TextStyle(color = p.textDim, fontSize = (size.value * 0.16f).sp, fontFamily = ui.uiFont, fontWeight = FontWeight.Medium),
                     )
                 }

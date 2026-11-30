@@ -42,6 +42,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val admin = container.admin
     val audio = container.audio
     val demo = container.demo
+    val updates = container.updates
 
     /** Bumped when the device clock or time zone changes, to rebuild time-zone-dependent state. */
     private val clockEpoch = MutableStateFlow(0)
@@ -117,7 +118,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (Duration.between(e.adhan, state.now).seconds > 90) return
         if (!s.audio.enabled || !s.audio.playsFor(e.prayer)) return
         if (s.audio.muteDuringNight && state.isNight && !isDemo) return
-        audio.play(s.audio)
+        audio.play(s.audio, e.prayer)
     }
 
     fun onClockChanged() { clockEpoch.value++ }

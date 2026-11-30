@@ -101,24 +101,6 @@ class AppBehaviourTest {
     }
 
     @Test
-    fun okOnDashboardOpensMenu() {
-        container().settings.replace(SalahSettings(setupCompleted = true))
-        val vm = MainViewModel(app)
-        compose.setContent { SalahViewRoot(vm) {} }
-        compose.waitUntil(30_000) { vm.frame.value != null }
-        compose.waitForIdle()
-        compose.onRoot().performKeyInput { pressKey(Key.DirectionCenter) }
-        compose.waitForIdle()
-        compose.onNodeWithText("Settings").assertExists()
-        compose.onNodeWithText("Qiblah").assertExists()
-        compose.onNodeWithText("Back to display").assertIsFocused()
-        compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
-        compose.onNodeWithText("Watch TV").assertIsFocused()
-        compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
-        compose.onNodeWithText("Settings").assertIsFocused()
-    }
-
-    @Test
     fun firstRunShowsSetupWizard() {
         container().settings.replace(SalahSettings(setupCompleted = false))
         val vm = MainViewModel(app)
@@ -170,10 +152,38 @@ class ArabicRtlTest {
         compose.setContent { SalahViewRoot(vm) {} }
         compose.waitUntil(30_000) { vm.frame.value != null }
         compose.waitForIdle()
-        // The arch ("next prayer") sits on the left in RTL, the location on the right.
-        val arch = compose.onNodeWithText("الصلاة القادمة").getBoundsInRoot()
+        // In RTL the location is on the right and the dates on the left.
+        // Independent of the time of day: the Hijri date (ends in هـ) sits at the start (left) in RTL.
+        val arch = compose.onNodeWithText("هـ", substring = true).getBoundsInRoot()
         val location = compose.onNodeWithText("أبو ظبي، الإمارات").getBoundsInRoot()
         assertTrue(arch.left < location.left)
         assertTrue(location.right.value > 700f)
+    }
+}
+
+@OptIn(ExperimentalTestApi::class)
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi")
+class DashboardMenuTest {
+    @get:Rule val compose = createComposeRule()
+    private val app: Application get() = ApplicationProvider.getApplicationContext()
+    private fun container() = (app as SalahViewApp).container
+
+    @Test
+    fun okOnDashboardOpensMenu() {
+        container().settings.replace(SalahSettings(setupCompleted = true))
+        val vm = MainViewModel(app)
+        compose.setContent { SalahViewRoot(vm) {} }
+        compose.waitUntil(30_000) { vm.frame.value != null }
+        compose.waitForIdle()
+        compose.onRoot().performKeyInput { pressKey(Key.DirectionCenter) }
+        compose.waitForIdle()
+        compose.onNodeWithText("Settings").assertExists()
+        compose.onNodeWithText("Qiblah").assertExists()
+        compose.onNodeWithText("Back to display").assertIsFocused()
+        compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
+        compose.onNodeWithText("Watch TV").assertIsFocused()
+        compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
+        compose.onNodeWithText("Settings").assertIsFocused()
     }
 }

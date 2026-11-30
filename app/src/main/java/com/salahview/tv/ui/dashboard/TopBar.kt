@@ -46,12 +46,12 @@ fun TopBar(
     val p = LocalPalette.current
     val ui = LocalUi.current
     val loc = settings.location
-    val city = if (ui.isArabic && loc.cityArabic.isNotBlank()) loc.cityArabic else loc.city
-    val country = if (ui.isArabic && loc.countryArabic.isNotBlank()) loc.countryArabic else loc.country
+    val city = if (ui.isRtl && loc.cityArabic.isNotBlank()) loc.cityArabic else loc.city
+    val country = if (ui.isRtl && loc.countryArabic.isNotBlank()) loc.countryArabic else loc.country
     Row(modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
         StarMark(p.gold, 9.dp)
         Spacer(Modifier.width(9.dp))
-        T(if (country.isBlank()) city else city + (if (ui.isArabic) "، " else ", ") + country, size = 17.sp, color = p.text, maxLines = 1)
+        T(if (country.isBlank()) city else city + (if (ui.isRtl) "، " else ", ") + country, size = 17.sp, color = p.text, maxLines = 1)
         if (s.today.approximated) {
             Spacer(Modifier.width(8.dp))
             T(stringResource(R.string.approximate), size = 11.sp, color = p.gold)

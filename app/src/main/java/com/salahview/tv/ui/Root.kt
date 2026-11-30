@@ -5,6 +5,10 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,6 +39,7 @@ import com.salahview.tv.ui.settings.DialogSpec
 import com.salahview.tv.ui.settings.SettingsScreen
 import com.salahview.tv.ui.setup.SetupWizard
 import com.salahview.tv.ui.watchtv.WatchTvScreen
+import com.salahview.tv.update.UpdateState
 import com.salahview.tv.ui.theme.Localized
 import com.salahview.tv.ui.theme.LocalPalette
 import com.salahview.tv.ui.theme.LocalUi
@@ -54,6 +59,7 @@ fun SalahViewRoot(vm: MainViewModel, onExit: () -> Unit) {
     val effective by vm.effectiveSettings.collectAsStateWithLifecycle()
     val frame by vm.frame.collectAsStateWithLifecycle()
     val weather by vm.weather.view.collectAsStateWithLifecycle()
+    val update by vm.updates.state.collectAsStateWithLifecycle()
     var screen by rememberSaveable { mutableStateOf(Screen.DASHBOARD) }
     var menuOpen by remember { mutableStateOf(false) }
     var recoveryOpen by remember { mutableStateOf(false) }
@@ -71,7 +77,7 @@ fun SalahViewRoot(vm: MainViewModel, onExit: () -> Unit) {
             Screen.WATCH_TV -> WatchTvScreen { screen = Screen.DASHBOARD }
             Screen.DEMO -> DemoScreen(onPick = { vm.startDemo(it); screen = Screen.DASHBOARD }, onBack = { screen = Screen.DASHBOARD })
             Screen.DASHBOARD -> DashboardHost(
-                vm, settings, effective, frame, weather,
+                vm, settings, effective, frame, weather, update,
                 menuOpen = menuOpen,
                 onMenu = { menuOpen = it },
                 onRecovery = { recoveryOpen = true },
@@ -96,6 +102,7 @@ private fun DashboardHost(
     effective: SalahSettings,
     frame: Frame?,
     weather: com.salahview.core.weather.WeatherView,
+    update: UpdateState,
     menuOpen: Boolean,
     onMenu: (Boolean) -> Unit,
     onRecovery: () -> Unit,
@@ -113,7 +120,10 @@ private fun DashboardHost(
             .onKeyEvent { e ->
                 if (e.type != KeyEventType.KeyUp || menuOpen) return@onKeyEvent false
                 when (e.key) {
-                    Key.DirectionCenter, Key.Enter, Key.NumPadEnter, Key.Menu, Key.ButtonSelect -> { onMenu(true); true }
+                    // OK/Select, Menu, and (for TV remotes over HDMI-CEC) INFO and the coloured A–D keys.
+                    Key.DirectionCenter, Key.Enter, Key.NumPadEnter, Key.Menu, Key.ButtonSelect,
+                    Key.Info, Key.ProgramRed, Key.ProgramGreen, Key.ProgramYellow, Key.ProgramBlue,
+                    -> { onMenu(true); true }
                     Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight -> {
                         keys.addLast(e.key)
                         while (keys.size > RECOVERY.size) keys.removeFirst()
@@ -127,11 +137,13 @@ private fun DashboardHost(
         if (frame != null) {
             val demo = frame.demo
             Dashboard(frame, effective, weather, demo?.let { stringResource(demoLabelRes(it.scenario)) })
+            UpdateNotice(update, Modifier.align(androidx.compose.ui.Alignment.TopCenter))
         }
         if (menuOpen) {
             val demoActive = frame?.demo != null
             val items = buildList {
                 add(MenuItem(stringResource(R.string.menu_back)) { onMenu(false) })
+                updateMenuLabel(update)?.let { label -> add(MenuItem(label) { vm.updates.install() }) }
                 add(MenuItem(stringResource(R.string.menu_watch_tv)) { navigate(Screen.WATCH_TV) })
                 add(MenuItem(stringResource(R.string.menu_settings)) { navigate(Screen.SETTINGS) })
                 add(MenuItem(stringResource(R.string.menu_qibla)) { navigate(Screen.QIBLA) })
@@ -158,4 +170,33 @@ fun ThemeScope(settings: SalahSettings, night: Boolean, content: @Composable () 
             }
         }
     }
+}
+
+/** Menu entry for an available/in-progress update, or null when there is nothing to do. */
+@Composable
+private fun updateMenuLabel(u: UpdateState): String? = when (u) {
+    is UpdateState.Available -> stringResource(R.string.menu_update, u.release.version)
+    is UpdateState.NeedsPermission -> stringResource(R.string.menu_update, u.release.version)
+    is UpdateState.Downloading -> stringResource(R.string.update_downloading, u.percent.toString())
+    is UpdateState.Failed -> u.release?.let { stringResource(R.string.menu_update, it.version) }
+    else -> null
+}
+
+/** Small, calm notice on the prayer screen while an update is waiting or downloading. */
+@Composable
+private fun UpdateNotice(u: UpdateState, modifier: Modifier) {
+    val text = when (u) {
+        is UpdateState.Available -> stringResource(R.string.update_available, u.release.version)
+        is UpdateState.Downloading -> stringResource(R.string.update_downloading, u.percent.toString())
+        is UpdateState.NeedsPermission -> stringResource(R.string.update_allow_install)
+        is UpdateState.Failed -> if (u.release != null) stringResource(R.string.update_failed) else null
+        else -> null
+    } ?: return
+    val p = LocalPalette.current
+    com.salahview.tv.ui.components.T(
+        text, size = 11.sp, color = p.gold, maxLines = 1,
+        modifier = modifier.padding(top = 6.dp)
+            .background(p.bgTop.copy(alpha = 0.85f), androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+            .padding(horizontal = 12.dp, vertical = 3.dp),
+    )
 }

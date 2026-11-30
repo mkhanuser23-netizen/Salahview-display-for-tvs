@@ -14,14 +14,17 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import java.security.MessageDigest
 
+/** Uploaded audio: the regular adhan, and an optional separate Fajr adhan. */
+enum class AudioSlot(val fileName: String) { ADHAN("adhan"), FAJR("adhan_fajr") }
+
 /** What the admin API needs from the running app. Implemented in the Android layer. */
 interface AdminBackend {
     fun currentSettings(): SalahSettings
     /** Persists and applies already-validated settings. */
     fun applySettings(settings: SalahSettings)
     fun statusJson(): String
-    fun saveAudio(bytes: ByteArray, mimeType: String): Boolean
-    fun deleteAudio()
+    fun saveAudio(bytes: ByteArray, mimeType: String, slot: AudioSlot): Boolean
+    fun deleteAudio(slot: AudioSlot)
     fun adminPageHtml(): String
     fun nowMillis(): Long = System.currentTimeMillis()
 }
@@ -63,7 +66,7 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
         "PUT /api/settings" -> putSettings(req)
         "GET /api/status" -> HttpResponse.json(200, backend.statusJson())
         "POST /api/audio" -> uploadAudio(req)
-        "DELETE /api/audio" -> { backend.deleteAudio(); HttpResponse.json(200, """{"ok":true}""") }
+        "DELETE /api/audio" -> { backend.deleteAudio(slotOf(req)); HttpResponse.json(200, """{"ok":true}""") }
         "POST /api/logout" -> { tokens.remove(bearer(req)); HttpResponse.json(200, """{"ok":true}""") }
         else -> HttpResponse.json(404, """{"error":"not found"}""")
     }
@@ -144,9 +147,12 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
         if (type !in AUDIO_TYPES) return HttpResponse.json(415, """{"error":"use mp3, m4a, ogg or wav"}""")
         if (req.body.isEmpty()) return HttpResponse.json(400, """{"error":"empty file"}""")
         if (!looksLikeAudio(req.body)) return HttpResponse.json(415, """{"error":"file is not a recognised audio format"}""")
-        return if (backend.saveAudio(req.body, type)) HttpResponse.json(200, """{"ok":true}""")
+        return if (backend.saveAudio(req.body, type, slotOf(req))) HttpResponse.json(200, """{"ok":true}""")
         else HttpResponse.json(500, """{"error":"could not save"}""")
     }
+
+    private fun slotOf(req: HttpRequest): AudioSlot =
+        if (req.query.split('&').any { it.equals("slot=fajr", ignoreCase = true) }) AudioSlot.FAJR else AudioSlot.ADHAN
 
     companion object {
         const val TOKEN_TTL_MS = 12 * 60 * 60 * 1000L

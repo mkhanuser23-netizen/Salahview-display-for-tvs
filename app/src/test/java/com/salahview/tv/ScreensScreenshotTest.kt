@@ -72,6 +72,14 @@ class ScreensScreenshotTest {
         compose.onRoot().captureRoboImage("build/screenshots/25_menu.png")
     }
 
+    @Test fun settings_urdu() {
+        val s = base.copy(language = AppLanguage.URDU)
+        val vm = vm()
+        compose.setContent { ThemeScope(s, false) { SettingsScreen(vm, s, {}, {}) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/30_settings_urdu.png")
+    }
+
     @Test fun watchTv() {
         compose.setContent { ThemeScope(base, false) { com.salahview.tv.ui.watchtv.WatchTvScreen {} } }
         compose.onRoot().captureRoboImage("build/screenshots/27_watch_tv.png")

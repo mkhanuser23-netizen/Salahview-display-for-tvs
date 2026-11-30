@@ -15,19 +15,19 @@ data class HijriDate(val year: Int, val month: Int, val day: Int) {
     val isRamadan: Boolean get() = month == 9
 }
 
-enum class HijriMonth(val english: String, val arabic: String) {
-    MUHARRAM("Muharram", "محرم"),
-    SAFAR("Safar", "صفر"),
-    RABI_AL_AWWAL("Rabi' al-Awwal", "ربيع الأول"),
-    RABI_AL_THANI("Rabi' al-Thani", "ربيع الآخر"),
-    JUMADA_AL_ULA("Jumada al-Ula", "جمادى الأولى"),
-    JUMADA_AL_AKHIRAH("Jumada al-Akhirah", "جمادى الآخرة"),
-    RAJAB("Rajab", "رجب"),
-    SHABAN("Sha'ban", "شعبان"),
-    RAMADAN("Ramadan", "رمضان"),
-    SHAWWAL("Shawwal", "شوال"),
-    DHU_AL_QIDAH("Dhu al-Qi'dah", "ذو القعدة"),
-    DHU_AL_HIJJAH("Dhu al-Hijjah", "ذو الحجة"),
+enum class HijriMonth(val english: String, val arabic: String, val urdu: String) {
+    MUHARRAM("Muharram", "محرم", "محرم"),
+    SAFAR("Safar", "صفر", "صفر"),
+    RABI_AL_AWWAL("Rabi' al-Awwal", "ربيع الأول", "ربیع الاول"),
+    RABI_AL_THANI("Rabi' al-Thani", "ربيع الآخر", "ربیع الثانی"),
+    JUMADA_AL_ULA("Jumada al-Ula", "جمادى الأولى", "جمادی الاول"),
+    JUMADA_AL_AKHIRAH("Jumada al-Akhirah", "جمادى الآخرة", "جمادی الثانی"),
+    RAJAB("Rajab", "رجب", "رجب"),
+    SHABAN("Sha'ban", "شعبان", "شعبان"),
+    RAMADAN("Ramadan", "رمضان", "رمضان"),
+    SHAWWAL("Shawwal", "شوال", "شوال"),
+    DHU_AL_QIDAH("Dhu al-Qi'dah", "ذو القعدة", "ذوالقعدہ"),
+    DHU_AL_HIJJAH("Dhu al-Hijjah", "ذو الحجة", "ذوالحجہ"),
 }
 
 /**

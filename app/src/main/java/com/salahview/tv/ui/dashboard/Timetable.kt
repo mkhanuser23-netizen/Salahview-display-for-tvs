@@ -66,7 +66,7 @@ fun Timetable(s: DisplayState, showIqamah: Boolean, modifier: Modifier = Modifie
     val cells = buildList {
         if (s.ramadan != null && day.isRamadan) {
             add(
-                Cell(stringResource(R.string.imsak), if (ui.bilingual) (if (ui.isArabic) "Imsak" else "الإمساك") else null, !ui.isArabic,
+                Cell(stringResource(R.string.imsak), if (ui.bilingual) (if (ui.isRtl) "Imsak" else "الإمساك") else null, !ui.isRtl,
                     day.imsak, null, isCurrent = false, isNext = false, isPast = s.now.isAfter(day.imsak), muted = true, zone = zone),
             )
         }
@@ -85,7 +85,7 @@ fun Timetable(s: DisplayState, showIqamah: Boolean, modifier: Modifier = Modifie
                 Cell(
                     title = Labels.prayer(prayer, jumuah),
                     secondary = if (ui.bilingual) Labels.secondary(prayer, ui, jumuah) else null,
-                    secondaryArabic = !ui.isArabic,
+                    secondaryArabic = !ui.isRtl,
                     time = time,
                     sub = sub,
                     isCurrent = isCurrent,
@@ -142,11 +142,11 @@ private fun TimetableCell(c: Cell, modifier: Modifier) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 T(
-                    if (ui.isArabic) c.title else c.title.uppercase(),
-                    size = if (ui.isArabic) 14.sp else 12.sp,
+                    if (ui.isRtl) c.title else c.title.uppercase(),
+                    size = if (ui.isRtl) 14.sp else 12.sp,
                     color = if (c.isCurrent || c.isNext) p.text else p.textDim,
                     weight = FontWeight.Medium,
-                    letterSpacing = if (ui.isArabic) 0.sp else 0.16.em,
+                    letterSpacing = if (ui.isRtl) 0.sp else 0.16.em,
                     maxLines = 1,
                 )
                 if (c.secondary != null) {

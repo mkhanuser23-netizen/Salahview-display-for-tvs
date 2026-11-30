@@ -55,7 +55,7 @@ brightness, and **wake before Fajr** (default 30 min). Night mode never activate
 adhan, iqamah or prayer states. The dark-screen style only applies when explicitly chosen.
 
 ## Language
-English or العربية (full right-to-left layout).
+English, العربية or **اردو** (full right-to-left layout, Urdu dates and Hijri month names).
 
 ## Content & announcements
 **Qur'an script**: Madinah (Uthmani) or **IndoPak (South Asian)** as in Qur'ans printed in
@@ -65,7 +65,8 @@ added on the TV or from the phone panel.
 
 ## Audio
 Off by default. When enabled: built-in gentle chime or an uploaded adhan recording (upload
-from the phone panel), per-prayer selection, relative volume, silent during night mode, test
+from the phone panel). A **separate Fajr adhan** can also be uploaded (phone panel → Fajr
+adhan); if none is uploaded, Fajr uses the regular adhan. Also: per-prayer selection, relative volume, silent during night mode, test
 button. Audio plays only at the adhan moment (never replayed after a restart).
 
 ## Weather
@@ -87,6 +88,18 @@ night mode, content, announcements, audio (including uploading an adhan file) an
 It cannot change the kiosk PIN or the panel itself. The service is also advertised via
 DNS-SD as "SalahView" (`_http._tcp`); a plain `salahview.local` host name is **not**
 guaranteed to resolve on every phone/router, so the TV always shows its IP address.
+
+## Updates (sideloaded version)
+SalahView checks GitHub for a newer version every 12 hours when online (Settings → About →
+*Check for updates automatically*). When one exists, a small notice appears at the top of the
+prayer screen: press **OK → Install update**. The first time, Android asks you to allow
+SalahView to install apps; allow it, press BACK and choose *Install update* again. Android then
+shows its own install confirmation. Settings are kept. Only a normal request to GitHub is
+made; no data is sent.
+
+## Using only the TV's remote
+See INSTALL_MI_BOX.md §3b (HDMI-CEC / Samsung Anynet+). The menu also opens with INFO or the
+coloured A/B/C/D buttons.
 
 ## Watch TV (switching back to normal TV channels)
 Menu → **Watch TV** shows, in English and Urdu, how to switch the television back to normal

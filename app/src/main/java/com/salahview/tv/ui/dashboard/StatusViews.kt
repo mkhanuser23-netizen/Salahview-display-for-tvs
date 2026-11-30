@@ -118,7 +118,7 @@ fun EidPanel(e: EidState, settings: SalahSettings, s: DisplayState, modifier: Mo
             Crescent(p.gold, 16.dp)
             Spacer(Modifier.width(10.dp))
             T(name, size = 20.sp, color = p.text, weight = FontWeight.Light, maxLines = 1)
-            if (!ui.isArabic) {
+            if (!ui.isRtl) {
                 Spacer(Modifier.width(12.dp))
                 T(arabic, size = 20.sp, family = Fonts.AmiriQuran, color = p.gold, maxLines = 1)
             }
@@ -126,9 +126,9 @@ fun EidPanel(e: EidState, settings: SalahSettings, s: DisplayState, modifier: Mo
         Spacer(Modifier.height(4.dp))
         when (e.phase) {
             EidPhase.CELEBRATION -> {
-                val msg = if (ui.isArabic) settings.eid.messageArabic.ifBlank { settings.eid.messageEnglish } else settings.eid.messageEnglish
+                val msg = if (ui.isRtl) settings.eid.messageArabic.ifBlank { settings.eid.messageEnglish } else settings.eid.messageEnglish
                 T(msg, size = 30.sp, color = p.gold, weight = FontWeight.Light)
-                if (!ui.isArabic && settings.eid.messageArabic.isNotBlank()) {
+                if (!ui.isRtl && settings.eid.messageArabic.isNotBlank()) {
                     T(settings.eid.messageArabic, size = 26.sp, family = Fonts.AmiriQuran, color = p.textDim)
                 }
             }
@@ -162,14 +162,14 @@ fun PrayerTimeScreen(s: DisplayState, modifier: Modifier = Modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             StarMark(p.gold, 8.dp)
             Spacer(Modifier.width(10.dp))
-            T(if (ui.isArabic) stringResource(R.string.adhan) else stringResource(R.string.adhan).uppercase(), size = 13.sp, color = p.gold,
-                letterSpacing = if (ui.isArabic) 0.sp else 0.3.em, weight = FontWeight.Medium)
+            T(if (ui.isRtl) stringResource(R.string.adhan) else stringResource(R.string.adhan).uppercase(), size = 13.sp, color = p.gold,
+                letterSpacing = if (ui.isRtl) 0.sp else 0.3.em, weight = FontWeight.Medium)
             Spacer(Modifier.width(10.dp))
             StarMark(p.gold, 8.dp)
         }
         Spacer(Modifier.height(6.dp))
         T(Labels.arabic(e.prayer, e.isJumuah), size = 76.sp, family = Fonts.AmiriQuran, color = p.gold, maxLines = 1, lineHeight = 1.25.em)
-        if (!ui.isArabic || ui.bilingual) {
+        if (!ui.isRtl || ui.bilingual) {
             T(Labels.secondary(e.prayer, ui.copy(language = com.salahview.core.settings.AppLanguage.ARABIC), e.isJumuah).uppercase(),
                 size = 24.sp, color = p.text, weight = FontWeight.Light, letterSpacing = 0.3.em)
         }

@@ -21,8 +21,8 @@ android {
         applicationId = "com.salahview.tv"
         minSdk = 23
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -50,8 +50,14 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            // Sideloaded builds can update themselves from the GitHub releases page.
+            buildConfigField("boolean", "SELF_UPDATE", "true")
+            buildConfigField("String", "UPDATE_REPO", "\"mkhanuser23-netizen/Salahview-display-for-tvs\"")
         }
         release {
+            // Play builds update through the store (and Play restricts install permissions).
+            buildConfigField("boolean", "SELF_UPDATE", "false")
+            buildConfigField("String", "UPDATE_REPO", "\"\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -72,7 +78,7 @@ android {
     }
 
     // Only ship the languages SalahView actually supports (drops library translations).
-    androidResources { localeFilters += listOf("en", "ar") }
+    androidResources { localeFilters += listOf("en", "ar", "ur") }
 
     bundle {
         // The app switches language itself (Settings → Language), so every device must

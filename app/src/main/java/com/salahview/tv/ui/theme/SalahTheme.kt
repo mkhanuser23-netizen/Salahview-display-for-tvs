@@ -32,9 +32,11 @@ data class UiPrefs(
     val bilingual: Boolean,
     val animation: AnimationLevel,
 ) {
-    val isArabic get() = language == AppLanguage.ARABIC
+    /** Right-to-left, Arabic-script UI (Arabic or Urdu). */
+    val isRtl get() = language != AppLanguage.ENGLISH
+    val isUrdu get() = language == AppLanguage.URDU
     /** Main UI family for the current language. */
-    val uiFont: FontFamily get() = if (isArabic) Fonts.Kufi else Fonts.Outfit
+    val uiFont: FontFamily get() = if (isRtl) Fonts.Kufi else Fonts.Outfit
     /** Family for digits (Arabic-Indic digits need the Kufi font). */
     val numberFont: FontFamily get() = if (numerals == Numerals.ARABIC_INDIC) Fonts.Kufi else Fonts.Outfit
     val motion: Boolean get() = animation != AnimationLevel.OFF
@@ -91,7 +93,7 @@ fun Localized(language: AppLanguage, content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalContext provides LocalizedContextWrapper(base, localized.first),
         LocalConfiguration provides localized.second,
-        LocalLayoutDirection provides if (language == AppLanguage.ARABIC) LayoutDirection.Rtl else LayoutDirection.Ltr,
+        LocalLayoutDirection provides if (language != AppLanguage.ENGLISH) LayoutDirection.Rtl else LayoutDirection.Ltr,
     ) { content() }
 }
 

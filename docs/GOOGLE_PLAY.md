@@ -47,6 +47,11 @@ About and Content).
 Open-Meteo's free API is for non-commercial use; a paid app or a commercial deployment needs
 an Open-Meteo commercial plan (set its URL/key in Settings → Weather) or another provider.
 
+## Self-updater
+The in-app updater (and the `REQUEST_INSTALL_PACKAGES` permission it needs) exists only in the
+sideload/debug build (`app/src/debug/AndroidManifest.xml`, `BuildConfig.SELF_UPDATE`). The
+release (Play) build has neither, as Play policy requires.
+
 ## Release steps
 1. Bump `versionCode`/`versionName`. 2. `./gradlew test lintDebug bundleRelease`.
 3. Upload `app-release.aab` (Play App Signing recommended; keep your upload key safe).

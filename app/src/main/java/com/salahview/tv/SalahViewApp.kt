@@ -7,6 +7,7 @@ import com.salahview.tv.data.ContentRepository
 import com.salahview.tv.data.SettingsRepository
 import com.salahview.tv.data.WeatherService
 import com.salahview.tv.demo.DemoController
+import com.salahview.tv.update.UpdateManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -30,4 +31,5 @@ class AppContainer(app: Application) {
     val weather = WeatherService(app, settings.settings, demo.state, appScope)
     val audio = PrayerAudioPlayer(app)
     val admin = AdminServerController(app, settings, appScope)
+    val updates = UpdateManager(app, settings.settings, weather.isOnline, appScope)
 }

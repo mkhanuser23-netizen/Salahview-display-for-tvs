@@ -32,6 +32,7 @@ data class SalahSettings(
     val weather: WeatherSettings = WeatherSettings(),
     val kiosk: KioskSettings = KioskSettings(),
     val remoteAdmin: RemoteAdminSettings = RemoteAdminSettings(),
+    val updates: UpdateSettings = UpdateSettings(),
 ) {
     companion object {
         const val CURRENT_SCHEMA = 1
@@ -230,7 +231,7 @@ data class NightSettings(
 )
 
 @Serializable
-enum class AppLanguage(val tag: String) { ENGLISH("en"), ARABIC("ar") }
+enum class AppLanguage(val tag: String) { ENGLISH("en"), ARABIC("ar"), URDU("ur") }
 
 @Serializable
 data class Announcement(
@@ -319,6 +320,10 @@ data class KioskSettings(
     val pinHash: String = "",
     val pinSalt: String = "",
 )
+
+/** Self-update for sideloaded installs (Google Play builds update through the store). */
+@Serializable
+data class UpdateSettings(val autoCheck: Boolean = true)
 
 @Serializable
 data class RemoteAdminSettings(

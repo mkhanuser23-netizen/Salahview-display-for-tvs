@@ -114,7 +114,7 @@ fun QiblaScreen(settings: SalahSettings, onBack: () -> Unit) {
                 T(stringResource(R.string.qibla_bearing) + " · " + Qibla.COMPASS_EN[Qibla.compassPoint(bearing)], size = 16.sp, color = p.textDim)
                 T(stringResource(R.string.qibla_distance, Formats.digits(distance.roundToInt().toString(), ui.numerals)), size = 15.sp, color = p.textDim)
                 Spacer(Modifier.height(8.dp))
-                val place = if (ui.isArabic) settings.location.cityArabic.ifBlank { settings.location.city } else settings.location.city
+                val place = if (ui.isRtl) settings.location.cityArabic.ifBlank { settings.location.city } else settings.location.city
                 T(
                     if (heading != null) stringResource(R.string.qibla_sensor_live)
                     else stringResource(R.string.qibla_no_sensor, place, Formats.digits("${bearing.roundToInt()}°", ui.numerals)),

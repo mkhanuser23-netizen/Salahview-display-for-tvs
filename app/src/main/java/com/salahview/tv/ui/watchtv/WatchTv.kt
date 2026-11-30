@@ -61,9 +61,12 @@ fun WatchTvHint(modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         T(stringResource(R.string.watch_tv_hint), size = 10.sp, color = p.textFaint, maxLines = 1)
-        Spacer(Modifier.width(10.dp))
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-            T(URDU_HINT, size = 10.sp, color = p.textFaint, family = Fonts.Kufi, maxLines = 1)
+        // In Urdu mode the line above is already Urdu; otherwise add the Urdu version too.
+        if (!com.salahview.tv.ui.theme.LocalUi.current.isUrdu) {
+            Spacer(Modifier.width(10.dp))
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                T(URDU_HINT, size = 10.sp, color = p.textFaint, family = Fonts.Kufi, maxLines = 1)
+            }
         }
     }
 }

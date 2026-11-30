@@ -61,6 +61,20 @@ setup wizard (Abu Dhabi is pre-selected).
 - **Audio**: adhan/notification audio uses the box's media volume. If the TV is muted or
   audio is routed elsewhere, nothing is heard; SalahView never forces volume.
 
+## 3b. Use only the TV's remote (HDMI-CEC / Samsung Anynet+)
+
+The Mi Box must stay plugged in (it runs SalahView), but its remote is optional:
+1. **Samsung TV**: *Settings → General → External Device Manager → Anynet+ (HDMI-CEC) → On*
+   (older models: *System → Anynet+*).
+2. **Mi Box**: *Settings → Device Preferences → Inputs (or Display & Sound) → HDMI control /
+   Consumer Electronic Control (CEC)* → turn on **HDMI control**, and ideally **Device auto
+   power off** and **TV auto power on**.
+3. Unplug the Mi Box power for 10 seconds and plug it back in once, so both devices re-detect.
+
+Now the Samsung remote's arrows, middle button and RETURN control SalahView; the menu also
+opens with **INFO** or the coloured **A/B/C/D** buttons. SOURCE still switches back to normal
+TV. CEC behaviour varies by TV model; if a key does nothing, use the Mi Box remote for it.
+
 ## 4. Auto-start and kiosk mode
 
 In SalahView: **OK → Settings → Kiosk & security**.

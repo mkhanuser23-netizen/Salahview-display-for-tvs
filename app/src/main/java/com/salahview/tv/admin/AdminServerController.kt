@@ -5,6 +5,7 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import com.salahview.core.admin.AdminApi
 import com.salahview.core.admin.AdminBackend
+import com.salahview.core.admin.AudioSlot
 import com.salahview.core.admin.MiniHttpServer
 import com.salahview.core.prayer.Prayer
 import com.salahview.core.schedule.ScheduleEngine
@@ -137,7 +138,8 @@ class AdminServerController(
             put("timeZone", engine.zone.id)
             put("isFriday", day.isFriday)
             put("isRamadan", day.isRamadan)
-            put("customAudio", File(context.filesDir, "audio/adhan").isFile)
+            put("customAudio", File(context.filesDir, "audio/${AudioSlot.ADHAN.fileName}").isFile)
+            put("customFajrAudio", File(context.filesDir, "audio/${AudioSlot.FAJR.fileName}").isFile)
             put("prayers", buildJsonArray {
                 for (p in Prayer.entries) {
                     add(buildJsonObject {
@@ -154,17 +156,19 @@ class AdminServerController(
         }.toString()
     }
 
-    override fun saveAudio(bytes: ByteArray, mimeType: String): Boolean = try {
+    override fun saveAudio(bytes: ByteArray, mimeType: String, slot: AudioSlot): Boolean = try {
         val dir = File(context.filesDir, "audio").apply { mkdirs() }
-        val tmp = File(dir, "adhan.tmp")
+        val tmp = File(dir, "${slot.fileName}.tmp")
         tmp.writeBytes(bytes)
-        tmp.renameTo(File(dir, "adhan"))
+        val target = File(dir, slot.fileName)
+        target.delete()
+        tmp.renameTo(target)
     } catch (_: Exception) {
         false
     }
 
-    override fun deleteAudio() {
-        File(context.filesDir, "audio/adhan").delete()
+    override fun deleteAudio(slot: AudioSlot) {
+        File(context.filesDir, "audio/${slot.fileName}").delete()
     }
 
     override fun adminPageHtml(): String = try {

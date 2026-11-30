@@ -16,12 +16,16 @@ import java.net.URL
 class AdminApiTest {
     private var settings = SalahSettings(setupCompleted = true).let { it.copy(kiosk = it.kiosk.copy(pinHash = "a".repeat(64), pinSalt = "s")) }
     private var audio: ByteArray? = null
+    private var fajrAudio: ByteArray? = null
     private val backend = object : AdminBackend {
         override fun currentSettings() = settings
         override fun applySettings(settings: SalahSettings) { this@AdminApiTest.settings = settings }
         override fun statusJson() = """{"ok":true}"""
-        override fun saveAudio(bytes: ByteArray, mimeType: String): Boolean { audio = bytes; return true }
-        override fun deleteAudio() { audio = null }
+        override fun saveAudio(bytes: ByteArray, mimeType: String, slot: AudioSlot): Boolean {
+            if (slot == AudioSlot.FAJR) fajrAudio = bytes else audio = bytes
+            return true
+        }
+        override fun deleteAudio(slot: AudioSlot) { if (slot == AudioSlot.FAJR) fajrAudio = null else audio = null }
         override fun adminPageHtml() = "<html>SalahView</html>"
     }
     private val api = AdminApi(backend) { "123456" }
@@ -93,6 +97,12 @@ class AdminApiTest {
         assertEquals(415, call("POST", "/api/audio", token = token, type = "audio/mpeg", bytes = ByteArray(100)).first)
         assertEquals(200, call("POST", "/api/audio", token = token, type = "audio/mpeg", bytes = mp3).first)
         assertTrue(audio != null)
+        assertEquals(null, fajrAudio)
+        assertEquals(200, call("POST", "/api/audio?slot=fajr", token = token, type = "audio/mpeg", bytes = mp3).first)
+        assertTrue(fajrAudio != null)
+        assertEquals(200, call("DELETE", "/api/audio?slot=fajr", token = token).first)
+        assertEquals(null, fajrAudio)
+        assertTrue("regular adhan untouched", audio != null)
         assertEquals(413, runCatching { call("POST", "/api/audio", token = token, type = "audio/mpeg", bytes = ByteArray(100 * 1024)).first }.getOrDefault(413))
     }
 

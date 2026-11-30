@@ -42,7 +42,7 @@ object Labels {
     /** Name in the *other* language, for bilingual display. */
     fun secondary(p: Prayer, ui: UiPrefs, jumuah: Boolean = false): String {
         val j = jumuah && p == Prayer.DHUHR
-        return if (ui.isArabic) (if (j) JUMUAH_EN else ENGLISH.getValue(p)) else (if (j) JUMUAH_AR else ARABIC.getValue(p))
+        return if (ui.isRtl) (if (j) JUMUAH_EN else ENGLISH.getValue(p)) else (if (j) JUMUAH_AR else ARABIC.getValue(p))
     }
 
     fun arabic(p: Prayer, jumuah: Boolean = false) = if (jumuah && p == Prayer.DHUHR) JUMUAH_AR else ARABIC.getValue(p)
@@ -51,27 +51,37 @@ object Labels {
     private val MONTHS_AR = listOf("يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر")
     private val DAYS_EN = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
     private val DAYS_AR = listOf("الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد")
+    private val MONTHS_UR = listOf("جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر")
+    private val DAYS_UR = listOf("پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ", "اتوار")
 
     @Composable
-    fun weekdayFriday(): String = if (com.salahview.tv.ui.theme.LocalUi.current.isArabic) "الجمعة" else "Friday"
+    fun weekdayFriday(): String = com.salahview.tv.ui.theme.LocalUi.current.let {
+        if (it.isUrdu) "جمعہ" else if (it.isRtl) "الجمعة" else "Friday"
+    }
 
-    fun weekday(d: LocalDate, ui: UiPrefs) = (if (ui.isArabic) DAYS_AR else DAYS_EN)[d.dayOfWeek.value - 1]
+    fun weekday(d: LocalDate, ui: UiPrefs) = (if (ui.isUrdu) DAYS_UR else if (ui.isRtl) DAYS_AR else DAYS_EN)[d.dayOfWeek.value - 1]
 
     fun gregorian(d: LocalDate, ui: UiPrefs): String {
-        val m = (if (ui.isArabic) MONTHS_AR else MONTHS_EN)[d.monthValue - 1]
+        val m = (if (ui.isUrdu) MONTHS_UR else if (ui.isRtl) MONTHS_AR else MONTHS_EN)[d.monthValue - 1]
         return Formats.digits("${d.dayOfMonth} $m ${d.year}", ui.numerals)
     }
 
     fun hijri(h: HijriDate, ui: UiPrefs): String {
-        val m = if (ui.isArabic) h.monthInfo.arabic else h.monthInfo.english
-        val suffix = if (ui.isArabic) "هـ" else "AH"
+        val m = if (ui.isUrdu) h.monthInfo.urdu else if (ui.isRtl) h.monthInfo.arabic else h.monthInfo.english
+        val suffix = if (ui.isUrdu) "ھ" else if (ui.isRtl) "هـ" else "AH"
         return Formats.digits("${h.day} $m ${h.year} $suffix", ui.numerals)
     }
 
     fun time(i: Instant, zone: ZoneId, ui: UiPrefs): String = Formats.clock(i.atZone(zone).toLocalTime(), ui.use24h, ui.numerals)
 
     fun amPm(i: Instant, zone: ZoneId, ui: UiPrefs): String? =
-        if (ui.use24h) null else if (Formats.isPm(i.atZone(zone).toLocalTime())) (if (ui.isArabic) "م" else "PM") else (if (ui.isArabic) "ص" else "AM")
+        if (ui.use24h) null else amPmText(Formats.isPm(i.atZone(zone).toLocalTime()), ui)
+
+    fun amPmText(pm: Boolean, ui: UiPrefs): String = when {
+        ui.isUrdu -> if (pm) "شام" else "صبح"
+        ui.isRtl -> if (pm) "م" else "ص"
+        else -> if (pm) "PM" else "AM"
+    }
 
     fun number(n: Number, numerals: Numerals) = Formats.digits(n.toString(), numerals)
 

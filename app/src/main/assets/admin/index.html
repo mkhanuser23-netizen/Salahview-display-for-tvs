@@ -58,7 +58,10 @@
   <section>
     <h2>Adhan audio</h2>
     <p><small>Upload a recording you have the right to use (mp3, m4a, ogg or wav, max 8 MB). Then choose "Uploaded audio" under Audio and enable sound.</small></p>
+    <p><b>Adhan</b> <small>(used for every prayer)</small></p>
     <div class="row"><input type="file" id="audioFile" accept="audio/*"><button class="ghost" id="uploadAudio" type="button">Upload</button><button class="ghost" id="deleteAudio" type="button">Remove</button></div>
+    <p><b>Fajr adhan</b> <small>(optional, with "as-salatu khayrun min an-nawm"; if empty, Fajr uses the adhan above)</small></p>
+    <div class="row"><input type="file" id="fajrFile" accept="audio/*"><button class="ghost" id="uploadFajr" type="button">Upload</button><button class="ghost" id="deleteFajr" type="button">Remove</button></div>
     <p id="audioMsg" class="msg"></p>
   </section>
 </main>
@@ -99,7 +102,7 @@ const FIELDS = [
     ["eid.adhaDate","Eid al-Adha date (blank = auto)","text"],["eid.fitrPrayerTime","Eid al-Fitr prayer (HH:mm)","time"],
     ["eid.adhaPrayerTime","Eid al-Adha prayer (HH:mm)","time"],["eid.messageEnglish","Eid message (English)","text"],["eid.messageArabic","Eid message (Arabic)","text"]]],
   ["Display", [
-    ["language","Language","select",[["ENGLISH","English"],["ARABIC","العربية"]]],
+    ["language","Language","select",[["ENGLISH","English"],["ARABIC","العربية"],["URDU","اردو"]]],
     ["display.theme","Theme","select",[["MIDNIGHT_TEAL","Midnight Teal"],["DESERT_NIGHT","Desert Night"],["EMERALD","Emerald"],["HIGH_CONTRAST","High contrast"]]],
     ["display.use24HourClock","24-hour clock","bool"],["display.showSeconds","Show seconds","bool"],
     ["display.numerals","Numerals","select",[["WESTERN","0123456789"],["ARABIC_INDIC","٠١٢٣٤٥٦٧٨٩"]]],
@@ -201,20 +204,25 @@ $("saveBtn").onclick = async () => {
   else { m.textContent = "Could not save (" + r.status + ")."; m.className = "msg err"; }
 };
 
-$("uploadAudio").onclick = async () => {
-  const f = $("audioFile").files[0]; const m = $("audioMsg");
+async function upload(inputId, slot) {
+  const f = $(inputId).files[0]; const m = $("audioMsg");
   if (!f) return;
   if (f.size > 8 * 1024 * 1024) { m.textContent = "File is larger than 8 MB."; m.className = "msg err"; return; }
   const type = f.type || "audio/mpeg";
-  const r = await api("POST", "/api/audio", await f.arrayBuffer(), type);
+  const r = await api("POST", "/api/audio" + (slot ? "?slot=" + slot : ""), await f.arrayBuffer(), type);
   m.textContent = r.status === 200 ? "Uploaded." : (r.data.error || "Upload failed."); m.className = "msg " + (r.status === 200 ? "ok" : "err");
-};
-$("deleteAudio").onclick = async () => { await api("DELETE", "/api/audio"); $("audioMsg").textContent = "Removed."; };
+  await loadStatus();
+}
+$("uploadAudio").onclick = () => upload("audioFile", "");
+$("uploadFajr").onclick = () => upload("fajrFile", "fajr");
+$("deleteAudio").onclick = async () => { await api("DELETE", "/api/audio"); $("audioMsg").textContent = "Adhan removed."; await loadStatus(); };
+$("deleteFajr").onclick = async () => { await api("DELETE", "/api/audio?slot=fajr"); $("audioMsg").textContent = "Fajr adhan removed."; await loadStatus(); };
 
 async function loadStatus() {
   const s = (await api("GET", "/api/status")).data;
   const t = $("today"); t.innerHTML = "";
   t.append(el("tr", {}, el("td", { textContent: s.location }), el("td", { textContent: s.date + " · " + s.hijri })));
+  t.append(el("tr", {}, el("td", { textContent: "Audio" }), el("td", { textContent: "Adhan: " + (s.customAudio ? "uploaded" : "none") + " · Fajr adhan: " + (s.customFajrAudio ? "uploaded" : "none (uses adhan)") })));
   s.prayers.forEach(p => t.append(el("tr", {}, el("td", { textContent: cap(p.prayer.toLowerCase()) }),
     el("td", { textContent: p.adhan + (p.iqamah ? "   iqamah " + p.iqamah : "") + (p.jumuah ? "   Jumu'ah " + p.jumuah.join(", ") : "") }))));
 }

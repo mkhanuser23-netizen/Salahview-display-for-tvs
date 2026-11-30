@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -76,7 +77,7 @@ private fun ContentBody(item: ContentItem, showTranslation: Boolean, script: Qur
         ContentType.REMINDER -> stringResource(R.string.label_reminder) to p.textDim
         ContentType.ANNOUNCEMENT -> stringResource(R.string.label_announcement) to p.accent
     }
-    val reference = if (ui.isArabic && item.referenceArabic.isNotBlank()) item.referenceArabic else item.reference
+    val reference = if (ui.isRtl && item.referenceArabic.isNotBlank()) item.referenceArabic else item.reference
     val scripture = item.type == ContentType.QURAN || item.type == ContentType.DUA
     val indoPak = scripture && script == QuranScript.INDOPAK && item.arabicIndoPak.isNotBlank()
     val arabicText = if (indoPak) item.arabicIndoPak else item.arabic
@@ -84,17 +85,17 @@ private fun ContentBody(item: ContentItem, showTranslation: Boolean, script: Qur
     // When space is really short (e.g. Ramadan + Eid strips), show one language only rather than
     // clipped text. Scripture keeps its Arabic; other items keep the UI language.
     val compact = maxHeight < 84.dp
-    var showEnglish = item.english.isNotBlank() && (showTranslation || !ui.isArabic || item.arabic.isBlank())
-    var showArabic = item.arabic.isNotBlank() && (ui.isArabic || ui.bilingual || !showEnglish)
+    var showEnglish = item.english.isNotBlank() && (showTranslation || !ui.isRtl || item.arabic.isBlank())
+    var showArabic = item.arabic.isNotBlank() && (ui.isRtl || ui.bilingual || !showEnglish)
     if (compact && showArabic && showEnglish) {
-        if (ui.isArabic || scripture) showEnglish = false else showArabic = false
+        if (ui.isRtl || scripture) showEnglish = false else showArabic = false
     }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             StarMark(labelColor, 7.dp)
             Spacer(Modifier.width(8.dp))
-            T(if (ui.isArabic) label else label.uppercase(), size = 11.sp, color = labelColor, weight = FontWeight.Medium,
-                letterSpacing = if (ui.isArabic) 0.sp else 0.18.em)
+            T(if (ui.isRtl) label else label.uppercase(), size = 11.sp, color = labelColor, weight = FontWeight.Medium,
+                letterSpacing = if (ui.isRtl) 0.sp else 0.18.em)
             if (reference.isNotBlank()) {
                 Spacer(Modifier.width(10.dp))
                 T(reference, size = 12.sp, color = p.textFaint, maxLines = 1)
@@ -104,7 +105,8 @@ private fun ContentBody(item: ContentItem, showTranslation: Boolean, script: Qur
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 BasicText(
                     arabicText,
-                    modifier = Modifier.fillMaxWidth().weight(1.2f),
+                    // Room for the ayah ornament, which some Qur'anic fonts draw past the line end.
+                    modifier = Modifier.fillMaxWidth().weight(1.2f).padding(end = 14.dp),
                     maxLines = 3,
                     autoSize = TextAutoSize.StepBased(minFontSize = 15.sp, maxFontSize = if (scripture) 27.sp else 30.sp, stepSize = 1.sp),
                     style = TextStyle(

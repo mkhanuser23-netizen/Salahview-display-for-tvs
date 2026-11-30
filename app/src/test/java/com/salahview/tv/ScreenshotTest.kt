@@ -126,5 +126,11 @@ class ScreenshotTest {
     @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
     @Test fun dashboard_indoPakScript720() = shot("19_indopak_script_720p", indoPak, frame(indoPak, sunday, 21, 15, contentId = "q20-14"))
 
+    private val urdu = base.copy(language = AppLanguage.URDU, content = base.content.copy(quranScript = com.salahview.core.settings.QuranScript.INDOPAK))
+    @Test fun dashboard_urdu() = shot("28_urdu_1080p", urdu, frame(urdu, sunday, 16, 42, contentId = "q13-28"))
+
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun dashboard_urduFriday720() = shot("29_urdu_friday_720p", urdu, frame(urdu, LocalDate.of(2026, 12, 4), 11, 5, contentId = "q62-9"))
+
     @Test fun dashboard_afterIshaTomorrow() = shot("17_after_isha_tomorrow_fajr", base, frame(base, sunday, 21, 15, contentId = "q20-14"))
 }

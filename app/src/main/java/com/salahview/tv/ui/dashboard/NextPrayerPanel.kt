@@ -73,22 +73,22 @@ fun NextPrayerPanel(s: DisplayState, modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             T(
-                if (ui.isArabic) header else header.uppercase(),
-                size = 12.sp, color = p.gold, weight = FontWeight.Medium, letterSpacing = if (ui.isArabic) 0.sp else 0.22.em,
+                if (ui.isRtl) header else header.uppercase(),
+                size = 12.sp, color = p.gold, weight = FontWeight.Medium, letterSpacing = if (ui.isRtl) 0.sp else 0.22.em,
             )
             Spacer(Modifier.height(6.dp))
             // Prayer name, bilingual
             T(
                 Labels.prayer(t.prayer, jumuah = isJumuah),
-                size = 36.sp, weight = FontWeight.Light, color = p.text, maxLines = 1, lineHeight = 1.1.em,
+                size = if (ui.isRtl) 32.sp else 36.sp, weight = FontWeight.Light, color = p.text, maxLines = 1, lineHeight = 1.1.em,
             )
             if (ui.bilingual) {
                 T(
                     Labels.secondary(t.prayer, ui, jumuah = isJumuah),
-                    size = if (ui.isArabic) 15.sp else 22.sp, lineHeight = 1.2.em,
-                    family = if (ui.isArabic) Fonts.Outfit else Fonts.AmiriQuran,
+                    size = if (ui.isRtl) 15.sp else 22.sp, lineHeight = 1.2.em,
+                    family = if (ui.isRtl) Fonts.Outfit else Fonts.AmiriQuran,
                     color = p.goldSoft, maxLines = 1,
-                    letterSpacing = if (ui.isArabic) 0.18.em else 0.sp,
+                    letterSpacing = if (ui.isRtl) 0.18.em else 0.sp,
                 )
             }
             Spacer(Modifier.height(4.dp))
@@ -118,7 +118,7 @@ fun NextPrayerPanel(s: DisplayState, modifier: Modifier = Modifier) {
             Spacer(Modifier.weight(1f))
             Countdown(Formats.countdown(s.remaining, ui.numerals), 52.sp, countdownColor)
             Spacer(Modifier.height(4.dp))
-            T(stringResource(R.string.remaining), size = 12.sp, color = p.textFaint, letterSpacing = if (ui.isArabic) 0.sp else 0.14.em)
+            T(stringResource(R.string.remaining), size = 12.sp, color = p.textFaint, letterSpacing = if (ui.isRtl) 0.sp else 0.14.em)
             Spacer(Modifier.weight(1f))
             // Footer: the secondary time that matters next.
             val footer: String? = when {
@@ -136,7 +136,8 @@ fun NextPrayerPanel(s: DisplayState, modifier: Modifier = Modifier) {
                     Modifier.fillMaxWidth().background(p.text.copy(alpha = 0.05f), RoundedCornerShape(14.dp)).padding(vertical = 6.dp),
                     horizontalArrangement = Arrangement.Center,
                 ) {
-                    T(footer, size = 15.sp, color = p.textDim, align = TextAlign.Center, maxLines = 1, family = if (t.kind == TargetKind.SUNRISE) null else ui.uiFont)
+                    T(footer, size = 15.sp, color = p.textDim, align = TextAlign.Center, maxLines = 1, lineHeight = 1.15.em,
+                        family = if (t.kind == TargetKind.SUNRISE) null else ui.uiFont)
                 }
             }
         }

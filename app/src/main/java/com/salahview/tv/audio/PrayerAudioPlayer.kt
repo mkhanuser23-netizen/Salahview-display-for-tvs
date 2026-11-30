@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import com.salahview.core.prayer.Prayer
 import com.salahview.core.settings.AudioSettings
 import com.salahview.core.settings.AudioSource
 import com.salahview.tv.R
@@ -26,24 +27,33 @@ class PrayerAudioPlayer(private val context: Context) {
     private var focusRequest: AudioFocusRequest? = null
 
     val customFile: File get() = File(context.filesDir, "audio/adhan")
+    val customFajrFile: File get() = File(context.filesDir, "audio/adhan_fajr")
     fun hasCustomAudio(): Boolean = customFile.isFile && customFile.length() > 0
+    fun hasFajrAudio(): Boolean = customFajrFile.isFile && customFajrFile.length() > 0
 
     private val attributes = AudioAttributes.Builder()
         .setUsage(AudioAttributes.USAGE_MEDIA)
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
         .build()
 
-    fun play(settings: AudioSettings) = main.post { startInternal(settings) }
+    /** Plays for [prayer]: Fajr uses its own uploaded adhan when present, else the regular one. */
+    fun play(settings: AudioSettings, prayer: Prayer? = null) = main.post { startInternal(settings, prayer) }
 
     fun stop() = main.post { release() }
 
-    private fun startInternal(settings: AudioSettings) {
+    private fun startInternal(settings: AudioSettings, prayer: Prayer?) {
         release()
         try {
             val mp = MediaPlayer()
             mp.setAudioAttributes(attributes)
-            if (settings.source == AudioSource.CUSTOM_FILE && hasCustomAudio()) {
-                mp.setDataSource(context, Uri.fromFile(customFile))
+            val custom = when {
+                settings.source != AudioSource.CUSTOM_FILE -> null
+                prayer == Prayer.FAJR && hasFajrAudio() -> customFajrFile
+                hasCustomAudio() -> customFile
+                else -> null
+            }
+            if (custom != null) {
+                mp.setDataSource(context, Uri.fromFile(custom))
             } else {
                 context.resources.openRawResourceFd(R.raw.chime).use { afd ->
                     mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)

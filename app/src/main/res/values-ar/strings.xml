@@ -68,6 +68,15 @@
     <string name="menu_exit_demo">إنهاء المعاينة</string>
     <string name="menu_close">إغلاق التطبيق</string>
     <string name="menu_back">العودة إلى الشاشة</string>
+    <string name="menu_update">تثبيت التحديث %1$s</string>
+    <string name="update_available">التحديث %1$s متاح · اضغط OK ثم تثبيت التحديث</string>
+    <string name="update_downloading">جارٍ تنزيل التحديث… %1$s%%</string>
+    <string name="update_failed">فشل التحديث. تحقق من الإنترنت وحاول مرة أخرى.</string>
+    <string name="update_allow_install">اسمح لـ SalahView بتثبيت التطبيقات ثم اضغط رجوع واختر تثبيت التحديث مرة أخرى</string>
+    <string name="up_auto">التحقق من التحديثات تلقائيًا</string>
+    <string name="up_check">التحقق من التحديثات الآن</string>
+    <string name="up_checking">جارٍ التحقق…</string>
+    <string name="up_latest">لديك أحدث إصدار (%1$s)</string>
     <string name="menu_watch_tv">مشاهدة التلفاز</string>
     <string name="watch_tv_hint">لمشاهدة التلفاز: اضغط SOURCE في جهاز تحكم سامسونج ثم TV</string>
     <string name="watch_tv_title">لمشاهدة التلفاز العادي</string>
@@ -223,6 +232,7 @@
 
     <string name="lang_english">English</string>
     <string name="lang_arabic">العربية</string>
+    <string name="lang_urdu">اردو</string>
 
     <string name="co_enabled">عرض المحتوى الإسلامي</string>
     <string name="co_quran">آيات القرآن</string>
@@ -248,6 +258,8 @@
     <string name="au_volume">مستوى الصوت (نسبة إلى التلفاز)</string>
     <string name="au_night_mute">صامت في الوضع الليلي</string>
     <string name="au_test">تشغيل صوت تجريبي</string>
+    <string name="au_fajr_uploaded">يستخدم الفجر أذان الفجر المرفوع الخاص به.</string>
+    <string name="au_fajr_missing">لم يُرفع أذان خاص بالفجر: يستخدم الفجر الأذان العادي. ارفعه من لوحة التحكم في الهاتف.</string>
     <string name="au_hint">يستخدم الصوت مستوى الوسائط في التلفاز. ارفع تسجيل أذان تملك حق استخدامه من لوحة التحكم في الهاتف.</string>
 
     <string name="we_enabled">عرض الطقس</string>
@@ -308,7 +320,7 @@
     <string name="demo_offline">دون اتصال بالإنترنت</string>
 
     <string name="ab_version">الإصدار %1$s</string>
-    <string name="ab_privacy">لا يجمع SalahView أي بيانات شخصية ولا يحتوي على تحليلات. الطلبات الشبكية الوحيدة هي الطقس الاختياري (إحداثيات تقريبية) ولوحة التحكم المحلية الاختيارية.</string>
+    <string name="ab_privacy">لا يجمع SalahView أي بيانات شخصية ولا يحتوي على تحليلات. الطلبات الشبكية الوحيدة هي الطقس الاختياري (إحداثيات تقريبية) ولوحة التحكم المحلية الاختيارية والتحقق من التحديثات عبر GitHub (في النسخة المثبتة يدويًا فقط).</string>
     <string name="ab_licenses">الخطوط: Outfit و Noto Kufi Arabic و Amiri Quran و DigitalKhatt IndoPak (رخصة SIL OFL 1.1). بيانات القرآن: quran-json (CC BY-SA 4.0)، والنص الهندي من quran-madina-html (Waqf GPL 2.0، عن Tanzil). حساب المواقيت: خوارزميات فلكية وفق ج. ميوس، مُتحقق منها مقابل مكتبة Adhan.</string>
 
     <string name="wz_welcome_title">مرحبًا بك في SalahView</string>

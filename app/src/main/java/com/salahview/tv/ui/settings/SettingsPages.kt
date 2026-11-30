@@ -52,7 +52,7 @@ fun SettingsPage(c: Category, s: PageScope) = when (c) {
     Category.WEATHER -> WeatherPage(s)
     Category.KIOSK -> KioskPage(s)
     Category.REMOTE -> RemotePage(s)
-    Category.ABOUT -> AboutPage()
+    Category.ABOUT -> AboutPage(s)
 }
 
 @Composable private fun num(n: Any): String = Formats.digits(n.toString(), LocalUi.current.numerals)
@@ -66,9 +66,9 @@ private fun LocationPage(s: PageScope) {
     val loc = s.settings.location
     val ui = LocalUi.current
     val presetsTitle = stringResource(R.string.loc_preset)
-    ValueRow("preset", presetsTitle, if (ui.isArabic) loc.cityArabic.ifBlank { loc.city } else loc.city, {
+    ValueRow("preset", presetsTitle, if (ui.isRtl) loc.cityArabic.ifBlank { loc.city } else loc.city, {
         val list = CityPresets.ALL
-        s.open(DialogSpec.Choice(presetsTitle, list.map { if (ui.isArabic) "${it.cityArabic} · ${it.countryArabic}" else "${it.city} · ${it.country}" },
+        s.open(DialogSpec.Choice(presetsTitle, list.map { if (ui.isRtl) "${it.cityArabic} · ${it.countryArabic}" else "${it.city} · ${it.country}" },
             list.indexOfFirst { it.city == loc.city }) { i ->
             val c = list[i]
             s.update { st ->
@@ -394,6 +394,7 @@ private fun NightPage(s: PageScope) {
 private fun LanguagePage(s: PageScope) {
     ToggleRow("en", stringResource(R.string.lang_english), s.settings.language == AppLanguage.ENGLISH, { s.update { it.copy(language = AppLanguage.ENGLISH) } })
     ToggleRow("ar", stringResource(R.string.lang_arabic), s.settings.language == AppLanguage.ARABIC, { s.update { it.copy(language = AppLanguage.ARABIC) } })
+    ToggleRow("ur", stringResource(R.string.lang_urdu), s.settings.language == AppLanguage.URDU, { s.update { it.copy(language = AppLanguage.URDU) } })
 }
 
 @Composable
@@ -472,6 +473,7 @@ private fun AudioPage(s: PageScope) {
         { s.update { it.copy(audio = it.audio.copy(volume = ((it.audio.volume - 0.05f) * 20).roundToInt() / 20f)) } },
         { s.update { it.copy(audio = it.audio.copy(volume = ((it.audio.volume + 0.05f) * 20).roundToInt() / 20f)) } })
     ToggleRow("auNight", stringResource(R.string.au_night_mute), a.muteDuringNight, { v -> s.update { it.copy(audio = it.audio.copy(muteDuringNight = v)) } })
+    InfoText(stringResource(if (s.vm.audio.hasFajrAudio()) R.string.au_fajr_uploaded else R.string.au_fajr_missing))
     ActionRow("auTest", stringResource(R.string.au_test), { s.vm.testAudio() })
     InfoText(stringResource(R.string.au_hint))
 }
@@ -555,8 +557,31 @@ private fun RemotePage(s: PageScope) {
 }
 
 @Composable
-private fun AboutPage() {
+private fun AboutPage(s: PageScope) {
     InfoText("SalahView · " + stringResource(R.string.ab_version, BuildConfig.VERSION_NAME))
+    val up = s.vm.updates
+    if (up.supported) {
+        val state by up.state.collectAsState()
+        ToggleRow("upAuto", stringResource(R.string.up_auto), s.settings.updates.autoCheck, { v -> s.update { it.copy(updates = it.updates.copy(autoCheck = v)) } })
+        val status = when (val u = state) {
+            is com.salahview.tv.update.UpdateState.Checking -> stringResource(R.string.up_checking)
+            is com.salahview.tv.update.UpdateState.UpToDate -> stringResource(R.string.up_latest, u.version)
+            is com.salahview.tv.update.UpdateState.Available -> stringResource(R.string.update_available, u.release.version)
+            is com.salahview.tv.update.UpdateState.Downloading -> stringResource(R.string.update_downloading, u.percent.toString())
+            is com.salahview.tv.update.UpdateState.NeedsPermission -> stringResource(R.string.update_allow_install)
+            is com.salahview.tv.update.UpdateState.Failed -> stringResource(R.string.update_failed)
+            else -> null
+        }
+        ActionRow("upCheck", stringResource(R.string.up_check), { up.checkNow() }, subtitle = status)
+        if (state is com.salahview.tv.update.UpdateState.Available || state is com.salahview.tv.update.UpdateState.NeedsPermission ||
+            (state as? com.salahview.tv.update.UpdateState.Failed)?.release != null
+        ) {
+            val v = (state as? com.salahview.tv.update.UpdateState.Available)?.release?.version
+                ?: (state as? com.salahview.tv.update.UpdateState.NeedsPermission)?.release?.version
+                ?: (state as? com.salahview.tv.update.UpdateState.Failed)?.release?.version ?: ""
+            ActionRow("upInstall", stringResource(R.string.menu_update, v), { up.install() })
+        }
+    }
     InfoText(stringResource(R.string.ab_privacy))
     InfoText(stringResource(R.string.ab_licenses))
 }

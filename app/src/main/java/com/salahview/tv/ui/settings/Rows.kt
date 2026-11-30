@@ -58,8 +58,8 @@ fun SectionTitle(text: String) {
     val p = LocalPalette.current
     val ui = LocalUi.current
     T(
-        if (ui.isArabic) text else text.uppercase(), size = 11.sp, color = p.gold, weight = FontWeight.Medium,
-        letterSpacing = if (ui.isArabic) 0.sp else 0.2.em,
+        if (ui.isRtl) text else text.uppercase(), size = 11.sp, color = p.gold, weight = FontWeight.Medium,
+        letterSpacing = if (ui.isRtl) 0.sp else 0.2.em,
         modifier = Modifier.padding(top = 14.dp, bottom = 4.dp, start = 14.dp),
     )
 }

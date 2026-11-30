@@ -123,7 +123,7 @@ fun SetupWizard(settings: SalahSettings, update: ((SalahSettings) -> SalahSettin
             Box(Modifier.weight(1f).fillMaxHeight()) {
                 when (step) {
                     1 -> OptionList(
-                        CityPresets.ALL.map { if (ui.isArabic) "${it.cityArabic} · ${it.countryArabic}" else "${it.city} · ${it.country}" },
+                        CityPresets.ALL.map { if (ui.isRtl) "${it.cityArabic} · ${it.countryArabic}" else "${it.city} · ${it.country}" },
                         CityPresets.ALL.indexOfFirst { it.city == settings.location.city && it.latitude == settings.location.latitude },
                     ) { i ->
                         val c = CityPresets.ALL[i]
@@ -138,7 +138,7 @@ fun SetupWizard(settings: SalahSettings, update: ((SalahSettings) -> SalahSettin
                     2 -> OptionList(methodLabels(), settings.prayer.method.ordinal) { i -> update { it.copy(prayer = it.prayer.copy(method = CalculationMethod.entries[i])) } }
                     3 -> OptionList(madhabLabels(), settings.prayer.madhab.ordinal) { i -> update { it.copy(prayer = it.prayer.copy(madhab = Madhab.entries[i])) } }
                     4 -> IqamahStep(settings, update)
-                    5 -> OptionList(listOf(stringResource(R.string.lang_english), stringResource(R.string.lang_arabic)), settings.language.ordinal) { i ->
+                    5 -> OptionList(listOf(stringResource(R.string.lang_english), stringResource(R.string.lang_arabic), stringResource(R.string.lang_urdu)), settings.language.ordinal) { i ->
                         update { it.copy(language = AppLanguage.entries[i]) }
                     }
                     6 -> ThemeStep(settings, update)
@@ -228,7 +228,7 @@ private fun Summary(settings: SalahSettings) {
     val method = methodLabels()[settings.prayer.method.ordinal]
     val madhab = madhabLabels()[settings.prayer.madhab.ordinal]
     Column(Modifier.fillMaxWidth().background(p.surface, RoundedCornerShape(16.dp)).padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        val city = if (ui.isArabic) settings.location.cityArabic.ifBlank { settings.location.city } else settings.location.city
+        val city = if (ui.isRtl) settings.location.cityArabic.ifBlank { settings.location.city } else settings.location.city
         T(city, size = 24.sp, weight = FontWeight.Light)
         T(method, size = 15.sp, color = p.textDim)
         T(madhab, size = 15.sp, color = p.textDim)

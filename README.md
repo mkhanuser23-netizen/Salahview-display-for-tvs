@@ -37,6 +37,7 @@ All screenshots are rendered by the automated test suite from the real app code
 - **Offline-first**: prayer display needs no network; weather is optional and cached.
 - **English and Arabic** with proper right-to-left layout, Arabic-Indic numerals option.
 - **Qur'an in Madinah (Uthmani) or IndoPak (South Asian) script.**
+- **English, Arabic and Urdu** interface; **separate Fajr adhan**; **in-app updates** for sideloaded installs.
 - **Watch TV help** (English & Urdu) showing which TV-remote button returns to normal channels.
 - **TV-first**: D-pad only, no touch; obvious-but-elegant focus; remote-friendly settings.
 - **Always-on care**: night mode, brightness, burn-in protection, reduced-motion.
@@ -64,7 +65,7 @@ All screenshots are rendered by the automated test suite from the real app code
 ```bash
 # Requirements: JDK 21+ and the Android SDK (platform 36, build-tools 36)
 echo "sdk.dir=$ANDROID_HOME" > local.properties
-./gradlew test            # 94 unit, engine, UI and screenshot tests
+./gradlew test            # 100 unit, engine, UI and screenshot tests
 ./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.apk
 adb connect <tv-box-ip>:5555 && adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```

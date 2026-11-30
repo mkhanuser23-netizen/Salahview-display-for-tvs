@@ -74,6 +74,15 @@
     <string name="menu_exit_demo">Exit preview</string>
     <string name="menu_close">Close SalahView</string>
     <string name="menu_back">Back to display</string>
+    <string name="menu_update">Install update %1$s</string>
+    <string name="update_available">Update %1$s available · press OK, then Install update</string>
+    <string name="update_downloading">Downloading update… %1$s%%</string>
+    <string name="update_failed">Update failed. Check the internet and try again.</string>
+    <string name="update_allow_install">Allow SalahView to install apps, press BACK, then choose Install update again</string>
+    <string name="up_auto">Check for updates automatically</string>
+    <string name="up_check">Check for updates now</string>
+    <string name="up_checking">Checking…</string>
+    <string name="up_latest">You have the latest version (%1$s)</string>
     <string name="menu_watch_tv">Watch TV</string>
     <string name="watch_tv_hint">Watch TV: press SOURCE on the Samsung remote, then TV</string>
     <string name="watch_tv_title">To watch normal TV</string>
@@ -240,6 +249,7 @@
     <!-- Language -->
     <string name="lang_english">English</string>
     <string name="lang_arabic">العربية</string>
+    <string name="lang_urdu">اردو</string>
 
     <!-- Content -->
     <string name="co_enabled">Show Islamic content</string>
@@ -267,6 +277,8 @@
     <string name="au_volume">Volume (relative to TV)</string>
     <string name="au_night_mute">Silent during night mode</string>
     <string name="au_test">Play test sound</string>
+    <string name="au_fajr_uploaded">Fajr uses its own uploaded Fajr adhan.</string>
+    <string name="au_fajr_missing">No separate Fajr adhan uploaded: Fajr uses the regular adhan. Upload one from the phone panel.</string>
     <string name="au_hint">Sound uses the TV\'s media volume. Upload an adhan recording you have the rights to from the phone admin panel.</string>
 
     <!-- Weather -->
@@ -332,7 +344,7 @@
 
     <!-- About -->
     <string name="ab_version">Version %1$s</string>
-    <string name="ab_privacy">SalahView collects no personal data and has no analytics. The only network requests are optional weather (rounded coordinates) and the optional local admin panel.</string>
+    <string name="ab_privacy">SalahView collects no personal data and has no analytics. The only network requests are optional weather (rounded coordinates), the optional local admin panel, and update checks with GitHub (sideloaded version only).</string>
     <string name="ab_licenses">Fonts: Outfit, Noto Kufi Arabic, Amiri Quran, DigitalKhatt IndoPak (SIL OFL 1.1). Qur\'an data: quran-json (CC BY-SA 4.0); IndoPak text: quran-madina-html (Waqf GPL 2.0, from Tanzil). Prayer calculations: astronomical algorithms after J. Meeus, verified against the Adhan library.</string>
 
     <!-- Setup wizard -->
