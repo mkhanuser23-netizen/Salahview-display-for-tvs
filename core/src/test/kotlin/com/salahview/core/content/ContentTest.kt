@@ -22,6 +22,14 @@ class ContentTest {
             assertEquals("quran", it.source)
         }
         assertTrue("no hadith are bundled", pack.items.none { it.type == ContentType.HADITH })
+        // Every Qur'an / du'a item also has IndoPak-script text ending with its own ayah marker.
+        val arabicDigits = "٠١٢٣٤٥٦٧٨٩"
+        pack.items.filter { it.type == ContentType.QURAN || it.type == ContentType.DUA }.forEach {
+            assertTrue("${it.id} lacks IndoPak text", it.arabicIndoPak.isNotBlank())
+            val lastAyah = it.reference.substringAfterLast(':').substringAfterLast('-')
+            val marker = "\u06DD" + lastAyah.map { d -> arabicDigits[d - '0'] }.joinToString("")
+            assertTrue("${it.id} IndoPak text should contain $marker", it.arabicIndoPak.contains(marker))
+        }
     }
 
     @Test

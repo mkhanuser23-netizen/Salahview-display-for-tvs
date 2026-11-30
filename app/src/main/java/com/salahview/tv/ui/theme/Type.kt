@@ -24,4 +24,7 @@ object Fonts {
 
     /** Qur'anic text and large Arabic prayer names. */
     val AmiriQuran = FontFamily(Font(R.font.amiri_quran, FontWeight.Normal))
+
+    /** South Asian (IndoPak) Qur'anic script — DigitalKhatt IndoPak (SIL OFL 1.1). */
+    val IndoPakQuran = FontFamily(Font(R.font.indopak_quran, FontWeight.Normal))
 }

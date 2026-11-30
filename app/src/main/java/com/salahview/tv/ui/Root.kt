@@ -34,6 +34,7 @@ import com.salahview.tv.ui.settings.DialogHost
 import com.salahview.tv.ui.settings.DialogSpec
 import com.salahview.tv.ui.settings.SettingsScreen
 import com.salahview.tv.ui.setup.SetupWizard
+import com.salahview.tv.ui.watchtv.WatchTvScreen
 import com.salahview.tv.ui.theme.Localized
 import com.salahview.tv.ui.theme.LocalPalette
 import com.salahview.tv.ui.theme.LocalUi
@@ -41,7 +42,7 @@ import com.salahview.tv.ui.theme.Palette
 import com.salahview.tv.ui.theme.TvCanvas
 import com.salahview.tv.ui.theme.UiPrefs
 
-enum class Screen { DASHBOARD, SETTINGS, QIBLA, DEMO }
+enum class Screen { DASHBOARD, SETTINGS, QIBLA, DEMO, WATCH_TV }
 
 /** Konami-style owner recovery sequence on the dashboard (documented in the setup guide). */
 private val RECOVERY = listOf(Key.DirectionUp, Key.DirectionUp, Key.DirectionDown, Key.DirectionDown,
@@ -67,6 +68,7 @@ fun SalahViewRoot(vm: MainViewModel, onExit: () -> Unit) {
         when (screen) {
             Screen.SETTINGS -> SettingsScreen(vm, settings, onClose = { screen = Screen.DASHBOARD }, onRerunSetup = { rerunSetup = true })
             Screen.QIBLA -> QiblaScreen(effective) { screen = Screen.DASHBOARD }
+            Screen.WATCH_TV -> WatchTvScreen { screen = Screen.DASHBOARD }
             Screen.DEMO -> DemoScreen(onPick = { vm.startDemo(it); screen = Screen.DASHBOARD }, onBack = { screen = Screen.DASHBOARD })
             Screen.DASHBOARD -> DashboardHost(
                 vm, settings, effective, frame, weather,
@@ -130,6 +132,7 @@ private fun DashboardHost(
             val demoActive = frame?.demo != null
             val items = buildList {
                 add(MenuItem(stringResource(R.string.menu_back)) { onMenu(false) })
+                add(MenuItem(stringResource(R.string.menu_watch_tv)) { navigate(Screen.WATCH_TV) })
                 add(MenuItem(stringResource(R.string.menu_settings)) { navigate(Screen.SETTINGS) })
                 add(MenuItem(stringResource(R.string.menu_qibla)) { navigate(Screen.QIBLA) })
                 if (demoActive) add(MenuItem(stringResource(R.string.menu_exit_demo)) { vm.stopDemo(); onMenu(false) })

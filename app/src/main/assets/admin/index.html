@@ -105,13 +105,14 @@ const FIELDS = [
     ["display.numerals","Numerals","select",[["WESTERN","0123456789"],["ARABIC_INDIC","٠١٢٣٤٥٦٧٨٩"]]],
     ["display.animation","Animation","select",[["FULL","Full"],["REDUCED","Reduced"],["OFF","Off"]]],
     ["display.brightness","Brightness (0.3–1)","number"],["display.overscanPercent","Screen margin %","int"],
-    ["display.bilingualNames","Bilingual names","bool"],["display.burnInProtection","Burn-in protection","bool"],
+    ["display.bilingualNames","Bilingual names","bool"],["display.showWatchTvHint","Show 'how to watch TV' line","bool"],["display.burnInProtection","Burn-in protection","bool"],
     ["states.prePrayerMinutes","Pre-prayer window (min)","int"],["states.prayerTimeScreen","Prayer-time screen","bool"]]],
   ["Night mode", [
     ["night.enabled","Automatic night mode","bool"],["night.start","Starts (HH:mm)","time"],["night.end","Ends (HH:mm)","time"],
     ["night.style","Style","select",[["DIM","Dimmed"],["MINIMAL","Minimal"],["BLANK","Dark screen"]]]]],
   ["Content", [
-    ["content.enabled","Show content","bool"],["content.showQuran","Qur'an","bool"],["content.showDua","Du'a","bool"],
+    ["content.enabled","Show content","bool"],
+    ["content.quranScript","Qur'an script","select",[["UTHMANI","Madinah (Uthmani)"],["INDOPAK","IndoPak (South Asian)"]]],["content.showQuran","Qur'an","bool"],["content.showDua","Du'a","bool"],
     ["content.showDhikr","Dhikr","bool"],["content.showReminders","Reminders","bool"],["content.showAnnouncements","Announcements","bool"],
     ["content.rotationSeconds","Rotation (seconds)","int"]]],
   ["Audio", [

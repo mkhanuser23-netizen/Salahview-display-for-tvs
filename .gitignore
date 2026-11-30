@@ -9,3 +9,4 @@ captures/
 keystore.properties
 *.jks
 *.keystore
+!app/sideload-debug.keystore

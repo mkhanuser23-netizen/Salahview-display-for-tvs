@@ -72,6 +72,11 @@ class ScreensScreenshotTest {
         compose.onRoot().captureRoboImage("build/screenshots/25_menu.png")
     }
 
+    @Test fun watchTv() {
+        compose.setContent { ThemeScope(base, false) { com.salahview.tv.ui.watchtv.WatchTvScreen {} } }
+        compose.onRoot().captureRoboImage("build/screenshots/27_watch_tv.png")
+    }
+
     @Test fun pinDialog() {
         compose.setContent { ThemeScope(base, false) { DialogHost(DialogSpec.Pin("Enter admin PIN") { false }) {} } }
         compose.onRoot().captureRoboImage("build/screenshots/26_pin.png")

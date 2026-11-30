@@ -113,6 +113,8 @@ class AppBehaviourTest {
         compose.onNodeWithText("Qiblah").assertExists()
         compose.onNodeWithText("Back to display").assertIsFocused()
         compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
+        compose.onNodeWithText("Watch TV").assertIsFocused()
+        compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
         compose.onNodeWithText("Settings").assertIsFocused()
     }
 
@@ -126,20 +128,6 @@ class AppBehaviourTest {
         compose.onNodeWithText("Begin").assertIsFocused()
     }
 
-    @Test
-    fun arabicLayoutIsRightToLeft() {
-        val s = SalahSettings(setupCompleted = true, language = AppLanguage.ARABIC)
-        container().settings.replace(s)
-        val vm = MainViewModel(app)
-        compose.setContent { SalahViewRoot(vm) {} }
-        compose.waitUntil(30_000) { vm.frame.value != null }
-        compose.waitForIdle()
-        // The arch ("next prayer") sits on the left in RTL, the location on the right.
-        val arch = compose.onNodeWithText("الصلاة القادمة").getBoundsInRoot()
-        val location = compose.onNodeWithText("أبو ظبي، الإمارات").getBoundsInRoot()
-        assertTrue(arch.left < location.left)
-        assertTrue(location.right.value > 700f)
-    }
 }
 
 /** Small helper so the test can read the latest settings in composition. */
@@ -163,5 +151,29 @@ class KioskTest {
         compose.activity.dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK))
         compose.waitForIdle()
         assertFalse(compose.activity.isFinishing)
+    }
+}
+
+@OptIn(ExperimentalTestApi::class)
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi")
+class ArabicRtlTest {
+    @get:Rule val compose = createComposeRule()
+    private val app: Application get() = ApplicationProvider.getApplicationContext()
+    private fun container() = (app as SalahViewApp).container
+
+    @Test
+    fun arabicLayoutIsRightToLeft() {
+        val s = SalahSettings(setupCompleted = true, language = AppLanguage.ARABIC)
+        container().settings.replace(s)
+        val vm = MainViewModel(app)
+        compose.setContent { SalahViewRoot(vm) {} }
+        compose.waitUntil(30_000) { vm.frame.value != null }
+        compose.waitForIdle()
+        // The arch ("next prayer") sits on the left in RTL, the location on the right.
+        val arch = compose.onNodeWithText("الصلاة القادمة").getBoundsInRoot()
+        val location = compose.onNodeWithText("أبو ظبي، الإمارات").getBoundsInRoot()
+        assertTrue(arch.left < location.left)
+        assertTrue(location.right.value > 700f)
     }
 }

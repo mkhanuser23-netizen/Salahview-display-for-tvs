@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.salahview.core.content.ContentItem
 import com.salahview.core.content.ContentType
+import com.salahview.core.settings.QuranScript
 import com.salahview.tv.R
 import com.salahview.tv.ui.components.StarMark
 import com.salahview.tv.ui.components.T
@@ -44,7 +45,13 @@ import com.salahview.tv.ui.theme.LocalUi
  * shown so scripture is never confused with general notices. Text auto-fits its box.
  */
 @Composable
-fun ContentPanel(item: ContentItem?, key: Long, showTranslation: Boolean, modifier: Modifier = Modifier) {
+fun ContentPanel(
+    item: ContentItem?,
+    key: Long,
+    showTranslation: Boolean,
+    modifier: Modifier = Modifier,
+    script: QuranScript = QuranScript.UTHMANI,
+) {
     val ui = LocalUi.current
     AnimatedContent(
         targetState = item to key,
@@ -53,12 +60,12 @@ fun ContentPanel(item: ContentItem?, key: Long, showTranslation: Boolean, modifi
         label = "content",
         modifier = modifier,
     ) { (it, _) ->
-        if (it != null) ContentBody(it, showTranslation)
+        if (it != null) ContentBody(it, showTranslation, script)
     }
 }
 
 @Composable
-private fun ContentBody(item: ContentItem, showTranslation: Boolean) {
+private fun ContentBody(item: ContentItem, showTranslation: Boolean, script: QuranScript) {
     val p = LocalPalette.current
     val ui = LocalUi.current
     val (label, labelColor) = when (item.type) {
@@ -71,13 +78,16 @@ private fun ContentBody(item: ContentItem, showTranslation: Boolean) {
     }
     val reference = if (ui.isArabic && item.referenceArabic.isNotBlank()) item.referenceArabic else item.reference
     val scripture = item.type == ContentType.QURAN || item.type == ContentType.DUA
+    val indoPak = scripture && script == QuranScript.INDOPAK && item.arabicIndoPak.isNotBlank()
+    val arabicText = if (indoPak) item.arabicIndoPak else item.arabic
     BoxWithConstraints(Modifier.fillMaxSize()) {
-    // When space is short (e.g. Ramadan + Eid strips), show one language only, never clipped text.
-    val compact = maxHeight < 118.dp
+    // When space is really short (e.g. Ramadan + Eid strips), show one language only rather than
+    // clipped text. Scripture keeps its Arabic; other items keep the UI language.
+    val compact = maxHeight < 84.dp
     var showEnglish = item.english.isNotBlank() && (showTranslation || !ui.isArabic || item.arabic.isBlank())
     var showArabic = item.arabic.isNotBlank() && (ui.isArabic || ui.bilingual || !showEnglish)
     if (compact && showArabic && showEnglish) {
-        if (ui.isArabic) showEnglish = false else showArabic = false
+        if (ui.isArabic || scripture) showEnglish = false else showArabic = false
     }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -93,12 +103,17 @@ private fun ContentBody(item: ContentItem, showTranslation: Boolean) {
         if (showArabic) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 BasicText(
-                    item.arabic,
+                    arabicText,
                     modifier = Modifier.fillMaxWidth().weight(1.2f),
                     maxLines = 3,
                     autoSize = TextAutoSize.StepBased(minFontSize = 15.sp, maxFontSize = if (scripture) 27.sp else 30.sp, stepSize = 1.sp),
                     style = TextStyle(
-                        color = p.text, fontFamily = if (scripture) Fonts.AmiriQuran else Fonts.Kufi,
+                        color = p.text,
+                        fontFamily = when {
+                            indoPak -> Fonts.IndoPakQuran
+                            scripture -> Fonts.AmiriQuran
+                            else -> Fonts.Kufi
+                        },
                         textAlign = TextAlign.Start, textDirection = TextDirection.Rtl, lineHeight = 1.55.em,
                     ),
                 )

@@ -30,6 +30,19 @@ arithmetical calendar is used. Local moon-sighting calendars may differ; an adju
 - **Licensing note**: the Saheeh International translation is copyrighted; verify your
   permission before commercial distribution or replace the English text.
 
+## Qur'an in the IndoPak (South Asian) script
+Optional (Settings → Content → Qur'an script → IndoPak). The same verses in the script used by
+Qur'ans printed in Pakistan and India:
+- **Text**: IndoPak-15 layout data from the **quran-madina-html** npm package v2.2.2
+  (Tarek Eldeeb; text from the Tanzil Project, IndoPak layout by DigitalKhatt) —
+  **Waqf General Public License 2.0** (licence in `app/src/main/assets/licenses/`). Extracted
+  verbatim by `tools/build_content_pack.py`; each verse is checked against its own numbered
+  āyah marker before use.
+- **Font**: "QMH IndoPak" — DigitalKhatt IndoPak by Amine Anane, **SIL OFL 1.1**, converted to
+  TrueType outlines and subset by `tools/convert_indopak_font.py` so that older Android
+  versions render it.
+- Owners planning a commercial release should review the Waqf GPL terms.
+
 ## Dhikr
 Short universal phrases (SubhanAllah, Alhamdulillah, Allahu Akbar, La ilaha illa Allah,
 Astaghfirullah, SubhanAllahi wa bihamdihi, La hawla wa la quwwata illa billah) with plain

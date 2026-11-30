@@ -68,6 +68,17 @@
     <string name="menu_exit_demo">إنهاء المعاينة</string>
     <string name="menu_close">إغلاق التطبيق</string>
     <string name="menu_back">العودة إلى الشاشة</string>
+    <string name="menu_watch_tv">مشاهدة التلفاز</string>
+    <string name="watch_tv_hint">لمشاهدة التلفاز: اضغط SOURCE في جهاز تحكم سامسونج ثم TV</string>
+    <string name="watch_tv_title">لمشاهدة التلفاز العادي</string>
+    <string name="watch_tv_step1">في جهاز تحكم التلفاز اضغط زر SOURCE (أعلى اليمين بجانب زر التشغيل الأحمر).</string>
+    <string name="watch_tv_step2">اختر TV ثم اضغط الزر الأوسط.</string>
+    <string name="watch_tv_back">للعودة إلى مواقيت الصلاة: اضغط SOURCE مرة أخرى واختر HDMI.</string>
+    <string name="watch_tv_tip">إذا لم يستجب زر SOURCE فاضغط زر الرئيسية (المنزل) في جهاز تحكم سامسونج ثم انتقل إلى Source واختر TV. لا يستطيع التطبيق تغيير مصدر التلفاز بنفسه لأن أندرويد لا يسمح بذلك.</string>
+    <string name="di_watch_tv_hint">إظهار سطر «طريقة مشاهدة التلفاز»</string>
+    <string name="co_script">خط المصحف</string>
+    <string name="script_UTHMANI">المدينة (العثماني)</string>
+    <string name="script_INDOPAK">الهندي الباكستاني</string>
 
     <string name="qibla_title">القبلة</string>
     <string name="qibla_bearing">الاتجاه من الشمال الحقيقي</string>
@@ -298,7 +309,7 @@
 
     <string name="ab_version">الإصدار %1$s</string>
     <string name="ab_privacy">لا يجمع SalahView أي بيانات شخصية ولا يحتوي على تحليلات. الطلبات الشبكية الوحيدة هي الطقس الاختياري (إحداثيات تقريبية) ولوحة التحكم المحلية الاختيارية.</string>
-    <string name="ab_licenses">الخطوط: Outfit و Noto Kufi Arabic و Amiri Quran (رخصة SIL OFL 1.1). بيانات القرآن: quran-json (CC BY-SA 4.0). حساب المواقيت: خوارزميات فلكية وفق ج. ميوس، مُتحقق منها مقابل مكتبة Adhan.</string>
+    <string name="ab_licenses">الخطوط: Outfit و Noto Kufi Arabic و Amiri Quran و DigitalKhatt IndoPak (رخصة SIL OFL 1.1). بيانات القرآن: quran-json (CC BY-SA 4.0)، والنص الهندي من quran-madina-html (Waqf GPL 2.0، عن Tanzil). حساب المواقيت: خوارزميات فلكية وفق ج. ميوس، مُتحقق منها مقابل مكتبة Adhan.</string>
 
     <string name="wz_welcome_title">مرحبًا بك في SalahView</string>
     <string name="wz_welcome_body">شاشة هادئة ودائمة لمواقيت الصلاة في منزلك أو مسجدك. يستغرق الإعداد دقيقة تقريبًا ويمكن تغييره لاحقًا من الإعدادات.</string>

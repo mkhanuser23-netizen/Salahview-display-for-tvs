@@ -8,11 +8,17 @@ npm package (v3.1.2, CC-BY-SA-4.0, https://github.com/risan/quran-json):
 Nothing is typed by hand except the general dhikr phrases and etiquette reminders,
 which make no claims about sources. No hadith are included.
 
-Usage: python3 tools/build_content_pack.py <path-to-quran-json-package-dir>
+IndoPak script (optional 2nd argument): the same verses in the South Asian (IndoPak) script
+are taken verbatim from the `quran-madina-html` npm package (v2.2.2, IndoPak-15 layout data,
+Tanzil-derived text adapted by DigitalKhatt; Waqf General Public License 2.0). Each verse is
+checked against its own ayah-number marker before it is used.
+
+Usage: python3 tools/build_content_pack.py <quran-json package dir> [<quran-madina-html package dir>]
 """
 import json, os, sys
 
 pkg = sys.argv[1]
+madina = sys.argv[2] if len(sys.argv) > 2 else None
 quran = json.load(open(os.path.join(pkg, 'dist', 'quran_en.json'), encoding='utf-8'))
 surah = {c['id']: c for c in quran}
 AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
@@ -88,6 +94,29 @@ REMINDERS = [
     ('احرص على شرب الماء الكافي وقت السحور', 'Remember to drink enough water at suhoor.', ['RAMADAN']),
 ]
 
+# --- IndoPak text: entries [sura-1, aya+1, page, parts] -----------------------------
+indopak = {}
+if madina:
+    import glob
+    for f in sorted(glob.glob(os.path.join(madina, 'assets', 'db', 'v2', 'IndoPak-15', 'juz-*.json'))):
+        for e in json.load(open(f, encoding='utf-8'))['d']:
+            key = (e[0] + 1, e[1] - 1)
+            t = ' '.join(p['t'] for p in e[3] if p['t'])
+            indopak[key] = (indopak.get(key, '') + ' ' + t).strip()
+
+def indopak_verses(ref):
+    s, rng = ref.split(':')
+    s = int(s)
+    a, b = (rng.split('-') + [None])[:2]
+    a = int(a); b = int(b) if b else a
+    out = []
+    for v in range(a, b + 1):
+        t = indopak.get((s, v), '')
+        marker = '\u06DD' + str(v).translate(AR_DIGITS)
+        assert marker in t, f'IndoPak text for {s}:{v} lacks its marker'
+        out.append(t)
+    return ' '.join(out)
+
 items = []
 for ref, typ, ctx in ITEMS:
     s, ar, en = verses(ref)
@@ -100,6 +129,7 @@ for ref, typ, ctx in ITEMS:
         'referenceArabic': f"{surah[s]['name']} {ref.translate(AR_DIGITS)}",
         'source': 'quran',
         'contexts': ctx,
+        **({'arabicIndoPak': indopak_verses(ref)} if madina else {}),
     })
 for i, (ar, en) in enumerate(DHIKR):
     items.append({'id': f'dh{i+1}', 'type': 'DHIKR', 'arabic': ar, 'english': en, 'contexts': ['GENERAL', 'SALAH']})
@@ -110,7 +140,9 @@ pack = {
     'version': 1,
     'sources': {
         'quran': "Qur'an Arabic text: The Noble Qur'an Encyclopedia (quranenc.com, KFGQPC Uthmani). "
-                 "English: Saheeh International (via tanzil.net). Packaged by quran-json (CC BY-SA 4.0)."
+                 "English: Saheeh International (via tanzil.net). Packaged by quran-json (CC BY-SA 4.0). "
+                 "IndoPak script: Tanzil-derived text and DigitalKhatt IndoPak font via quran-madina-html "
+                 "(Waqf GPL 2.0; font SIL OFL 1.1)."
     },
     'items': items,
 }

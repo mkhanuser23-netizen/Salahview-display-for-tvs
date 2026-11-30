@@ -22,6 +22,8 @@ data class ContentItem(
     val id: String,
     val type: ContentType,
     val arabic: String = "",
+    /** The same Qur'anic text in the South Asian (IndoPak) script, when available. */
+    val arabicIndoPak: String = "",
     val english: String = "",
     /** Citation, e.g. "Ar-Ra'd 13:28". Required for QURAN, DUA (from Qur'an) and HADITH. */
     val reference: String = "",

@@ -11,8 +11,12 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing release tag to attach the APK to (e.g. v1.0.0)"
+        description: "Release tag, e.g. v1.0.1 (created from the selected branch if it does not exist)"
         required: true
+      notes:
+        description: "Release notes (used when the workflow creates the release)"
+        required: false
+        default: "SalahView update. Download SalahView.apk below and install it on the Mi Box / Android TV."
 
 permissions:
   contents: write
@@ -24,8 +28,6 @@ jobs:
       TAG: ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ github.event.inputs.tag || github.ref }}
 
       - uses: actions/setup-java@v5
         with:
@@ -66,6 +68,8 @@ jobs:
           VERSION="${TAG#[vV]}"
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk "dist/SalahView-${VERSION}-debug.apk"
+          # Stable name: .../releases/latest/download/SalahView.apk always points to the newest build.
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/SalahView.apk"
           if [ "$SIGNED" = "true" ]; then
             cp app/build/outputs/apk/release/app-release.apk "dist/SalahView-${VERSION}.apk"
             cp app/build/outputs/bundle/release/app-release.aab "dist/SalahView-${VERSION}.aab"
@@ -74,9 +78,20 @@ jobs:
 
       # Release published on the website: only attach files, keep the title and notes you wrote.
       - uses: softprops/action-gh-release@v2
-        if: github.event_name != 'push'
+        if: github.event_name == 'release'
         with:
           tag_name: ${{ env.TAG }}
+          files: dist/*
+
+      # Run manually from the Actions tab: create (or update) the release for the given tag.
+      - uses: softprops/action-gh-release@v2
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
+          name: SalahView ${{ env.TAG }}
+          body: ${{ github.event.inputs.notes }}
+          make_latest: true
           files: dist/*
 
       # Tag pushed from git: create the release with default notes.

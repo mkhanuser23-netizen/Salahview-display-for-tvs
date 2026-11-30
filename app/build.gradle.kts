@@ -21,12 +21,21 @@ android {
         applicationId = "com.salahview.tv"
         minSdk = 23
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
+        // Fixed key for test/sideload builds so every published APK installs as an update over
+        // the previous one. It is intentionally public (like Android's own debug key) and is
+        // never used for Google Play; release builds use keystore.properties.
+        getByName("debug") {
+            storeFile = file("sideload-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (keystoreProps.getProperty("storeFile") != null) {
             create("release") {
                 storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))

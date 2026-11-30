@@ -46,6 +46,7 @@ import com.salahview.tv.ui.Frame
 import com.salahview.tv.ui.Labels
 import com.salahview.tv.ui.components.GeometricBackground
 import com.salahview.tv.ui.components.T
+import com.salahview.tv.ui.watchtv.WatchTvHint
 import com.salahview.tv.ui.theme.LocalPalette
 import com.salahview.tv.ui.theme.LocalUi
 import kotlin.math.PI
@@ -123,6 +124,9 @@ fun Dashboard(frame: Frame, settings: SalahSettings, weather: WeatherView?, demo
         if (brightness < 0.999f) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = (1f - brightness).coerceIn(0f, 0.85f))))
         }
+        if (settings.display.showWatchTvHint && !(night && nightStyle == NightStyle.BLANK)) {
+            WatchTvHint(Modifier.align(Alignment.BottomStart).padding(start = sideMargin, bottom = 5.dp))
+        }
         if (demoLabel != null) {
             Row(
                 Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp)
@@ -157,7 +161,11 @@ private fun MainArea(frame: Frame, settings: SalahSettings, minimal: Boolean) {
             } else if (!minimal && settings.content.enabled && frame.content != null) {
                 Box(Modifier.fillMaxWidth().weight(1f)) {
                     Box(Modifier.width(1.dp).fillMaxHeight().background(p.surfaceBorder))
-                    ContentPanel(frame.content, frame.contentKey, settings.content.showTranslation, Modifier.fillMaxSize().padding(start = 16.dp, top = 2.dp))
+                    ContentPanel(
+                        frame.content, frame.contentKey, settings.content.showTranslation,
+                        Modifier.fillMaxSize().padding(start = 16.dp, top = 2.dp),
+                        script = settings.content.quranScript,
+                    )
                 }
             } else {
                 Spacer(Modifier.weight(1f))

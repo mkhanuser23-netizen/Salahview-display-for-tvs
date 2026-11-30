@@ -46,7 +46,7 @@ duration used for the "prayer in progress" state. On Fridays the Dhuhr column be
 ## Display
 Theme (Midnight Teal, Desert Night, Emerald, High contrast), 24-hour clock, seconds, clock
 style, animation (full/reduced/off), brightness, overscan margin, numerals (0123 / ٠١٢٣),
-bilingual names, burn-in protection, pre-prayer window, prayer-time screen and its duration,
+bilingual names, burn-in protection, the small "how to watch TV" line (English and Urdu), pre-prayer window, prayer-time screen and its duration,
 prayer-in-progress and after-prayer durations, calm display during prayer.
 
 ## Night mode
@@ -58,7 +58,8 @@ adhan, iqamah or prayer states. The dark-screen style only applies when explicit
 English or العربية (full right-to-left layout).
 
 ## Content & announcements
-Toggle Qur'an verses, du'a, dhikr, reminders and announcements; translation on/off;
+**Qur'an script**: Madinah (Uthmani) or **IndoPak (South Asian)** as in Qur'ans printed in
+Pakistan/India. Toggle Qur'an verses, du'a, dhikr, reminders and announcements; translation on/off;
 rotation speed. Announcements (English and optional Arabic, optional date window) can be
 added on the TV or from the phone panel.
 
@@ -86,6 +87,13 @@ night mode, content, announcements, audio (including uploading an adhan file) an
 It cannot change the kiosk PIN or the panel itself. The service is also advertised via
 DNS-SD as "SalahView" (`_http._tcp`); a plain `salahview.local` host name is **not**
 guaranteed to resolve on every phone/router, so the TV always shows its IP address.
+
+## Watch TV (switching back to normal TV channels)
+Menu → **Watch TV** shows, in English and Urdu, how to switch the television back to normal
+channels with the TV's own remote (SOURCE → TV), with a picture of the button. An app on the
+TV box is not allowed to switch the television's input itself (Android reserves HDMI-CEC
+control for the system), so this is guidance rather than an automatic switch. The same hint is
+shown as a small line at the bottom of the prayer screen (Settings → Display to hide it).
 
 ## Preview modes
 Menu → **Preview modes**: jump to Fajr/Dhuhr/Maghrib/Isha adhan, sunrise countdown, pre-prayer,

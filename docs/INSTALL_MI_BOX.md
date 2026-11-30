@@ -28,6 +28,18 @@ Use a sideloading helper from the Play Store on the TV (e.g. a "Downloader" or "
 to TV" style app), allow it in **Device Preferences → Security & restrictions → Unknown
 sources**, then open the APK. Turn the unknown-source permission off again afterwards.
 
+### Option B2 — Downloader app on the TV (no computer, no phone)
+Install **Downloader** (AFTVnews) from the Play Store on the TV, allow it under *Unknown
+sources*, and enter this address. It always points to the newest published APK:
+```
+https://github.com/mkhanuser23-netizen/Salahview-display-for-tvs/releases/latest/download/SalahView.apk
+```
+(The repository must be public. Making a short link once, e.g. with tinyurl.com, saves typing.)
+
+**Updates**: download and install the same way; the new version installs over the old one
+and keeps your settings. Exception: version 1.0.0 was signed with a temporary key, so going
+from 1.0.0 to 1.0.1 needs one uninstall first (Settings → Apps → SalahView → Uninstall).
+
 ### Option C — Google Play
 Once published, install from the Play Store on the TV (see GOOGLE_PLAY.md).
 

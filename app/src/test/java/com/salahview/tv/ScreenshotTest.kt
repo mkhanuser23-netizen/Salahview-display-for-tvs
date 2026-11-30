@@ -120,5 +120,11 @@ class ScreenshotTest {
         shot("16_desert_theme_12h", s, frame(s, sunday, 13, 5, contentId = "q2-201"))
     }
 
+    private val indoPak = base.copy(content = base.content.copy(quranScript = com.salahview.core.settings.QuranScript.INDOPAK))
+    @Test fun dashboard_indoPakScript() = shot("18_indopak_script", indoPak, frame(indoPak, sunday, 16, 42, contentId = "q13-28"))
+
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun dashboard_indoPakScript720() = shot("19_indopak_script_720p", indoPak, frame(indoPak, sunday, 21, 15, contentId = "q20-14"))
+
     @Test fun dashboard_afterIshaTomorrow() = shot("17_after_isha_tomorrow_fajr", base, frame(base, sunday, 21, 15, contentId = "q20-14"))
 }

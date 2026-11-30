@@ -5,7 +5,7 @@ Run everything with:
 ./gradlew test lintDebug assembleDebug assembleRelease bundleRelease
 ```
 
-## Automated test suite (91 tests, all passing)
+## Automated test suite (94 tests, all passing)
 
 ### `:core` — JVM (58 tests)
 | Area | Test | What is verified |
@@ -25,8 +25,8 @@ Run everything with:
 ### `:app` — Robolectric (33 tests)
 | Area | Test | What is verified |
 |---|---|---|
-| Visual 1920×1080 and 1280×720 | `ScreenshotTest` (17) | Renders the real dashboard in every state: normal, pre-prayer, prayer time, iqamah countdown, in prayer, Friday, Ramadan, Eid, Arabic RTL (both resolutions), night dim, night dark screen, offline weather, Ramadan suhoor (Arabic), Desert theme 12-h, after Isha. Images in `docs/screenshots/`. |
-| Screens | `ScreensScreenshotTest` (7) | Settings (EN/AR), setup wizard, Qiblah, preview modes, menu, PIN pad. |
+| Visual 1920×1080 and 1280×720 | `ScreenshotTest` (19) | Renders the real dashboard in every state: normal, pre-prayer, prayer time, iqamah countdown, in prayer, Friday, Ramadan, Eid, Arabic RTL (both resolutions), night dim, night dark screen, offline weather, Ramadan suhoor (Arabic), Desert theme 12-h, after Isha. Images in `docs/screenshots/`. |
+| Screens | `ScreensScreenshotTest` (8) | Settings (EN/AR), setup wizard, Qiblah, preview modes, menu, PIN pad, Watch TV help. |
 | TV navigation | `AppBehaviourTest` | D-pad focus in Settings (rail → page), LEFT/RIGHT steppers change values; OK on the dashboard opens the menu with focus; first run shows the wizard with focus on Begin. |
 | Arabic RTL | `AppBehaviourTest.arabicLayoutIsRightToLeft` | Arch panel left of the location; location on the right. |
 | Settings persistence | `AppBehaviourTest` | Survives restart; corrupt file → defaults; invalid values never stored. |

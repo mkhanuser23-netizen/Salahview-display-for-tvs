@@ -21,6 +21,7 @@ import com.salahview.core.settings.IqamahPrayerConfig
 import com.salahview.core.settings.ModeSwitch
 import com.salahview.core.settings.NightStyle
 import com.salahview.core.settings.Numerals
+import com.salahview.core.settings.QuranScript
 import com.salahview.core.settings.SalahSettings
 import com.salahview.core.settings.TemperatureUnit
 import com.salahview.core.settings.ThemeId
@@ -351,6 +352,7 @@ private fun DisplayPage(s: PageScope) {
     ValueRow("numerals", nuT, nu[d.numerals.ordinal], { s.open(DialogSpec.Choice(nuT, nu, d.numerals.ordinal) { i -> s.update { it.copy(display = it.display.copy(numerals = Numerals.entries[i])) } }) })
     ToggleRow("bilingual", stringResource(R.string.di_bilingual), d.bilingualNames, { v -> s.update { it.copy(display = it.display.copy(bilingualNames = v)) } })
     ToggleRow("burnin", stringResource(R.string.di_burnin), d.burnInProtection, { v -> s.update { it.copy(display = it.display.copy(burnInProtection = v)) } })
+    ToggleRow("tvHint", stringResource(R.string.di_watch_tv_hint), d.showWatchTvHint, { v -> s.update { it.copy(display = it.display.copy(showWatchTvHint = v)) } })
     SectionTitle(stringResource(R.string.di_adhan_screen))
     StepperRow("pre", stringResource(R.string.di_pre_minutes), minutes(st.prePrayerMinutes),
         { s.update { it.copy(states = it.states.copy(prePrayerMinutes = clamp(it.states.prePrayerMinutes - 1, 0, 60))) } },
@@ -399,6 +401,13 @@ private fun ContentPage(s: PageScope) {
     val c = s.settings.content
     ToggleRow("coOn", stringResource(R.string.co_enabled), c.enabled, { v -> s.update { it.copy(content = it.content.copy(enabled = v)) } })
     if (c.enabled) {
+        val scriptT = stringResource(R.string.co_script)
+        val scripts = listOf(stringResource(R.string.script_UTHMANI), stringResource(R.string.script_INDOPAK))
+        ValueRow("coScript", scriptT, scripts[c.quranScript.ordinal], {
+            s.open(DialogSpec.Choice(scriptT, scripts, c.quranScript.ordinal) { i ->
+                s.update { it.copy(content = it.content.copy(quranScript = QuranScript.entries[i])) }
+            })
+        })
         ToggleRow("coQ", stringResource(R.string.co_quran), c.showQuran, { v -> s.update { it.copy(content = it.content.copy(showQuran = v)) } })
         ToggleRow("coD", stringResource(R.string.co_dua), c.showDua, { v -> s.update { it.copy(content = it.content.copy(showDua = v)) } })
         ToggleRow("coDh", stringResource(R.string.co_dhikr), c.showDhikr, { v -> s.update { it.copy(content = it.content.copy(showDhikr = v)) } })

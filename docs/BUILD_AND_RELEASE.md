@@ -57,6 +57,22 @@ The debug build installs side by side with the release build.
 Without `keystore.properties`, `assembleRelease` produces an unsigned APK (not installable
 until signed).
 
+## Publishing a GitHub release (APK built by GitHub Actions)
+
+`.github/workflows/release.yml` builds and attaches the APK. Any of:
+- **Actions tab → Release → Run workflow**: enter a tag such as `v1.0.2` (and notes). The
+  workflow builds the selected branch, creates the tag and the release, and attaches
+  `SalahView.apk` plus `SalahView-<version>-debug.apk`.
+- **Publish a release on the website** (tag + target branch): the APK is attached
+  automatically; your title and notes are kept.
+- **Push a tag** `v*`.
+
+`https://github.com/<owner>/<repo>/releases/latest/download/SalahView.apk` always serves the
+newest APK. These test/sideload builds are signed with `app/sideload-debug.keystore`, a fixed,
+intentionally public key so each release installs as an update; it is never used for Google
+Play. Add the `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` repository
+secrets to also publish a properly signed release APK/AAB.
+
 ## Versioning
 
 `app/build.gradle.kts` → `versionCode` (integer, increment for every Play upload) and

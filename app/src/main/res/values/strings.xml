@@ -74,6 +74,17 @@
     <string name="menu_exit_demo">Exit preview</string>
     <string name="menu_close">Close SalahView</string>
     <string name="menu_back">Back to display</string>
+    <string name="menu_watch_tv">Watch TV</string>
+    <string name="watch_tv_hint">Watch TV: press SOURCE on the Samsung remote, then TV</string>
+    <string name="watch_tv_title">To watch normal TV</string>
+    <string name="watch_tv_step1">On the TV\'s own remote, press SOURCE (top right, next to the red power button).</string>
+    <string name="watch_tv_step2">Choose TV and press the middle button.</string>
+    <string name="watch_tv_back">To come back to the prayer times: press SOURCE again and choose HDMI.</string>
+    <string name="watch_tv_tip">If SOURCE does not respond, press the Home button (house) on the Samsung remote, move to Source, then choose TV. SalahView cannot switch the TV\'s input itself; Android does not allow apps to do that.</string>
+    <string name="di_watch_tv_hint">Show "how to watch TV" line</string>
+    <string name="co_script">Qur\'an script</string>
+    <string name="script_UTHMANI">Madinah (Uthmani)</string>
+    <string name="script_INDOPAK">IndoPak (South Asian)</string>
 
     <!-- Qibla -->
     <string name="qibla_title">Qiblah</string>
@@ -322,7 +333,7 @@
     <!-- About -->
     <string name="ab_version">Version %1$s</string>
     <string name="ab_privacy">SalahView collects no personal data and has no analytics. The only network requests are optional weather (rounded coordinates) and the optional local admin panel.</string>
-    <string name="ab_licenses">Fonts: Outfit, Noto Kufi Arabic, Amiri Quran (SIL OFL 1.1). Qur\'an data: quran-json (CC BY-SA 4.0). Prayer calculations: astronomical algorithms after J. Meeus, verified against the Adhan library.</string>
+    <string name="ab_licenses">Fonts: Outfit, Noto Kufi Arabic, Amiri Quran, DigitalKhatt IndoPak (SIL OFL 1.1). Qur\'an data: quran-json (CC BY-SA 4.0); IndoPak text: quran-madina-html (Waqf GPL 2.0, from Tanzil). Prayer calculations: astronomical algorithms after J. Meeus, verified against the Adhan library.</string>
 
     <!-- Setup wizard -->
     <string name="wz_welcome_title">Welcome to SalahView</string>

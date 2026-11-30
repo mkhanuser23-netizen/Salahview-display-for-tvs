@@ -200,6 +200,8 @@ data class DisplaySettings(
     /** Extra safe margin for TVs that overscan HDMI input, percent of each edge (0–6). */
     val overscanPercent: Int = 0,
     val numerals: Numerals = Numerals.WESTERN,
+    /** Small line on the prayer screen explaining how to switch back to normal TV. */
+    val showWatchTvHint: Boolean = true,
     /** Show Arabic prayer names alongside English (and vice-versa). */
     val bilingualNames: Boolean = true,
     val burnInProtection: Boolean = true,
@@ -241,9 +243,19 @@ data class Announcement(
     val endDate: String = "",
 )
 
+/** Script used to display Qur'anic text. */
+@Serializable
+enum class QuranScript {
+    /** Madinah (KFGQPC Uthmani) script. */
+    UTHMANI,
+    /** South Asian (IndoPak) script, as in Qur'ans printed in Pakistan and India. */
+    INDOPAK,
+}
+
 @Serializable
 data class ContentSettings(
     val enabled: Boolean = true,
+    val quranScript: QuranScript = QuranScript.UTHMANI,
     val showQuran: Boolean = true,
     val showDua: Boolean = true,
     val showDhikr: Boolean = true,
