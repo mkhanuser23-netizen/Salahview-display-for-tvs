@@ -1,0 +1,45 @@
+# SalahView — notes for Claude sessions
+
+Android TV prayer-time display (Kotlin, Jetpack Compose). Owner sideloads it on a Xiaomi Mi Box
+(HDMI → Samsung TV, Abu Dhabi). Grandmother uses it; keep things simple and remote-friendly.
+
+## Layout
+- `:core` — pure Kotlin/JVM domain: prayer engine (`prayer/`, `astronomy/`), Umm al-Qura Hijri,
+  Qibla, `schedule/ScheduleEngine`, `state/PrayerStateEngine` (pure `evaluate(now)`), settings
+  model + `SettingsValidator`, content, weather, `admin/` LAN HTTP server, update check.
+- `:app` — Android TV app. `ui/Root.kt` navigation; `ui/dashboard/` main screen; `ui/settings/`
+  remote-navigable settings; `MainViewModel` ticks once per wall-clock second.
+- `docs/` — user docs (install, configuration, release, content sources, testing).
+- `tools/` — asset generators (content pack, IndoPak font, brand assets, chime).
+
+## Build & test
+- Needs **JDK 21** (test reference lib `adhan2-jvm` is Java 21 bytecode) and Android SDK 36.
+- `./gradlew test lintDebug assembleDebug` (lint must stay at 0 errors).
+- Maven Central is flaky through the sandbox proxy: `settings.gradle.kts` lists Google's Central
+  mirror first; Robolectric's runtime jars use the same mirror (`robolectric.dependency.repo.url`).
+- Robolectric tests run with `forkEvery = 1`; tests that wait on `vm.frame` must be in their own
+  class (shared JVM state makes them hang). Release unit tests are disabled (debug-only test manifest).
+- Screenshots: `ScreenshotTest`/`ScreensScreenshotTest` write `app/build/screenshots/*.png`
+  (1920×1080 and 1280×720). Look at them after UI changes; copy to `docs/screenshots/` as JPG.
+- Every new string needs EN (`values`), AR (`values-ar`) and UR (`values-ur`) or lint fails.
+
+## Releases
+- Sideload APK = **debug build** signed with the committed, intentionally public
+  `app/sideload-debug.keystore`, so releases install as updates. Never use it for Play.
+- `.github/workflows/release.yml`: dispatch with input `tag` (e.g. `v1.1.0`) creates tag+release
+  from the branch and attaches `SalahView.apk` (+ versioned copy). Trigger via
+  `gh api -X POST repos/mkhanuser23-netizen/salahview-display-for-tvs/actions/workflows/release.yml/dispatches -f ref=<branch> -f 'inputs[tag]=vX.Y.Z' -f 'inputs[notes]=...'`.
+  The session cannot push tags itself.
+- Bump `versionCode`/`versionName` in `app/build.gradle.kts` for every release.
+- Stable link: `https://github.com/mkhanuser23-netizen/Salahview-display-for-tvs/releases/latest/download/SalahView.apk`.
+- Dev branch: `claude/salahview-android-tv-cp57lx` (repo has no main branch).
+
+## Content rules (important)
+- Never invent religious text. Qur'an text comes verbatim from `quran-json` (Uthmani) and
+  `quran-madina-html` (IndoPak); no hadith bundled. See `docs/CONTENT_SOURCES.md`.
+- English translation (Saheeh International) is copyrighted — flag before any commercial use.
+
+## Ideas not done yet
+Reminder chime before iqamah; Islamic calendar day banners; large-text mode; touch support for
+tablets; web version for non-Android TVs; Google Play release (signed key, licences); mosque
+multi-screen mode; Urdu Qur'an translation (needs a licensed source).
