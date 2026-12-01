@@ -133,7 +133,7 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
         }
         val current = backend.currentSettings()
         // Fields that must never be changed remotely.
-        val merged = incoming.copy(
+        val merged = com.salahview.core.settings.LayoutPresets.reconcile(current, incoming).copy(
             setupCompleted = current.setupCompleted,
             kiosk = current.kiosk,
             remoteAdmin = current.remoteAdmin,

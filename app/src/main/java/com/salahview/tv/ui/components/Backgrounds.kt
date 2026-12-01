@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.salahview.core.settings.BackgroundScene
@@ -53,8 +54,16 @@ fun DashboardBackground(
             patternAlpha = patternAlpha(bg.patternStrength))
         BackgroundStyle.PLAIN -> PlainBackground(bg, palette, drift, night)
         BackgroundStyle.SCENE -> {
-            val look = if (bg.scene == BackgroundScene.BY_PRAYER_TIME) lookForTime(state) else lookFor(bg.scene)
-            Crossfade(look, animationSpec = tween(if (animate) 4000 else 0), label = "scene") { SceneBackground(it) }
+            when (bg.scene) {
+                BackgroundScene.NIGHT_MOSQUE_WATER -> NightMosqueWater()
+                BackgroundScene.PURPLE_HALO -> PurpleHalo()
+                BackgroundScene.LANTERN_ARCH -> LanternWarm()
+                BackgroundScene.AURORA -> AuroraLake()
+                else -> {
+                    val look = if (bg.scene == BackgroundScene.BY_PRAYER_TIME) lookForTime(state) else lookFor(bg.scene)
+                    Crossfade(look, animationSpec = tween(if (animate) 4000 else 0), label = "scene") { SceneBackground(it) }
+                }
+            }
         }
         BackgroundStyle.PHOTO -> {
             if (photos.isEmpty()) {
@@ -116,7 +125,7 @@ fun lookFor(scene: BackgroundScene): SceneLook = when (scene) {
     BackgroundScene.DUNES -> DUNES_NIGHT
     BackgroundScene.ARCHES -> ARCADE
     BackgroundScene.DAWN -> DAWN
-    BackgroundScene.BY_PRAYER_TIME -> NIGHT
+    else -> NIGHT
 }
 
 /** Dawn at Fajr, day until Asr, golden afternoon, sunset at Maghrib, night from Isha. */
@@ -270,4 +279,146 @@ private fun decode(file: File, targetWidth: Int): ImageBitmap? = try {
     BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()
 } catch (_: Throwable) {
     null
+}
+
+// --- Illustrated theme backgrounds (1.3.0) ---------------------------------------------
+
+private fun DrawScope.starField(count: Int, maxY: Float, seed: Int) {
+    val rnd = Random(seed)
+    repeat(count) {
+        drawCircle(Color.White.copy(alpha = 0.2f + rnd.nextFloat() * 0.6f), (0.5f + rnd.nextFloat()) * 1.dp.toPx(),
+            Offset(rnd.nextFloat() * size.width, rnd.nextFloat() * maxY))
+    }
+}
+
+/** A detailed mosque: hall, big dome, side domes, four minarets; optional lit windows. */
+private fun mosqueFigure(cx: Float, base: Float, sc: Float): Pair<Path, Path> {
+    val body = Path()
+    val lights = Path()
+    body.addRect(Rect(cx - 260 * sc, base - 120 * sc, cx + 260 * sc, base))
+    body.addPath(dome(cx, base - 120 * sc, 120 * sc, 190 * sc))
+    for (dx in listOf(-170f, 170f)) body.addPath(dome(cx + dx * sc, base - 120 * sc, 55 * sc, 90 * sc))
+    listOf(-330f to 470f, 330f to 470f, -230f to 360f, 230f to 360f).forEach { (dx, hgt) ->
+        val x = cx + dx * sc
+        val w = (if (hgt > 400) 16f else 11f) * sc
+        val top = base - hgt * sc
+        body.addRect(Rect(x - w, top, x + w, base))
+        body.addRect(Rect(x - w * 1.6f, top + 60 * sc, x + w * 1.6f, top + 70 * sc))
+        body.moveTo(x - w, top); body.lineTo(x, top - 60 * sc); body.lineTo(x + w, top); body.close()
+        var y = top + 90 * sc
+        while (y < base - 30 * sc) { lights.addRect(Rect(x - 3 * sc, y, x + 3 * sc, y + 20 * sc)); y += 60 * sc }
+    }
+    for (i in -6..6) {
+        val x = cx + i * 38 * sc
+        lights.addRoundRect(androidx.compose.ui.geometry.RoundRect(Rect(x - 11 * sc, base - 62 * sc, x + 11 * sc, base - 10 * sc),
+            topLeft = androidx.compose.ui.geometry.CornerRadius(11 * sc), topRight = androidx.compose.ui.geometry.CornerRadius(11 * sc)))
+    }
+    return body to lights
+}
+
+@Composable
+private fun NightMosqueWater() {
+    Box(Modifier.fillMaxSize().drawWithCache {
+        val w = size.width; val h = size.height
+        val sky = Brush.verticalGradient(0f to Color(0xFF070B2A), 0.6f to Color(0xFF1B2463), 1f to Color(0xFF3A2F6E))
+        val sc = h / 1080f * 0.4f
+        val cx = w * 0.8f; val base = h * 0.77f
+        val (body, lights) = mosqueFigure(cx, base, sc)
+        val glow = Brush.radialGradient(listOf(Color(0x66FFB45A), Color.Transparent), Offset(cx, base - 140 * sc), 360 * sc)
+        val left = Brush.horizontalGradient(listOf(Color(0xCC05071A), Color.Transparent), 0f, w * 0.45f)
+        val vignette = Brush.radialGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.5f)), Offset(w / 2, h / 2), w * 0.75f)
+        onDrawBehind {
+            drawRect(sky); starField(220, h * 0.6f, 11)
+            drawRect(glow)
+            drawPath(body, Color(0xFF141433)); drawPath(lights, Color(0x99FFC870))
+            // reflection in water
+            drawRect(Color(0xFF0A0F2E).copy(alpha = 0.9f), Offset(0f, base), Size(w, h - base))
+            withTransform({ scale(1f, -0.6f, Offset(cx, base)) }) {
+                drawPath(body, Color(0xFF141433).copy(alpha = 0.5f)); drawPath(lights, Color(0x55FFC870))
+            }
+            for (i in 0 until 10) drawRect(Color(0x22FFC870), Offset(cx - 120 * sc - i * 8, base + 12 + i * 14), Size(240 * sc + i * 16, 2f))
+            drawRect(left); drawRect(vignette)
+        }
+    })
+}
+
+@Composable
+private fun PurpleHalo() {
+    Box(Modifier.fillMaxSize().drawWithCache {
+        val w = size.width; val h = size.height
+        val sky = Brush.verticalGradient(0f to Color(0xFF0C0620), 0.55f to Color(0xFF2A0F4F), 1f to Color(0xFF4A1A6E))
+        val hills = Path().apply {
+            moveTo(0f, h * 0.84f); cubicTo(w * 0.15f, h * 0.76f, w * 0.32f, h * 0.89f, w * 0.5f, h * 0.82f)
+            cubicTo(w * 0.7f, h * 0.75f, w * 0.85f, h * 0.81f, w, h * 0.8f); lineTo(w, h); lineTo(0f, h); close()
+        }
+        val sc = h / 1080f * 0.24f
+        val skyline = listOf(w * 0.1f, w * 0.9f).map { mosqueFigure(it, h * 0.97f, sc).first }
+        val haloC = Offset(w * 0.5f, h * 0.36f)
+        val haloR = h * 0.2f
+        val halo = Brush.radialGradient(0f to Color.Transparent, 0.78f to Color(0x00B57BFF), 0.9f to Color(0x55B57BFF), 1f to Color.Transparent, center = haloC, radius = haloR * 1.15f)
+        val vignette = Brush.radialGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.45f)), Offset(w / 2, h / 2), w * 0.75f)
+        onDrawBehind {
+            drawRect(sky); starField(150, h * 0.55f, 5)
+            drawPath(hills, Color(0x735B2A8A))
+            drawCircle(halo, haloR * 1.15f, haloC)
+            drawCircle(Color(0x33D9B8FF), haloR, haloC, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+            skyline.forEach { drawPath(it, Color(0x660A0418)) }
+            drawRect(vignette)
+        }
+    })
+}
+
+@Composable
+private fun LanternWarm() {
+    Box(Modifier.fillMaxSize().drawWithCache {
+        val w = size.width; val h = size.height
+        val bg = Brush.radialGradient(listOf(Color(0xFF2A1E12), Color(0xFF0B0806)), Offset(w * 0.6f, h * 0.4f), w * 0.8f)
+        fun lantern(x: Float, y: Float, s: Float): List<Pair<Path, Color>> {
+            val body = Path().apply { moveTo(x - 26 * s, y + 20 * s); lineTo(x + 26 * s, y + 20 * s); lineTo(x + 18 * s, y + 110 * s); lineTo(x - 18 * s, y + 110 * s); close() }
+            val cap = Path().apply { moveTo(x - 34 * s, y + 20 * s); lineTo(x, y - 20 * s); lineTo(x + 34 * s, y + 20 * s); close() }
+            return listOf(body to Color(0xFFFFC870), cap to Color(0xFFC9A25A))
+        }
+        val s1 = h / 1080f
+        val lamps = listOf(Triple(w * 0.021f, h * 0.30f, s1 * 0.6f), Triple(w * 0.979f, h * 0.36f, s1 * 0.6f), Triple(w * 0.021f, h * 0.58f, s1 * 0.45f))
+        onDrawBehind {
+            drawRect(bg)
+            lamps.forEach { (x, y, s) ->
+                drawLine(Color(0xFFC9A25A), Offset(x, 0f), Offset(x, y), 2f)
+                drawCircle(Brush.radialGradient(listOf(Color(0x66FFB45A), Color.Transparent), Offset(x, y + 60 * s), 140 * s), 140 * s, Offset(x, y + 60 * s))
+                lantern(x, y, s).forEach { (p, c) -> drawPath(p, c) }
+            }
+            // thin gold frame around the screen
+            val m = 10.dp.toPx()
+            drawRoundRect(Color(0x66C9A25A), Offset(m, m), Size(w - 2 * m, h - 2 * m), androidx.compose.ui.geometry.CornerRadius(18.dp.toPx()),
+                style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+        }
+    })
+}
+
+@Composable
+private fun AuroraLake() {
+    Box(Modifier.fillMaxSize().drawWithCache {
+        val w = size.width; val h = size.height
+        val sky = Brush.verticalGradient(0f to Color(0xFF020814), 0.6f to Color(0xFF06213A), 1f to Color(0xFF0B2C3F))
+        fun band(y0: Float, amp: Float, thick: Float) = Path().apply {
+            moveTo(0f, y0); cubicTo(w * 0.25f, y0 - amp, w * 0.5f, y0 + amp, w * 0.75f, y0 - amp * 0.5f); cubicTo(w * 0.88f, y0 - amp, w * 0.95f, y0, w, y0 - amp * 0.3f)
+            lineTo(w, y0 - amp * 0.3f + thick); cubicTo(w * 0.8f, y0 + thick, w * 0.5f, y0 + amp + thick, w * 0.25f, y0 - amp + thick); cubicTo(w * 0.1f, y0 + thick, 0f, y0 + thick, 0f, y0 + thick); close()
+        }
+        val green = Brush.horizontalGradient(listOf(Color(0x003DFFB0), Color(0x663DFFB0), Color(0x003DFFB0)))
+        val violet = Brush.horizontalGradient(listOf(Color(0x008A6BFF), Color(0x668A6BFF), Color(0x008A6BFF)))
+        val mountains = Path().apply {
+            moveTo(0f, h * 0.72f); lineTo(w * 0.13f, h * 0.56f); lineTo(w * 0.22f, h * 0.66f); lineTo(w * 0.33f, h * 0.52f); lineTo(w * 0.46f, h * 0.7f)
+            lineTo(w * 0.58f, h * 0.58f); lineTo(w * 0.7f, h * 0.71f); lineTo(w * 0.82f, h * 0.55f); lineTo(w * 0.93f, h * 0.67f); lineTo(w, h * 0.6f); lineTo(w, h * 0.76f); lineTo(0f, h * 0.76f); close()
+        }
+        val vignette = Brush.radialGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.45f)), Offset(w / 2, h / 2), w * 0.75f)
+        onDrawBehind {
+            drawRect(sky); starField(200, h * 0.55f, 21)
+            drawPath(band(h * 0.28f, h * 0.12f, h * 0.1f), green)
+            drawPath(band(h * 0.18f, h * 0.08f, h * 0.06f), violet)
+            drawPath(mountains, Color(0xFF0A1A28))
+            drawRect(Color(0xFF06131F), Offset(0f, h * 0.76f), Size(w, h * 0.24f))
+            withTransform({ scale(1f, -0.35f, Offset(0f, h * 0.76f)) }) { drawPath(band(h * 0.28f, h * 0.12f, h * 0.1f), green, alpha = 0.35f) }
+            drawRect(vignette)
+        }
+    })
 }

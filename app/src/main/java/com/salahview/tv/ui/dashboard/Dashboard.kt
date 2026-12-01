@@ -34,6 +34,9 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.salahview.core.format.Formats
 import com.salahview.core.settings.NightStyle
+import com.salahview.core.settings.ClockPosition
+import com.salahview.core.settings.ContentPosition
+import com.salahview.core.settings.NextPrayerStyle
 import com.salahview.core.settings.SalahSettings
 import com.salahview.core.settings.ThemeId
 import com.salahview.core.state.DisplayState
@@ -126,8 +129,13 @@ fun Dashboard(
                         Mode.MAIN -> MainArea(frame, settings, minimal = night && nightStyle == NightStyle.MINIMAL)
                     }
                 }
-                Spacer(Modifier.height(12.dp))
-                Timetable(s, showIqamah = settings.iqamah.enabled)
+                val lay = settings.layout
+                val minimal = night && nightStyle == NightStyle.MINIMAL
+                if (mode == Mode.MAIN && !minimal && lay.contentPosition == ContentPosition.BOTTOM) {
+                    BottomContent(frame, settings, Modifier.padding(top = 8.dp))
+                }
+                Spacer(Modifier.height(10.dp))
+                PrayerList(s, lay.prayerListStyle, showIqamah = settings.iqamah.enabled)
             }
         }
         if (brightness < 0.999f) {
@@ -149,12 +157,19 @@ fun Dashboard(
 
 @Composable
 private fun MainArea(frame: Frame, settings: SalahSettings, minimal: Boolean) {
+    if (settings.layout.clockPosition == ClockPosition.CENTER) return CenterArea(frame, settings)
     val s = frame.state
     val p = LocalPalette.current
+    val underClock = settings.layout.contentPosition == ContentPosition.UNDER_CLOCK
     Row(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).fillMaxHeight().padding(end = 26.dp)) {
             val extraStrips = (if (s.ramadan != null) 1 else 0) + (if (s.eid != null) 1 else 0)
-            val clockSize = when (extraStrips) { 0 -> 132.sp; 1 -> 116.sp; else -> 104.sp }
+            val clockSize = when {
+                !underClock && extraStrips == 0 -> 150.sp
+                extraStrips == 0 -> 132.sp
+                extraStrips == 1 -> 116.sp
+                else -> 104.sp
+            }
             Spacer(Modifier.height(8.dp))
             BigClock(s.localNow, settings.display.clockStyle, settings.display.showSeconds, size = clockSize)
             Spacer(Modifier.height(14.dp))
@@ -165,7 +180,10 @@ private fun MainArea(frame: Frame, settings: SalahSettings, minimal: Boolean) {
             }
             Spacer(Modifier.height(14.dp))
             val eid = s.eid
-            if (eid != null && !minimal) {
+            if (!underClock) {
+                if (eid != null && !minimal && settings.layout.contentPosition == ContentPosition.HIDDEN) EidPanel(eid, settings, s, Modifier.fillMaxWidth().weight(1f))
+                else Spacer(Modifier.weight(1f))
+            } else if (eid != null && !minimal) {
                 EidPanel(eid, settings, s, Modifier.fillMaxWidth().weight(1f))
             } else if (!minimal && settings.content.enabled && frame.content != null) {
                 Box(Modifier.fillMaxWidth().weight(1f)) {
@@ -180,7 +198,39 @@ private fun MainArea(frame: Frame, settings: SalahSettings, minimal: Boolean) {
                 Spacer(Modifier.weight(1f))
             }
         }
-        NextPrayerPanel(s, Modifier.width(316.dp).fillMaxHeight())
+        NextPrayerPanel(s, Modifier.width(316.dp).fillMaxHeight(), settings.layout.nextPrayerStyle)
+    }
+}
+
+/** Centre layout: clock across the top, the next prayer as a wide band beneath it. */
+@Composable
+private fun CenterArea(frame: Frame, settings: SalahSettings) {
+    val s = frame.state
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        BigClock(s.localNow, settings.display.clockStyle, settings.display.showSeconds, size = if (s.ramadan != null || settings.layout.contentPosition == ContentPosition.BOTTOM) 64.sp else 84.sp)
+        StatusLine(s)
+        if (s.ramadan != null) {
+            Spacer(Modifier.height(6.dp))
+            RamadanStrip(s, settings)
+        }
+        Spacer(Modifier.weight(1f))
+        NextPrayerBand(s, settings.layout.nextPrayerStyle, Modifier.fillMaxWidth())
+        Spacer(Modifier.weight(1f))
+    }
+}
+
+/** The verse / reminder (or Eid greeting) as one band above the prayer times. */
+@Composable
+private fun BottomContent(frame: Frame, settings: SalahSettings, modifier: Modifier = Modifier) {
+    val s = frame.state
+    val p = LocalPalette.current
+    val eid = s.eid
+    Box(modifier.fillMaxWidth().height(74.dp).background(p.surface, RoundedCornerShape(14.dp)).padding(horizontal = 16.dp, vertical = 4.dp)) {
+        if (eid != null) {
+            EidPanel(eid, settings, s, Modifier.fillMaxSize())
+        } else if (settings.content.enabled && frame.content != null) {
+            ContentPanel(frame.content, frame.contentKey, settings.content.showTranslation, Modifier.fillMaxSize(), script = settings.content.quranScript)
+        }
     }
 }
 

@@ -34,6 +34,7 @@ data class SalahSettings(
     val remoteAdmin: RemoteAdminSettings = RemoteAdminSettings(),
     val updates: UpdateSettings = UpdateSettings(),
     val background: BackgroundSettings = BackgroundSettings(),
+    val layout: LayoutSettings = LayoutSettings(),
 ) {
     companion object {
         const val CURRENT_SCHEMA = 1
@@ -335,7 +336,76 @@ enum class BackgroundStyle {
 }
 
 @Serializable
-enum class BackgroundScene { BY_PRAYER_TIME, MOSQUE_DUSK, NIGHT_CRESCENT, DUNES, ARCHES, DAWN }
+enum class BackgroundScene {
+    BY_PRAYER_TIME, MOSQUE_DUSK, NIGHT_CRESCENT, DUNES, ARCHES, DAWN,
+    NIGHT_MOSQUE_WATER, PURPLE_HALO, LANTERN_ARCH, AURORA,
+}
+
+@Serializable
+enum class ClockPosition { LEFT, CENTER }
+
+@Serializable
+enum class NextPrayerStyle { ARCH, GLASS_CARD, GOLD_FRAME, RING, LARGE_TEXT }
+
+@Serializable
+enum class PrayerListStyle { STRIP, TABLE, TIMELINE, GRID, ARCADE }
+
+@Serializable
+enum class ContentPosition { UNDER_CLOCK, BOTTOM, HIDDEN }
+
+@Serializable
+enum class Accent { THEME, GOLD, TEAL, PURPLE, ROSE, GREEN }
+
+/** Ready-made looks; choosing one fills every [LayoutSettings] part and the background. */
+@Serializable
+enum class LayoutPreset { CLASSIC, FOCUS, MASJID_BOARD, NIGHT_MOSQUE, PURPLE_HALO, GOLDEN_LANTERN, AURORA, CUSTOM }
+
+/** How the prayer screen is composed. Every part can be mixed freely ("Custom"). */
+@Serializable
+data class LayoutSettings(
+    val preset: LayoutPreset = LayoutPreset.CLASSIC,
+    val clockPosition: ClockPosition = ClockPosition.LEFT,
+    val nextPrayerStyle: NextPrayerStyle = NextPrayerStyle.ARCH,
+    val prayerListStyle: PrayerListStyle = PrayerListStyle.STRIP,
+    val contentPosition: ContentPosition = ContentPosition.UNDER_CLOCK,
+    val accent: Accent = Accent.THEME,
+)
+
+object LayoutPresets {
+    /**
+     * For whole-settings saves (phone panel): a newly chosen preset is applied in full;
+     * otherwise, any changed layout part turns the theme into CUSTOM.
+     */
+    fun reconcile(current: SalahSettings, incoming: SalahSettings): SalahSettings {
+        val pr = incoming.layout.preset
+        if (pr != current.layout.preset && pr != LayoutPreset.CUSTOM) return apply(incoming, pr)
+        val partsChanged = incoming.layout.copy(preset = current.layout.preset) != current.layout
+        return if (partsChanged && pr != LayoutPreset.CUSTOM) incoming.copy(layout = incoming.layout.copy(preset = LayoutPreset.CUSTOM)) else incoming
+    }
+
+    /** Applies [preset] to [s]: layout parts plus a matching background. CUSTOM changes nothing. */
+    fun apply(s: SalahSettings, preset: LayoutPreset): SalahSettings {
+        val bg = s.background
+        fun scene(sc: BackgroundScene) = bg.copy(style = BackgroundStyle.SCENE, scene = sc)
+        val (layout, background) = when (preset) {
+            LayoutPreset.CLASSIC -> LayoutSettings() to bg.copy(style = BackgroundStyle.PATTERN)
+            LayoutPreset.FOCUS -> LayoutSettings(LayoutPreset.FOCUS, ClockPosition.CENTER, NextPrayerStyle.LARGE_TEXT,
+                PrayerListStyle.GRID, ContentPosition.HIDDEN, Accent.GOLD) to bg.copy(style = BackgroundStyle.PATTERN, patternStrength = 0)
+            LayoutPreset.MASJID_BOARD -> LayoutSettings(LayoutPreset.MASJID_BOARD, ClockPosition.LEFT, NextPrayerStyle.GLASS_CARD,
+                PrayerListStyle.TABLE, ContentPosition.BOTTOM, Accent.GOLD) to bg.copy(style = BackgroundStyle.PATTERN)
+            LayoutPreset.NIGHT_MOSQUE -> LayoutSettings(LayoutPreset.NIGHT_MOSQUE, ClockPosition.LEFT, NextPrayerStyle.GLASS_CARD,
+                PrayerListStyle.STRIP, ContentPosition.UNDER_CLOCK, Accent.GOLD) to scene(BackgroundScene.NIGHT_MOSQUE_WATER)
+            LayoutPreset.PURPLE_HALO -> LayoutSettings(LayoutPreset.PURPLE_HALO, ClockPosition.CENTER, NextPrayerStyle.RING,
+                PrayerListStyle.GRID, ContentPosition.BOTTOM, Accent.PURPLE) to scene(BackgroundScene.PURPLE_HALO)
+            LayoutPreset.GOLDEN_LANTERN -> LayoutSettings(LayoutPreset.GOLDEN_LANTERN, ClockPosition.LEFT, NextPrayerStyle.GOLD_FRAME,
+                PrayerListStyle.STRIP, ContentPosition.UNDER_CLOCK, Accent.GOLD) to scene(BackgroundScene.LANTERN_ARCH)
+            LayoutPreset.AURORA -> LayoutSettings(LayoutPreset.AURORA, ClockPosition.LEFT, NextPrayerStyle.GLASS_CARD,
+                PrayerListStyle.TIMELINE, ContentPosition.UNDER_CLOCK, Accent.TEAL) to scene(BackgroundScene.AURORA)
+            LayoutPreset.CUSTOM -> return s.copy(layout = s.layout.copy(preset = LayoutPreset.CUSTOM))
+        }
+        return s.copy(layout = layout, background = background)
+    }
+}
 
 @Serializable
 enum class PlainColor { THEME, BLACK, NAVY, GREEN, MAROON }

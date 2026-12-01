@@ -42,7 +42,7 @@ import com.salahview.tv.ui.theme.LocalPalette
 
 enum class Category(val title: Int) {
     LOCATION(R.string.cat_location), PRAYER(R.string.cat_prayer), IQAMAH(R.string.cat_iqamah), JUMUAH(R.string.cat_jumuah),
-    RAMADAN_EID(R.string.cat_ramadan_eid), DISPLAY(R.string.cat_display), BACKGROUND(R.string.cat_background), NIGHT(R.string.cat_night), LANGUAGE(R.string.cat_language),
+    RAMADAN_EID(R.string.cat_ramadan_eid), DISPLAY(R.string.cat_display), THEME(R.string.cat_theme), BACKGROUND(R.string.cat_background), NIGHT(R.string.cat_night), LANGUAGE(R.string.cat_language),
     CONTENT(R.string.cat_content), ANNOUNCEMENTS(R.string.cat_announcements), AUDIO(R.string.cat_audio), WEATHER(R.string.cat_weather),
     KIOSK(R.string.cat_kiosk), REMOTE(R.string.cat_remote), ABOUT(R.string.cat_about),
 }
@@ -58,11 +58,11 @@ class PageScope(
 }
 
 @Composable
-fun SettingsScreen(vm: MainViewModel, settings: SalahSettings, onClose: () -> Unit, onRerunSetup: () -> Unit) {
+fun SettingsScreen(vm: MainViewModel, settings: SalahSettings, onClose: () -> Unit, onRerunSetup: () -> Unit, initialCategory: Category = Category.LOCATION) {
     val p = LocalPalette.current
     var unlocked by rememberSaveable { mutableStateOf(settings.kiosk.pinHash.isBlank()) }
     var dialog by remember { mutableStateOf<DialogSpec?>(null) }
-    var category by rememberSaveable { mutableStateOf(Category.LOCATION) }
+    var category by rememberSaveable { mutableStateOf(initialCategory) }
     var paneFocused by remember { mutableStateOf(false) }
     val railRequesters = remember { Category.entries.associateWith { FocusRequester() } }
     val memory = remember { FocusMemory() }

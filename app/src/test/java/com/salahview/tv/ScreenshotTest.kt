@@ -157,4 +157,32 @@ class ScreenshotTest {
     }
 
     @Test fun dashboard_afterIshaTomorrow() = shot("17_after_isha_tomorrow_fajr", base, frame(base, sunday, 21, 15, contentId = "q20-14"))
+
+    // --- 1.3.0 theme presets: every preset at 1080p, plus 720p and RTL checks ---
+    private fun preset(pr: com.salahview.core.settings.LayoutPreset, lang: AppLanguage = AppLanguage.ENGLISH) =
+        com.salahview.core.settings.LayoutPresets.apply(base.copy(language = lang), pr)
+    private fun themeShot(name: String, pr: com.salahview.core.settings.LayoutPreset, lang: AppLanguage = AppLanguage.ENGLISH) =
+        preset(pr, lang).let { shot(name, it, frame(it, sunday, 16, 42, contentId = "q13-28")) }
+
+    @Test fun theme_classic() = themeShot("40_theme_classic", com.salahview.core.settings.LayoutPreset.CLASSIC)
+    @Test fun theme_focus() = themeShot("41_theme_focus", com.salahview.core.settings.LayoutPreset.FOCUS)
+    @Test fun theme_masjid() = themeShot("42_theme_masjid_board", com.salahview.core.settings.LayoutPreset.MASJID_BOARD)
+    @Test fun theme_nightMosque() = themeShot("43_theme_night_mosque", com.salahview.core.settings.LayoutPreset.NIGHT_MOSQUE)
+    @Test fun theme_purpleHalo() = themeShot("44_theme_purple_halo", com.salahview.core.settings.LayoutPreset.PURPLE_HALO)
+    @Test fun theme_goldenLantern() = themeShot("45_theme_golden_lantern", com.salahview.core.settings.LayoutPreset.GOLDEN_LANTERN)
+    @Test fun theme_aurora() = themeShot("46_theme_aurora", com.salahview.core.settings.LayoutPreset.AURORA)
+    @Test fun theme_arcadeCustom() = base.copy(layout = com.salahview.core.settings.LayoutSettings(
+        preset = com.salahview.core.settings.LayoutPreset.CUSTOM, prayerListStyle = com.salahview.core.settings.PrayerListStyle.ARCADE,
+        accent = com.salahview.core.settings.Accent.ROSE)).let { shot("47_theme_custom_arcade", it, frame(it, sunday, 16, 42, contentId = "q13-28")) }
+
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun theme_masjid720() = themeShot("48_theme_masjid_720p", com.salahview.core.settings.LayoutPreset.MASJID_BOARD)
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun theme_purple720() = themeShot("49_theme_purple_720p", com.salahview.core.settings.LayoutPreset.PURPLE_HALO)
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun theme_focus720() = themeShot("50_theme_focus_720p", com.salahview.core.settings.LayoutPreset.FOCUS)
+    @Test fun theme_auroraArabic() = themeShot("51_theme_aurora_arabic", com.salahview.core.settings.LayoutPreset.AURORA, AppLanguage.ARABIC)
+    @Test fun theme_masjidUrdu() = themeShot("52_theme_masjid_urdu", com.salahview.core.settings.LayoutPreset.MASJID_BOARD, AppLanguage.URDU)
+    @Test fun theme_focusRamadan() = preset(com.salahview.core.settings.LayoutPreset.FOCUS).let { shot("53_theme_focus_ramadan", it, frame(it, LocalDate.of(2027, 2, 15), 14, 2)) }
+    @Test fun theme_nightMosqueFriday() = preset(com.salahview.core.settings.LayoutPreset.NIGHT_MOSQUE).let { shot("54_theme_night_mosque_friday", it, frame(it, LocalDate.of(2026, 12, 4), 11, 5, contentId = "q62-9")) }
 }

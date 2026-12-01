@@ -47,6 +47,14 @@ class ScreensScreenshotTest {
         compose.onRoot().captureRoboImage("build/screenshots/21_settings_arabic.png")
     }
 
+    @Test fun settings_theme() {
+        val s = com.salahview.core.settings.LayoutPresets.apply(base, com.salahview.core.settings.LayoutPreset.MASJID_BOARD)
+        val vm = vm()
+        compose.setContent { ThemeScope(s, false) { SettingsScreen(vm, s, {}, {}, com.salahview.tv.ui.settings.Category.THEME) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/26_settings_theme.png")
+    }
+
     @Test fun setup_welcome() {
         val s = SalahSettings()
         compose.setContent { ThemeScope(s, false) { SetupWizard(s, {}, {}) } }

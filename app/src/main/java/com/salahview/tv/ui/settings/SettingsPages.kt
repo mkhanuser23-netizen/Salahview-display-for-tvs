@@ -1,5 +1,13 @@
 package com.salahview.tv.ui.settings
 
+import com.salahview.core.settings.Accent
+import com.salahview.core.settings.ClockPosition
+import com.salahview.core.settings.ContentPosition
+import com.salahview.core.settings.LayoutPreset
+import com.salahview.core.settings.LayoutPresets
+import com.salahview.core.settings.LayoutSettings
+import com.salahview.core.settings.NextPrayerStyle
+import com.salahview.core.settings.PrayerListStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -47,6 +55,7 @@ fun SettingsPage(c: Category, s: PageScope) = when (c) {
     Category.JUMUAH -> JumuahPage(s)
     Category.RAMADAN_EID -> RamadanEidPage(s)
     Category.DISPLAY -> DisplayPage(s)
+    Category.THEME -> ThemePage(s)
     Category.BACKGROUND -> BackgroundPage(s)
     Category.NIGHT -> NightPage(s)
     Category.LANGUAGE -> LanguagePage(s)
@@ -375,6 +384,36 @@ private fun DisplayPage(s: PageScope) {
 }
 
 @Composable
+private fun ThemePage(s: PageScope) {
+    val l = s.settings.layout
+    InfoText(stringResource(R.string.th_hint))
+    val presetT = stringResource(R.string.th_preset)
+    val presets = listOf(R.string.preset_CLASSIC, R.string.preset_FOCUS, R.string.preset_MASJID_BOARD, R.string.preset_NIGHT_MOSQUE,
+        R.string.preset_PURPLE_HALO, R.string.preset_GOLDEN_LANTERN, R.string.preset_AURORA, R.string.preset_CUSTOM).map { stringResource(it) }
+    ValueRow("thPreset", presetT, presets[l.preset.ordinal], {
+        s.open(DialogSpec.Choice(presetT, presets, l.preset.ordinal) { i -> s.update { LayoutPresets.apply(it, LayoutPreset.entries[i]) } })
+    })
+    fun custom(f: (LayoutSettings) -> LayoutSettings) = s.update { it.copy(layout = f(it.layout).copy(preset = LayoutPreset.CUSTOM)) }
+    @Composable
+    fun part(key: String, title: Int, names: List<Int>, current: Int, set: (Int) -> Unit) {
+        val t = stringResource(title)
+        val opts = names.map { stringResource(it) }
+        ValueRow(key, t, opts[current], { s.open(DialogSpec.Choice(t, opts, current) { i -> set(i) }) })
+    }
+    part("thClock", R.string.th_clock, listOf(R.string.clock_LEFT, R.string.clock_CENTER), l.clockPosition.ordinal) { i ->
+        custom { it.copy(clockPosition = ClockPosition.entries[i]) }
+    }
+    part("thNext", R.string.th_next, listOf(R.string.next_ARCH, R.string.next_GLASS_CARD, R.string.next_GOLD_FRAME, R.string.next_RING, R.string.next_LARGE_TEXT),
+        l.nextPrayerStyle.ordinal) { i -> custom { it.copy(nextPrayerStyle = NextPrayerStyle.entries[i]) } }
+    part("thList", R.string.th_list, listOf(R.string.list_STRIP, R.string.list_TABLE, R.string.list_TIMELINE, R.string.list_GRID, R.string.list_ARCADE),
+        l.prayerListStyle.ordinal) { i -> custom { it.copy(prayerListStyle = PrayerListStyle.entries[i]) } }
+    part("thContent", R.string.th_content, listOf(R.string.cpos_UNDER_CLOCK, R.string.cpos_BOTTOM, R.string.cpos_HIDDEN),
+        l.contentPosition.ordinal) { i -> custom { it.copy(contentPosition = ContentPosition.entries[i]) } }
+    part("thAccent", R.string.th_accent, listOf(R.string.accent_THEME, R.string.accent_GOLD, R.string.accent_TEAL, R.string.accent_PURPLE,
+        R.string.accent_ROSE, R.string.accent_GREEN), l.accent.ordinal) { i -> custom { it.copy(accent = Accent.entries[i]) } }
+}
+
+@Composable
 private fun BackgroundPage(s: PageScope) {
     val b = s.settings.background
     val styleT = stringResource(R.string.bg_style)
@@ -386,7 +425,8 @@ private fun BackgroundPage(s: PageScope) {
         BackgroundStyle.SCENE -> {
             val sceneT = stringResource(R.string.bg_scene)
             val scenes = listOf(R.string.scene_BY_PRAYER_TIME, R.string.scene_MOSQUE_DUSK, R.string.scene_NIGHT_CRESCENT,
-                R.string.scene_DUNES, R.string.scene_ARCHES, R.string.scene_DAWN).map { stringResource(it) }
+                R.string.scene_DUNES, R.string.scene_ARCHES, R.string.scene_DAWN, R.string.scene_NIGHT_MOSQUE_WATER,
+                R.string.scene_PURPLE_HALO, R.string.scene_LANTERN_ARCH, R.string.scene_AURORA).map { stringResource(it) }
             ValueRow("bgScene", sceneT, scenes[b.scene.ordinal], {
                 s.open(DialogSpec.Choice(sceneT, scenes, b.scene.ordinal) { i -> s.update { it.copy(background = it.background.copy(scene = BackgroundScene.entries[i])) } })
             })

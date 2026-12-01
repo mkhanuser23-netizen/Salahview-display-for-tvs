@@ -117,9 +117,16 @@ const FIELDS = [
     ["display.brightness","Brightness (0.3–1)","number"],["display.overscanPercent","Screen margin %","int"],
     ["display.bilingualNames","Bilingual names","bool"],["display.showWatchTvHint","Show 'how to watch TV' line","bool"],["display.burnInProtection","Burn-in protection","bool"],
     ["states.prePrayerMinutes","Pre-prayer window (min)","int"],["states.prayerTimeScreen","Prayer-time screen","bool"]]],
+  ["Theme & layout", [
+    ["layout.preset","Ready-made theme","select",[["CLASSIC","Classic"],["FOCUS","Focus (large)"],["MASJID_BOARD","Masjid board"],["NIGHT_MOSQUE","Night mosque"],["PURPLE_HALO","Purple halo"],["GOLDEN_LANTERN","Golden lantern"],["AURORA","Aurora timeline"],["CUSTOM","Custom"]]],
+    ["layout.clockPosition","Clock position","select",[["LEFT","Side"],["CENTER","Centre"]]],
+    ["layout.nextPrayerStyle","Next prayer style","select",[["ARCH","Arch"],["GLASS_CARD","Glass card"],["GOLD_FRAME","Gold frame"],["RING","Ring"],["LARGE_TEXT","Large text"]]],
+    ["layout.prayerListStyle","Prayer times style","select",[["STRIP","Strip"],["TABLE","Table (masjid board)"],["TIMELINE","Timeline"],["GRID","Grid"],["ARCADE","Arches"]]],
+    ["layout.contentPosition","Verse / reminder position","select",[["UNDER_CLOCK","Under the clock"],["BOTTOM","Above prayer times"],["HIDDEN","Hidden"]]],
+    ["layout.accent","Accent colour","select",[["THEME","Theme colour"],["GOLD","Gold"],["TEAL","Teal"],["PURPLE","Purple"],["ROSE","Rose"],["GREEN","Green"]]]]],
   ["Background", [
     ["background.style","Background","select",[["PATTERN","Geometric pattern"],["SCENE","Drawn scene"],["PHOTO","My photos (upload below)"],["PLAIN","Plain colour"]]],
-    ["background.scene","Scene","select",[["BY_PRAYER_TIME","Changes with prayer times"],["MOSQUE_DUSK","Mosque at dusk"],["NIGHT_CRESCENT","Night sky and crescent"],["DUNES","Desert dunes"],["ARCHES","Arches"],["DAWN","Dawn"]]],
+    ["background.scene","Scene","select",[["BY_PRAYER_TIME","Changes with prayer times"],["MOSQUE_DUSK","Mosque at dusk"],["NIGHT_CRESCENT","Night sky and crescent"],["DUNES","Desert dunes"],["ARCHES","Arches"],["DAWN","Dawn"],["NIGHT_MOSQUE_WATER","Mosque by the water"],["PURPLE_HALO","Purple halo"],["LANTERN_ARCH","Golden lanterns"],["AURORA","Aurora"]]],
     ["background.patternStrength","Pattern strength (0 off – 3 strong)","int"],
     ["background.plainColor","Plain colour","select",[["THEME","Theme colour"],["BLACK","Black"],["NAVY","Navy"],["GREEN","Green"],["MAROON","Maroon"]]],
     ["background.photoDim","Photo darkening (0.35–0.85)","number"],["background.photoSoft","Soft focus","bool"],
@@ -213,7 +220,7 @@ $("addAnn").onclick = () => { settings.content.announcements.push({ id: "w" + Da
 $("saveBtn").onclick = async () => {
   const r = await api("PUT", "/api/settings", settings);
   const m = $("saveMsg");
-  if (r.status === 200) { m.textContent = "Saved. The TV has updated."; m.className = "msg ok"; await loadStatus(); }
+  if (r.status === 200) { m.textContent = "Saved. The TV has updated."; m.className = "msg ok"; settings = (await api("GET", "/api/settings")).data; buildForm(); await loadStatus(); }
   else if (r.status === 422) { m.textContent = r.data.fields.map(f => f.message).join(" · "); m.className = "msg err"; }
   else { m.textContent = "Could not save (" + r.status + ")."; m.className = "msg err"; }
 };

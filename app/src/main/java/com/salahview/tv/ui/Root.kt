@@ -165,7 +165,7 @@ fun ThemeScope(settings: SalahSettings, night: Boolean, content: @Composable () 
         TvCanvas {
             val ui = UiPrefs.from(settings.language, settings.display, nightReducesMotion = night)
             CompositionLocalProvider(
-                LocalPalette provides Palette.of(settings.display.theme),
+                LocalPalette provides Palette.of(settings.display.theme).withAccent(settings.layout.accent),
                 LocalUi provides ui,
             ) {
                 Box(Modifier.fillMaxSize()) { content() }

@@ -21,6 +21,19 @@ data class Palette(
     val highlight: Color,
     val focus: Color,
 ) {
+    /** Replaces the highlight colours with the chosen accent (THEME keeps the theme's own). */
+    fun withAccent(a: com.salahview.core.settings.Accent): Palette {
+        val (main, soft) = when (a) {
+            com.salahview.core.settings.Accent.THEME -> return this
+            com.salahview.core.settings.Accent.GOLD -> Color(0xFFF3C97A) to Color(0xFFB0905A)
+            com.salahview.core.settings.Accent.TEAL -> Color(0xFF6FE0D2) to Color(0xFF4A9C94)
+            com.salahview.core.settings.Accent.PURPLE -> Color(0xFFC9A8FF) to Color(0xFF8E74C8)
+            com.salahview.core.settings.Accent.ROSE -> Color(0xFFFFB3C1) to Color(0xFFC27C8C)
+            com.salahview.core.settings.Accent.GREEN -> Color(0xFF9BE3A0) to Color(0xFF6A9E6E)
+        }
+        return copy(gold = main, goldSoft = soft, focus = main)
+    }
+
     companion object {
         fun of(theme: ThemeId): Palette = when (theme) {
             ThemeId.MIDNIGHT_TEAL -> Palette(

@@ -38,6 +38,9 @@ All screenshots are rendered by the automated test suite from the real app code
 - **English and Arabic** with proper right-to-left layout, Arabic-Indic numerals option.
 - **Qur'an in Madinah (Uthmani) or IndoPak (South Asian) script.**
 - **English, Arabic and Urdu** interface; **separate Fajr adhan**; **in-app updates** for sideloaded installs.
+- **Custom themes** (1.3): 7 ready-made themes (Classic, Focus, Masjid board, Night mosque, Purple halo,
+  Golden lantern, Aurora timeline) or mix your own: clock position, next-prayer style, prayer-times style,
+  verse position and accent colour.
 - **Backgrounds**: geometric pattern, drawn scenes (also changing with prayer times), your own photos, or plain colours.
 - **Watch TV help** (English & Urdu) showing which TV-remote button returns to normal channels.
 - **TV-first**: D-pad only, no touch; obvious-but-elegant focus; remote-friendly settings.

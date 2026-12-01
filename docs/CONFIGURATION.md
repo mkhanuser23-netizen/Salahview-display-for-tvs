@@ -49,10 +49,25 @@ style, animation (full/reduced/off), brightness, overscan margin, numerals (0123
 bilingual names, burn-in protection, the small "how to watch TV" line (English and Urdu), pre-prayer window, prayer-time screen and its duration,
 prayer-in-progress and after-prayer durations, calm display during prayer.
 
+## Theme & layout
+Settings → **Theme & layout** (or the phone panel → *Theme & layout*). There is no fixed layout:
+- **Ready-made theme** sets everything at once (layout, accent and background):
+  Classic · Focus (large) · Masjid board · Night mosque · Purple halo · Golden lantern · Aurora timeline.
+- Then change any part; the theme becomes **Custom**:
+  - **Clock position**: side (clock left, next prayer right; mirrored in Arabic/Urdu) or centre.
+  - **Next prayer style**: arch, glass card, gold frame, ring (progress over the last 3 hours), large text.
+  - **Prayer times style**: strip, table (masjid board with Adhan and Iqamah rows), timeline,
+    grid (cards in two rows), arches.
+  - **Verse / reminder position**: under the clock, above the prayer times, or hidden.
+  - **Accent colour**: theme colour, gold, teal, purple, rose, green.
+Every style keeps the iqamah times visible. Choosing a ready-made theme replaces the background;
+pick another background afterwards on the Background page if you like.
+
 ## Background
 Settings → **Background** (or the phone panel):
 - **Geometric pattern** (default) with adjustable **pattern strength** (off, subtle, medium, strong).
-- **Drawn scene**: mosque at dusk, night sky with crescent, desert dunes, arches, dawn — or
+- **Drawn scene**: mosque at dusk, night sky with crescent, desert dunes, arches, dawn, mosque by the
+  water, purple halo, golden lanterns, aurora — or
   **Changes with prayer times** (dawn at Fajr, day, golden afternoon from Asr, sunset at
   Maghrib, night from Isha). All scenes are original drawings, kept low and dark so text stays readable.
 - **My photos**: upload up to 8 JPEG/PNG/WebP photos (≤ 8 MB) in the phone panel → *Background

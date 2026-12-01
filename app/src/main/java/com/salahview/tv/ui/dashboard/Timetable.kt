@@ -38,7 +38,7 @@ import com.salahview.tv.ui.theme.LocalPalette
 import com.salahview.tv.ui.theme.LocalUi
 import java.time.Instant
 
-private data class Cell(
+internal data class Cell(
     val title: String,
     val secondary: String?,
     val secondaryArabic: Boolean,
@@ -49,12 +49,26 @@ private data class Cell(
     val isPast: Boolean,
     val muted: Boolean = false,
     val zone: java.time.ZoneId,
+    val iqamah: String? = null,
+    val prayer: Prayer? = null,
 )
 
 /** The day's complete timetable: adhan large, iqamah beneath, current and next marked. */
 @Composable
 fun Timetable(s: DisplayState, showIqamah: Boolean, modifier: Modifier = Modifier, height: Dp = 96.dp) {
     val p = LocalPalette.current
+    val cells = timetableCells(s, showIqamah)
+    Row(
+        modifier.fillMaxWidth().height(height).background(p.surface, RoundedCornerShape(18.dp)),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+    ) {
+        cells.forEach { c -> TimetableCell(c, Modifier.weight(1f)) }
+    }
+}
+
+/** The day's rows (Imsak in Ramadan, five prayers + sunrise), shared by every list style. */
+@Composable
+internal fun timetableCells(s: DisplayState, showIqamah: Boolean): List<Cell> {
     val ui = LocalUi.current
     val zone = s.today.zone
     val day = s.today
@@ -93,16 +107,18 @@ fun Timetable(s: DisplayState, showIqamah: Boolean, modifier: Modifier = Modifie
                     isPast = !isCurrent && !s.now.isBefore(time) && nextPrayer != prayer,
                     muted = prayer == Prayer.SUNRISE,
                     zone = zone,
+                    iqamah = when {
+                        prayer == Prayer.SUNRISE -> null
+                        jumuah -> event!!.jumuahTimes.joinToString(" · ") { Labels.time(it, zone, ui) }
+                        showIqamah && event?.iqamah != null -> Labels.time(event.iqamah!!, zone, ui)
+                        else -> null
+                    },
+                    prayer = prayer,
                 ),
             )
         }
     }
-    Row(
-        modifier.fillMaxWidth().height(height).background(p.surface, RoundedCornerShape(18.dp)),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-    ) {
-        cells.forEach { c -> TimetableCell(c, Modifier.weight(1f)) }
-    }
+    return cells
 }
 
 @Composable
