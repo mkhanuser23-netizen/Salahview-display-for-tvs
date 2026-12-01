@@ -45,6 +45,24 @@ Android TV prayer-time display (Kotlin, Jetpack Compose). Owner sideloads it on 
   Renderer: `ui/components/Backgrounds.kt` (scenes drawn in code; keep silhouettes below ~0.76 of the height
   so they stay behind the timetable, never behind text). Admin API: `/api/backgrounds`, `/api/background`.
 
+## NEXT: 1.3.0 — custom themes (agreed with owner, not built yet)
+Owner wants no fixed layout: a theme system = ready-made presets + a mix-and-match builder.
+- New `ThemeSettings` (in core settings): `preset`, `clockPosition` (LEFT/CENTER),
+  `nextPrayerStyle` (ARCH, GLASS_CARD, GOLD_FRAME, RING, LARGE_TEXT),
+  `prayerListStyle` (STRIP, TABLE, TIMELINE, GRID, ARCADE), `contentPosition` (UNDER_CLOCK, BOTTOM, HIDDEN),
+  `accent` (GOLD, TEAL, PURPLE, ROSE, GREEN). Background keeps `BackgroundSettings`; add scenes
+  NIGHT_MOSQUE_WATER (lit mosque + reflection), PURPLE_HALO (glow ring + skyline), LANTERN_ARCH
+  (gold arch frame + lanterns), AURORA (aurora over mountains/lake).
+- Presets apply a full combination: Classic (current), Focus (centre clock, LARGE_TEXT, GRID/STRIP big,
+  content hidden), Masjid board (TABLE), Night mosque, Purple halo, Golden lantern, Aurora timeline.
+  Choosing a preset then editing any part = "Custom".
+- Approved mockups (HTML, rendered with Playwright) were in the session scratchpad; designs: glass
+  cards (translucent fills, no real blur — Mi Box is API 28), gold-framed card, timeline with glowing
+  dot on next prayer, compact 3×2 grid, small arches row. Keep iqamah times visible in every style;
+  no sidebar menu (OK opens the menu). All art drawn in code (no photos/stock images).
+- UI: Settings → "Theme" page (preset list + each part), phone panel section, EN/AR/UR strings,
+  screenshots of every preset at 1080p and 720p, Arabic/Urdu RTL check.
+
 ## Content rules (important)
 - Never invent religious text. Qur'an text comes verbatim from `quran-json` (Uthmani) and
   `quran-madina-html` (IndoPak); no hadith bundled. See `docs/CONTENT_SOURCES.md`.
