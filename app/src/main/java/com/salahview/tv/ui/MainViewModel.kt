@@ -43,6 +43,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val audio = container.audio
     val demo = container.demo
     val updates = container.updates
+    val backgrounds = container.backgrounds
 
     /** Bumped when the device clock or time zone changes, to rebuild time-zone-dependent state. */
     private val clockEpoch = MutableStateFlow(0)

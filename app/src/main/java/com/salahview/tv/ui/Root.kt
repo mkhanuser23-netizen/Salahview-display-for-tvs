@@ -60,6 +60,7 @@ fun SalahViewRoot(vm: MainViewModel, onExit: () -> Unit) {
     val frame by vm.frame.collectAsStateWithLifecycle()
     val weather by vm.weather.view.collectAsStateWithLifecycle()
     val update by vm.updates.state.collectAsStateWithLifecycle()
+    val photos by vm.backgrounds.photos.collectAsStateWithLifecycle()
     var screen by rememberSaveable { mutableStateOf(Screen.DASHBOARD) }
     var menuOpen by remember { mutableStateOf(false) }
     var recoveryOpen by remember { mutableStateOf(false) }
@@ -77,7 +78,7 @@ fun SalahViewRoot(vm: MainViewModel, onExit: () -> Unit) {
             Screen.WATCH_TV -> WatchTvScreen { screen = Screen.DASHBOARD }
             Screen.DEMO -> DemoScreen(onPick = { vm.startDemo(it); screen = Screen.DASHBOARD }, onBack = { screen = Screen.DASHBOARD })
             Screen.DASHBOARD -> DashboardHost(
-                vm, settings, effective, frame, weather, update,
+                vm, settings, effective, frame, weather, update, photos,
                 menuOpen = menuOpen,
                 onMenu = { menuOpen = it },
                 onRecovery = { recoveryOpen = true },
@@ -103,6 +104,7 @@ private fun DashboardHost(
     frame: Frame?,
     weather: com.salahview.core.weather.WeatherView,
     update: UpdateState,
+    photos: List<java.io.File>,
     menuOpen: Boolean,
     onMenu: (Boolean) -> Unit,
     onRecovery: () -> Unit,
@@ -136,7 +138,7 @@ private fun DashboardHost(
     ) {
         if (frame != null) {
             val demo = frame.demo
-            Dashboard(frame, effective, weather, demo?.let { stringResource(demoLabelRes(it.scenario)) })
+            Dashboard(frame, effective, weather, demo?.let { stringResource(demoLabelRes(it.scenario)) }, photos = photos)
             UpdateNotice(update, Modifier.align(androidx.compose.ui.Alignment.TopCenter))
         }
         if (menuOpen) {

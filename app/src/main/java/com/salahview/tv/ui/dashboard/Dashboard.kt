@@ -44,6 +44,7 @@ import com.salahview.tv.R
 import com.salahview.tv.demo.DemoState
 import com.salahview.tv.ui.Frame
 import com.salahview.tv.ui.Labels
+import com.salahview.tv.ui.components.DashboardBackground
 import com.salahview.tv.ui.components.GeometricBackground
 import com.salahview.tv.ui.components.T
 import com.salahview.tv.ui.watchtv.WatchTvHint
@@ -59,7 +60,14 @@ private enum class Mode { MAIN, PRAYER_TIME, IN_PRAYER }
  * Layout is designed on the 960×540 canvas (see TvCanvas) with TV-safe margins.
  */
 @Composable
-fun Dashboard(frame: Frame, settings: SalahSettings, weather: WeatherView?, demoLabel: String?, modifier: Modifier = Modifier) {
+fun Dashboard(
+    frame: Frame,
+    settings: SalahSettings,
+    weather: WeatherView?,
+    demoLabel: String?,
+    modifier: Modifier = Modifier,
+    photos: List<java.io.File> = emptyList(),
+) {
     val s = frame.state
     val p = LocalPalette.current
     val ui = LocalUi.current
@@ -89,10 +97,11 @@ fun Dashboard(frame: Frame, settings: SalahSettings, weather: WeatherView?, demo
         if (night && nightStyle == NightStyle.BLANK) {
             BlankNight(s, epochMin)
         } else {
-            GeometricBackground(
-                p, drift,
-                showPattern = !night && settings.display.theme != ThemeId.HIGH_CONTRAST,
-            )
+            if (settings.display.theme == ThemeId.HIGH_CONTRAST) {
+                GeometricBackground(p, drift, showPattern = false)
+            } else {
+                DashboardBackground(settings.background, s, p, drift, night, photos, ui.motion)
+            }
             Column(
                 Modifier
                     .fillMaxSize()

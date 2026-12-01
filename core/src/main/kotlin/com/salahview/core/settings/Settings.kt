@@ -33,6 +33,7 @@ data class SalahSettings(
     val kiosk: KioskSettings = KioskSettings(),
     val remoteAdmin: RemoteAdminSettings = RemoteAdminSettings(),
     val updates: UpdateSettings = UpdateSettings(),
+    val background: BackgroundSettings = BackgroundSettings(),
 ) {
     companion object {
         const val CURRENT_SCHEMA = 1
@@ -319,6 +320,39 @@ data class KioskSettings(
     /** Salted SHA-256 of the admin PIN; blank = settings are not PIN-protected. */
     val pinHash: String = "",
     val pinSalt: String = "",
+)
+
+@Serializable
+enum class BackgroundStyle {
+    /** Gradient with the eight-pointed-star lattice (original look). */
+    PATTERN,
+    /** A drawn scene (mosque, night sky, dunes, arches, dawn), fixed or following the prayer time. */
+    SCENE,
+    /** The owner's uploaded photos, darkened for readability, optionally rotating. */
+    PHOTO,
+    /** A plain colour, optionally with the pattern. */
+    PLAIN,
+}
+
+@Serializable
+enum class BackgroundScene { BY_PRAYER_TIME, MOSQUE_DUSK, NIGHT_CRESCENT, DUNES, ARCHES, DAWN }
+
+@Serializable
+enum class PlainColor { THEME, BLACK, NAVY, GREEN, MAROON }
+
+@Serializable
+data class BackgroundSettings(
+    val style: BackgroundStyle = BackgroundStyle.PATTERN,
+    val scene: BackgroundScene = BackgroundScene.BY_PRAYER_TIME,
+    /** 0 = off … 3 = strong (pattern and plain styles). */
+    val patternStrength: Int = 1,
+    val plainColor: PlainColor = PlainColor.THEME,
+    /** How much photos are darkened, 0.35 … 0.85. */
+    val photoDim: Float = 0.6f,
+    /** Soften photos so text in front stays crisp. */
+    val photoSoft: Boolean = true,
+    /** Change photo every N minutes (0 = always the first photo). */
+    val photoRotateMinutes: Int = 30,
 )
 
 /** Self-update for sideloaded installs (Google Play builds update through the store). */

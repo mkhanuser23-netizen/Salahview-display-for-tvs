@@ -34,6 +34,17 @@ Android TV prayer-time display (Kotlin, Jetpack Compose). Owner sideloads it on 
 - Stable link: `https://github.com/mkhanuser23-netizen/Salahview-display-for-tvs/releases/latest/download/SalahView.apk`.
 - Dev branch: `claude/salahview-android-tv-cp57lx` (repo has no main branch).
 
+## Features added after 1.0 (where to look)
+- 1.0.1: IndoPak Qur'an script (`QuranScript`, `res/font/indopak_quran.ttf`, `tools/convert_indopak_font.py`);
+  Watch TV help screen + hint (`ui/watchtv/`) — apps cannot switch the TV input, so it explains SOURCE → TV.
+- 1.1.0: Urdu UI (`values-ur`, `UiPrefs.isRtl/isUrdu`, Urdu dates in `ui/Labels.kt`); separate Fajr adhan
+  (`AudioSlot`, files `audio/adhan` + `audio/adhan_fajr`); sideload-only self-updater (`update/UpdateManager.kt`,
+  `src/debug/AndroidManifest.xml`, `BuildConfig.SELF_UPDATE`); INFO/A–D keys open the menu (HDMI-CEC remotes).
+- 1.2.0: backgrounds (`BackgroundSettings`: PATTERN / SCENE / PHOTO / PLAIN; drawn scenes incl.
+  by-prayer-time; uploaded photos in `files/backgrounds/bg1..bg8` via `BackgroundRepository` and the phone panel).
+  Renderer: `ui/components/Backgrounds.kt` (scenes drawn in code; keep silhouettes below ~0.76 of the height
+  so they stay behind the timetable, never behind text). Admin API: `/api/backgrounds`, `/api/background`.
+
 ## Content rules (important)
 - Never invent religious text. Qur'an text comes verbatim from `quran-json` (Uthmani) and
   `quran-madina-html` (IndoPak); no hadith bundled. See `docs/CONTENT_SOURCES.md`.

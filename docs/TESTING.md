@@ -5,7 +5,7 @@ Run everything with:
 ./gradlew test lintDebug assembleDebug assembleRelease bundleRelease
 ```
 
-## Automated test suite (100 tests, all passing)
+## Automated test suite (109 tests, all passing)
 
 ### `:core` — JVM (58 tests)
 | Area | Test | What is verified |

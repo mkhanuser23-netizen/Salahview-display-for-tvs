@@ -61,8 +61,8 @@ class ScreenshotTest {
         return Frame(state, item, 1, null)
     }
 
-    private fun shot(name: String, settings: SalahSettings, frame: Frame, weatherView: WeatherView? = weather) {
-        compose.setContent { Screen(settings, frame, weatherView) }
+    private fun shot(name: String, settings: SalahSettings, frame: Frame, weatherView: WeatherView? = weather, photos: List<java.io.File> = emptyList()) {
+        compose.setContent { ThemeScope(settings, frame.state.isNight) { Dashboard(frame, settings, weatherView, null, photos = photos) } }
         compose.onRoot().captureRoboImage("build/screenshots/$name.png")
     }
 
@@ -131,6 +131,30 @@ class ScreenshotTest {
 
     @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
     @Test fun dashboard_urduFriday720() = shot("29_urdu_friday_720p", urdu, frame(urdu, LocalDate.of(2026, 12, 4), 11, 5, contentId = "q62-9"))
+
+    private fun bg(b: com.salahview.core.settings.BackgroundSettings) = base.copy(background = b)
+    private val BG = com.salahview.core.settings.BackgroundSettings()
+    @Test fun bg_sceneMosqueDusk() = bg(BG.copy(style = com.salahview.core.settings.BackgroundStyle.SCENE, scene = com.salahview.core.settings.BackgroundScene.MOSQUE_DUSK)).let { shot("31_bg_mosque_dusk", it, frame(it, sunday, 16, 42, contentId = "q13-28")) }
+    @Test fun bg_sceneNight() = bg(BG.copy(style = com.salahview.core.settings.BackgroundStyle.SCENE, scene = com.salahview.core.settings.BackgroundScene.NIGHT_CRESCENT)).let { shot("32_bg_night_crescent", it, frame(it, sunday, 21, 15, contentId = "q20-14")) }
+    @Test fun bg_sceneDunes() = bg(BG.copy(style = com.salahview.core.settings.BackgroundStyle.SCENE, scene = com.salahview.core.settings.BackgroundScene.DUNES)).let { shot("33_bg_dunes", it, frame(it, sunday, 16, 42, contentId = "q2-201")) }
+    @Test fun bg_sceneArches() = bg(BG.copy(style = com.salahview.core.settings.BackgroundStyle.SCENE, scene = com.salahview.core.settings.BackgroundScene.ARCHES)).let { shot("34_bg_arches", it, frame(it, sunday, 13, 5, contentId = "q2-152")) }
+    @Test fun bg_sceneByTimeSunset() = bg(BG.copy(style = com.salahview.core.settings.BackgroundStyle.SCENE)).let { shot("35_bg_by_time_sunset", it, frame(it, sunday, 18, 20, contentId = "q94-5-6")) }
+    @Test fun bg_sceneByTimeDawn() = bg(BG.copy(style = com.salahview.core.settings.BackgroundStyle.SCENE)).let { shot("36_bg_by_time_dawn", it, frame(it, sunday, 6, 10, contentId = "q2-152")) }
+    @Test fun bg_plainNavyStrong() = bg(BG.copy(style = com.salahview.core.settings.BackgroundStyle.PLAIN, plainColor = com.salahview.core.settings.PlainColor.NAVY, patternStrength = 3)).let { shot("37_bg_plain_navy_pattern", it, frame(it, sunday, 16, 42, contentId = "q13-28")) }
+    @Test fun bg_photo() {
+        val f = java.io.File(ctx.filesDir, "testphoto.jpg")
+        val bmp = android.graphics.Bitmap.createBitmap(1600, 900, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(bmp)
+        val paint = android.graphics.Paint().apply {
+            shader = android.graphics.LinearGradient(0f, 0f, 1600f, 900f, 0xFF3B6E8F.toInt(), 0xFFE0A050.toInt(), android.graphics.Shader.TileMode.CLAMP)
+        }
+        c.drawRect(0f, 0f, 1600f, 900f, paint)
+        paint.shader = null; paint.color = 0xFFF5F0E0.toInt()
+        c.drawCircle(1150f, 300f, 160f, paint)
+        f.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }
+        val st = bg(BG.copy(style = com.salahview.core.settings.BackgroundStyle.PHOTO))
+        shot("38_bg_photo", st, frame(st, sunday, 16, 42, contentId = "q13-28"), photos = listOf(f))
+    }
 
     @Test fun dashboard_afterIshaTomorrow() = shot("17_after_isha_tomorrow_fajr", base, frame(base, sunday, 21, 15, contentId = "q20-14"))
 }

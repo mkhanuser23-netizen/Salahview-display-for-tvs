@@ -162,6 +162,11 @@ object SettingsValidator {
                     )
                 },
         )
+        val bg = s.background.copy(
+            patternStrength = s.background.patternStrength.coerceIn(0, 3),
+            photoDim = s.background.photoDim.finiteOr(0.6f).coerceIn(0.35f, 0.85f),
+            photoRotateMinutes = s.background.photoRotateMinutes.coerceIn(0, 24 * 60),
+        )
         val au = s.audio.copy(volume = s.audio.volume.finiteOr(0.8f).coerceIn(0.05f, 1f))
         val we = s.weather.copy(
             refreshMinutes = s.weather.refreshMinutes.coerceIn(15, 360),
@@ -179,7 +184,7 @@ object SettingsValidator {
         return s.copy(
             schemaVersion = SalahSettings.CURRENT_SCHEMA,
             location = loc, prayer = pr, iqamah = iq, jumuah = ju, ramadan = ra, eid = eid, states = st,
-            display = di, night = ni, content = co, audio = au, weather = we, kiosk = ki, remoteAdmin = rem,
+            display = di, night = ni, content = co, audio = au, background = bg, weather = we, kiosk = ki, remoteAdmin = rem,
         )
     }
 

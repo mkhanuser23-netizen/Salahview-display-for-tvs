@@ -49,6 +49,17 @@ style, animation (full/reduced/off), brightness, overscan margin, numerals (0123
 bilingual names, burn-in protection, the small "how to watch TV" line (English and Urdu), pre-prayer window, prayer-time screen and its duration,
 prayer-in-progress and after-prayer durations, calm display during prayer.
 
+## Background
+Settings → **Background** (or the phone panel):
+- **Geometric pattern** (default) with adjustable **pattern strength** (off, subtle, medium, strong).
+- **Drawn scene**: mosque at dusk, night sky with crescent, desert dunes, arches, dawn — or
+  **Changes with prayer times** (dawn at Fajr, day, golden afternoon from Asr, sunset at
+  Maghrib, night from Isha). All scenes are original drawings, kept low and dark so text stays readable.
+- **My photos**: upload up to 8 JPEG/PNG/WebP photos (≤ 8 MB) in the phone panel → *Background
+  photos*. Adjustable darkening, soft focus, and *change photo every* N minutes (or never).
+- **Plain colour**: theme, black, navy, green or maroon, with optional pattern.
+The High-contrast theme always uses a plain black background.
+
 ## Night mode
 Automatic window (default 23:00–05:00), style (dimmed / minimal / dark screen), night
 brightness, and **wake before Fajr** (default 30 min). Night mode never activates during

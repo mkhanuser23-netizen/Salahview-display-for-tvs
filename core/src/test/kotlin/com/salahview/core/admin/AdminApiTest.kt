@@ -17,6 +17,7 @@ class AdminApiTest {
     private var settings = SalahSettings(setupCompleted = true).let { it.copy(kiosk = it.kiosk.copy(pinHash = "a".repeat(64), pinSalt = "s")) }
     private var audio: ByteArray? = null
     private var fajrAudio: ByteArray? = null
+    private val bgs = mutableListOf<String>()
     private val backend = object : AdminBackend {
         override fun currentSettings() = settings
         override fun applySettings(settings: SalahSettings) { this@AdminApiTest.settings = settings }
@@ -27,6 +28,9 @@ class AdminApiTest {
         }
         override fun deleteAudio(slot: AudioSlot) { if (slot == AudioSlot.FAJR) fajrAudio = null else audio = null }
         override fun adminPageHtml() = "<html>SalahView</html>"
+        override fun saveBackground(bytes: ByteArray): Boolean { if (bgs.size >= 8) return false; bgs += "bg${bgs.size + 1}"; return true }
+        override fun deleteBackground(id: String) { bgs.remove(id) }
+        override fun listBackgrounds(): List<String> = bgs.toList()
     }
     private val api = AdminApi(backend) { "123456" }
     private val server = MiniHttpServer(0, api::handle, maxBodyBytes = 64 * 1024, bindAddress = InetAddress.getLoopbackAddress())
@@ -104,6 +108,19 @@ class AdminApiTest {
         assertEquals(null, fajrAudio)
         assertTrue("regular adhan untouched", audio != null)
         assertEquals(413, runCatching { call("POST", "/api/audio", token = token, type = "audio/mpeg", bytes = ByteArray(100 * 1024)).first }.getOrDefault(413))
+    }
+
+    @Test
+    fun backgroundPhotos() {
+        val token = pair()
+        val jpeg = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte()) + ByteArray(100)
+        assertEquals(415, call("POST", "/api/background", token = token, type = "image/jpeg", bytes = ByteArray(100)).first)
+        repeat(8) { assertEquals(200, call("POST", "/api/background", token = token, type = "image/jpeg", bytes = jpeg).first) }
+        assertEquals(409, call("POST", "/api/background", token = token, type = "image/jpeg", bytes = jpeg).first)
+        assertTrue(call("GET", "/api/backgrounds", token = token).second.contains("bg8"))
+        assertEquals(400, call("DELETE", "/api/background?id=../x", token = token).first)
+        assertEquals(200, call("DELETE", "/api/background?id=bg3", token = token).first)
+        assertFalse(bgs.contains("bg3"))
     }
 
     @Test

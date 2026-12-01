@@ -25,6 +25,10 @@ interface AdminBackend {
     fun statusJson(): String
     fun saveAudio(bytes: ByteArray, mimeType: String, slot: AudioSlot): Boolean
     fun deleteAudio(slot: AudioSlot)
+    /** Stores an uploaded background photo; false when full (8 photos) or on error. */
+    fun saveBackground(bytes: ByteArray): Boolean
+    fun deleteBackground(id: String)
+    fun listBackgrounds(): List<String>
     fun adminPageHtml(): String
     fun nowMillis(): Long = System.currentTimeMillis()
 }
@@ -67,6 +71,15 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
         "GET /api/status" -> HttpResponse.json(200, backend.statusJson())
         "POST /api/audio" -> uploadAudio(req)
         "DELETE /api/audio" -> { backend.deleteAudio(slotOf(req)); HttpResponse.json(200, """{"ok":true}""") }
+        "GET /api/backgrounds" -> HttpResponse.json(200, buildJsonObject {
+            put("photos", buildJsonArray { backend.listBackgrounds().forEach { add(JsonPrimitive(it)) } })
+        }.toString())
+        "POST /api/background" -> uploadBackground(req)
+        "DELETE /api/background" -> {
+            val id = req.query.split('&').firstOrNull { it.startsWith("id=") }?.removePrefix("id=").orEmpty()
+            if (!id.matches(Regex("^bg[0-9]{1,2}$"))) HttpResponse.json(400, """{"error":"bad id"}""")
+            else { backend.deleteBackground(id); HttpResponse.json(200, """{"ok":true}""") }
+        }
         "POST /api/logout" -> { tokens.remove(bearer(req)); HttpResponse.json(200, """{"ok":true}""") }
         else -> HttpResponse.json(404, """{"error":"not found"}""")
     }
@@ -151,6 +164,13 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
         else HttpResponse.json(500, """{"error":"could not save"}""")
     }
 
+    private fun uploadBackground(req: HttpRequest): HttpResponse {
+        if (req.body.isEmpty()) return HttpResponse.json(400, """{"error":"empty file"}""")
+        if (!looksLikeImage(req.body)) return HttpResponse.json(415, """{"error":"use a JPEG, PNG or WebP photo"}""")
+        return if (backend.saveBackground(req.body)) HttpResponse.json(200, """{"ok":true}""")
+        else HttpResponse.json(409, """{"error":"up to 8 photos; delete one first"}""")
+    }
+
     private fun slotOf(req: HttpRequest): AudioSlot =
         if (req.query.split('&').any { it.equals("slot=fajr", ignoreCase = true) }) AudioSlot.FAJR else AudioSlot.ADHAN
 
@@ -168,6 +188,15 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
                 at(0, "OggS") ||
                 (at(0, "RIFF") && at(8, "WAVE")) ||
                 at(4, "ftyp")
+        }
+
+        /** JPEG, PNG or WebP by magic number. */
+        fun looksLikeImage(b: ByteArray): Boolean {
+            if (b.size < 12) return false
+            fun at(i: Int, s: String) = s.toByteArray(Charsets.ISO_8859_1).withIndex().all { (k, v) -> b[i + k] == v }
+            return (b[0] == 0xFF.toByte() && b[1] == 0xD8.toByte() && b[2] == 0xFF.toByte()) ||
+                (b[0] == 0x89.toByte() && at(1, "PNG")) ||
+                (at(0, "RIFF") && at(8, "WEBP"))
         }
 
         /** Accept IP literals, localhost and mDNS names; reject anything else (DNS rebinding). */

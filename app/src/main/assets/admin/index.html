@@ -56,6 +56,13 @@
     <button class="ghost" id="addAnn" type="button">Add announcement</button>
   </section>
   <section>
+    <h2>Background photos</h2>
+    <p><small>Up to 8 JPEG/PNG/WebP photos (max 8 MB each). Choose "My photos" as the background above and save. Photos are darkened so the times stay readable.</small></p>
+    <div class="row"><input type="file" id="bgFile" accept="image/jpeg,image/png,image/webp"><button class="ghost" id="uploadBg" type="button">Upload photo</button></div>
+    <div id="bgList"></div>
+    <p id="bgMsg" class="msg"></p>
+  </section>
+  <section>
     <h2>Adhan audio</h2>
     <p><small>Upload a recording you have the right to use (mp3, m4a, ogg or wav, max 8 MB). Then choose "Uploaded audio" under Audio and enable sound.</small></p>
     <p><b>Adhan</b> <small>(used for every prayer)</small></p>
@@ -110,6 +117,13 @@ const FIELDS = [
     ["display.brightness","Brightness (0.3–1)","number"],["display.overscanPercent","Screen margin %","int"],
     ["display.bilingualNames","Bilingual names","bool"],["display.showWatchTvHint","Show 'how to watch TV' line","bool"],["display.burnInProtection","Burn-in protection","bool"],
     ["states.prePrayerMinutes","Pre-prayer window (min)","int"],["states.prayerTimeScreen","Prayer-time screen","bool"]]],
+  ["Background", [
+    ["background.style","Background","select",[["PATTERN","Geometric pattern"],["SCENE","Drawn scene"],["PHOTO","My photos (upload below)"],["PLAIN","Plain colour"]]],
+    ["background.scene","Scene","select",[["BY_PRAYER_TIME","Changes with prayer times"],["MOSQUE_DUSK","Mosque at dusk"],["NIGHT_CRESCENT","Night sky and crescent"],["DUNES","Desert dunes"],["ARCHES","Arches"],["DAWN","Dawn"]]],
+    ["background.patternStrength","Pattern strength (0 off – 3 strong)","int"],
+    ["background.plainColor","Plain colour","select",[["THEME","Theme colour"],["BLACK","Black"],["NAVY","Navy"],["GREEN","Green"],["MAROON","Maroon"]]],
+    ["background.photoDim","Photo darkening (0.35–0.85)","number"],["background.photoSoft","Soft focus","bool"],
+    ["background.photoRotateMinutes","Change photo every (minutes, 0 = never)","int"]]],
   ["Night mode", [
     ["night.enabled","Automatic night mode","bool"],["night.start","Starts (HH:mm)","time"],["night.end","Ends (HH:mm)","time"],
     ["night.style","Style","select",[["DIM","Dimmed"],["MINIMAL","Minimal"],["BLANK","Dark screen"]]]]],
@@ -218,6 +232,25 @@ $("uploadFajr").onclick = () => upload("fajrFile", "fajr");
 $("deleteAudio").onclick = async () => { await api("DELETE", "/api/audio"); $("audioMsg").textContent = "Adhan removed."; await loadStatus(); };
 $("deleteFajr").onclick = async () => { await api("DELETE", "/api/audio?slot=fajr"); $("audioMsg").textContent = "Fajr adhan removed."; await loadStatus(); };
 
+async function loadBackgrounds() {
+  const r = await api("GET", "/api/backgrounds");
+  const host = $("bgList"); host.innerHTML = "";
+  (r.data.photos || []).forEach(id => {
+    const del = el("button", { className: "ghost", type: "button", textContent: "Delete " + id });
+    del.onclick = async () => { await api("DELETE", "/api/background?id=" + id); loadBackgrounds(); };
+    host.append(el("div", { className: "row" }, el("span", { textContent: "Photo " + id.replace("bg", "") }), del));
+  });
+  if (!(r.data.photos || []).length) host.append(el("p", {}, el("small", { textContent: "No photos yet." })));
+}
+$("uploadBg").onclick = async () => {
+  const f = $("bgFile").files[0]; const m = $("bgMsg");
+  if (!f) return;
+  if (f.size > 8 * 1024 * 1024) { m.textContent = "Photo is larger than 8 MB."; m.className = "msg err"; return; }
+  const r = await api("POST", "/api/background", await f.arrayBuffer(), f.type || "image/jpeg");
+  m.textContent = r.status === 200 ? "Uploaded." : (r.data.error || "Upload failed."); m.className = "msg " + (r.status === 200 ? "ok" : "err");
+  loadBackgrounds();
+};
+
 async function loadStatus() {
   const s = (await api("GET", "/api/status")).data;
   const t = $("today"); t.innerHTML = "";
@@ -230,7 +263,7 @@ async function loadStatus() {
 async function start() {
   $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("bar").classList.remove("hidden");
   settings = (await api("GET", "/api/settings")).data;
-  buildForm(); await loadStatus();
+  buildForm(); await loadStatus(); await loadBackgrounds();
 }
 if (token) start();
 </script>

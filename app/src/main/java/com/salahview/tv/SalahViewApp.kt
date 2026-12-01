@@ -3,6 +3,7 @@ package com.salahview.tv
 import android.app.Application
 import com.salahview.tv.admin.AdminServerController
 import com.salahview.tv.audio.PrayerAudioPlayer
+import com.salahview.tv.data.BackgroundRepository
 import com.salahview.tv.data.ContentRepository
 import com.salahview.tv.data.SettingsRepository
 import com.salahview.tv.data.WeatherService
@@ -30,6 +31,7 @@ class AppContainer(app: Application) {
     val demo = DemoController()
     val weather = WeatherService(app, settings.settings, demo.state, appScope)
     val audio = PrayerAudioPlayer(app)
-    val admin = AdminServerController(app, settings, appScope)
+    val backgrounds = BackgroundRepository(app)
+    val admin = AdminServerController(app, settings, backgrounds, appScope)
     val updates = UpdateManager(app, settings.settings, weather.isOnline, appScope)
 }

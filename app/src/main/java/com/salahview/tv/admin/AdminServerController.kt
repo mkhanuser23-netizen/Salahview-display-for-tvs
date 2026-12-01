@@ -39,6 +39,7 @@ data class AdminServerState(val running: Boolean = false, val url: String? = nul
 class AdminServerController(
     private val context: Context,
     private val settings: SettingsRepository,
+    private val backgrounds: com.salahview.tv.data.BackgroundRepository,
     scope: CoroutineScope,
 ) : AdminBackend {
 
@@ -170,6 +171,10 @@ class AdminServerController(
     override fun deleteAudio(slot: AudioSlot) {
         File(context.filesDir, "audio/${slot.fileName}").delete()
     }
+
+    override fun saveBackground(bytes: ByteArray): Boolean = backgrounds.save(bytes)
+    override fun deleteBackground(id: String) = backgrounds.delete(id)
+    override fun listBackgrounds(): List<String> = backgrounds.ids()
 
     override fun adminPageHtml(): String = try {
         context.assets.open("admin/index.html").bufferedReader().use { it.readText() }

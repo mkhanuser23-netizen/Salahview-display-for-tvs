@@ -22,6 +22,9 @@ import com.salahview.core.settings.ModeSwitch
 import com.salahview.core.settings.NightStyle
 import com.salahview.core.settings.Numerals
 import com.salahview.core.settings.QuranScript
+import com.salahview.core.settings.BackgroundScene
+import com.salahview.core.settings.BackgroundStyle
+import com.salahview.core.settings.PlainColor
 import com.salahview.core.settings.SalahSettings
 import com.salahview.core.settings.TemperatureUnit
 import com.salahview.core.settings.ThemeId
@@ -44,6 +47,7 @@ fun SettingsPage(c: Category, s: PageScope) = when (c) {
     Category.JUMUAH -> JumuahPage(s)
     Category.RAMADAN_EID -> RamadanEidPage(s)
     Category.DISPLAY -> DisplayPage(s)
+    Category.BACKGROUND -> BackgroundPage(s)
     Category.NIGHT -> NightPage(s)
     Category.LANGUAGE -> LanguagePage(s)
     Category.CONTENT -> ContentPage(s)
@@ -368,6 +372,53 @@ private fun DisplayPage(s: PageScope) {
         { s.update { it.copy(states = it.states.copy(postPrayerMinutes = clamp(it.states.postPrayerMinutes - 1, 0, 30))) } },
         { s.update { it.copy(states = it.states.copy(postPrayerMinutes = clamp(it.states.postPrayerMinutes + 1, 0, 30))) } })
     ToggleRow("dimPrayer", stringResource(R.string.di_dim_prayer), st.dimDuringPrayer, { v -> s.update { it.copy(states = it.states.copy(dimDuringPrayer = v)) } })
+}
+
+@Composable
+private fun BackgroundPage(s: PageScope) {
+    val b = s.settings.background
+    val styleT = stringResource(R.string.bg_style)
+    val styles = listOf(R.string.bg_PATTERN, R.string.bg_SCENE, R.string.bg_PHOTO, R.string.bg_PLAIN).map { stringResource(it) }
+    ValueRow("bgStyle", styleT, styles[b.style.ordinal], {
+        s.open(DialogSpec.Choice(styleT, styles, b.style.ordinal) { i -> s.update { it.copy(background = it.background.copy(style = BackgroundStyle.entries[i])) } })
+    })
+    when (b.style) {
+        BackgroundStyle.SCENE -> {
+            val sceneT = stringResource(R.string.bg_scene)
+            val scenes = listOf(R.string.scene_BY_PRAYER_TIME, R.string.scene_MOSQUE_DUSK, R.string.scene_NIGHT_CRESCENT,
+                R.string.scene_DUNES, R.string.scene_ARCHES, R.string.scene_DAWN).map { stringResource(it) }
+            ValueRow("bgScene", sceneT, scenes[b.scene.ordinal], {
+                s.open(DialogSpec.Choice(sceneT, scenes, b.scene.ordinal) { i -> s.update { it.copy(background = it.background.copy(scene = BackgroundScene.entries[i])) } })
+            })
+        }
+        BackgroundStyle.PHOTO -> {
+            val count = s.vm.backgrounds.photos.collectAsState().value.size
+            InfoText(stringResource(R.string.bg_photos, num(count)))
+            StepperRow("bgDim", stringResource(R.string.bg_dim), stringResource(R.string.percent_value, num((b.photoDim * 100).roundToInt())),
+                { s.update { it.copy(background = it.background.copy(photoDim = ((it.background.photoDim - 0.05f) * 20).roundToInt() / 20f)) } },
+                { s.update { it.copy(background = it.background.copy(photoDim = ((it.background.photoDim + 0.05f) * 20).roundToInt() / 20f)) } })
+            ToggleRow("bgSoft", stringResource(R.string.bg_soft), b.photoSoft, { v -> s.update { it.copy(background = it.background.copy(photoSoft = v)) } })
+            val steps = listOf(0, 5, 10, 15, 30, 60, 120, 240, 1440)
+            StepperRow("bgRotate", stringResource(R.string.bg_rotate),
+                if (b.photoRotateMinutes == 0) stringResource(R.string.bg_never) else minutes(b.photoRotateMinutes),
+                { s.update { st -> st.copy(background = st.background.copy(photoRotateMinutes = steps.lastOrNull { it < st.background.photoRotateMinutes } ?: 0)) } },
+                { s.update { st -> st.copy(background = st.background.copy(photoRotateMinutes = steps.firstOrNull { it > st.background.photoRotateMinutes } ?: 1440)) } })
+        }
+        BackgroundStyle.PLAIN -> {
+            val colT = stringResource(R.string.bg_plain)
+            val cols = listOf(R.string.plain_THEME, R.string.plain_BLACK, R.string.plain_NAVY, R.string.plain_GREEN, R.string.plain_MAROON).map { stringResource(it) }
+            ValueRow("bgPlain", colT, cols[b.plainColor.ordinal], {
+                s.open(DialogSpec.Choice(colT, cols, b.plainColor.ordinal) { i -> s.update { it.copy(background = it.background.copy(plainColor = PlainColor.entries[i])) } })
+            })
+        }
+        BackgroundStyle.PATTERN -> Unit
+    }
+    if (b.style == BackgroundStyle.PATTERN || b.style == BackgroundStyle.PLAIN) {
+        val strengths = listOf(R.string.strength_0, R.string.strength_1, R.string.strength_2, R.string.strength_3).map { stringResource(it) }
+        StepperRow("bgPattern", stringResource(R.string.bg_pattern), strengths[b.patternStrength.coerceIn(0, 3)],
+            { s.update { it.copy(background = it.background.copy(patternStrength = (it.background.patternStrength - 1).coerceIn(0, 3))) } },
+            { s.update { it.copy(background = it.background.copy(patternStrength = (it.background.patternStrength + 1).coerceIn(0, 3))) } })
+    }
 }
 
 @Composable
