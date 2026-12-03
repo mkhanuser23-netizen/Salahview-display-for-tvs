@@ -25,6 +25,9 @@ interface AdminBackend {
     fun statusJson(): String
     fun saveAudio(bytes: ByteArray, mimeType: String, slot: AudioSlot): Boolean
     fun deleteAudio(slot: AudioSlot)
+    /** Stores an uploaded khutbah recording and adds it as a source; returns its id, or null when full/failed. */
+    fun saveKhutbah(bytes: ByteArray, name: String): String? = null
+    fun deleteKhutbah(id: String) {}
     /** Stores an uploaded background photo; false when full (8 photos) or on error. */
     fun saveBackground(bytes: ByteArray): Boolean
     fun deleteBackground(id: String)
@@ -70,6 +73,12 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
         "PUT /api/settings" -> putSettings(req)
         "GET /api/status" -> HttpResponse.json(200, backend.statusJson())
         "POST /api/audio" -> uploadAudio(req)
+        "POST /api/khutbah" -> uploadKhutbah(req)
+        "DELETE /api/khutbah" -> {
+            val id = req.query.split('&').firstOrNull { it.startsWith("id=") }?.substringAfter('=').orEmpty()
+            if (!id.matches(Regex("^k[1-8]$"))) HttpResponse.json(400, """{"error":"bad id"}""")
+            else { backend.deleteKhutbah(id); HttpResponse.json(200, """{"ok":true}""") }
+        }
         "DELETE /api/audio" -> { backend.deleteAudio(slotOf(req)); HttpResponse.json(200, """{"ok":true}""") }
         "GET /api/backgrounds" -> HttpResponse.json(200, buildJsonObject {
             put("photos", buildJsonArray { backend.listBackgrounds().forEach { add(JsonPrimitive(it)) } })
@@ -155,7 +164,19 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
         return HttpResponse.json(200, """{"ok":true}""")
     }
 
+    private fun uploadKhutbah(req: HttpRequest): HttpResponse {
+        val type = req.header("content-type")?.substringBefore(';')?.trim()?.lowercase() ?: ""
+        if (type !in AUDIO_TYPES) return HttpResponse.json(415, """{"error":"use mp3, m4a, ogg or wav"}""")
+        if (req.body.isEmpty()) return HttpResponse.json(400, """{"error":"empty file"}""")
+        if (!looksLikeAudio(req.body)) return HttpResponse.json(415, """{"error":"file is not a recognised audio format"}""")
+        val raw = req.query.split('&').firstOrNull { it.startsWith("name=") }?.substringAfter('=').orEmpty()
+        val name = runCatching { java.net.URLDecoder.decode(raw, "UTF-8") }.getOrDefault("").trim().take(60).ifBlank { "Khutbah" }
+        val id = backend.saveKhutbah(req.body, name) ?: return HttpResponse.json(409, """{"error":"no room (8 sources max)"}""")
+        return HttpResponse.json(200, """{"ok":true,"id":"$id"}""")
+    }
+
     private fun uploadAudio(req: HttpRequest): HttpResponse {
+        if (req.body.size > SMALL_UPLOAD_BYTES) return HttpResponse.json(413, """{"error":"max 8 MB"}""")
         val type = req.header("content-type")?.substringBefore(';')?.trim()?.lowercase() ?: ""
         if (type !in AUDIO_TYPES) return HttpResponse.json(415, """{"error":"use mp3, m4a, ogg or wav"}""")
         if (req.body.isEmpty()) return HttpResponse.json(400, """{"error":"empty file"}""")
@@ -165,6 +186,7 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
     }
 
     private fun uploadBackground(req: HttpRequest): HttpResponse {
+        if (req.body.size > SMALL_UPLOAD_BYTES) return HttpResponse.json(413, """{"error":"max 8 MB"}""")
         if (req.body.isEmpty()) return HttpResponse.json(400, """{"error":"empty file"}""")
         if (!looksLikeImage(req.body)) return HttpResponse.json(415, """{"error":"use a JPEG, PNG or WebP photo"}""")
         return if (backend.saveBackground(req.body)) HttpResponse.json(200, """{"ok":true}""")
@@ -176,6 +198,8 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
 
     companion object {
         const val TOKEN_TTL_MS = 12 * 60 * 60 * 1000L
+        /** Adhan audio and photos; khutbah recordings may use the server's full 40 MB. */
+        const val SMALL_UPLOAD_BYTES = 8 * 1024 * 1024
         const val API_KEY_PLACEHOLDER = "__unchanged__"
         val AUDIO_TYPES = setOf("audio/mpeg", "audio/mp3", "audio/mp4", "audio/x-m4a", "audio/aac", "audio/ogg", "audio/wav", "audio/x-wav", "audio/wave")
 

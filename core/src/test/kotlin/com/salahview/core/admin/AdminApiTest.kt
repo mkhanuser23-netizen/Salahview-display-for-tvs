@@ -31,6 +31,14 @@ class AdminApiTest {
         override fun saveBackground(bytes: ByteArray): Boolean { if (bgs.size >= 8) return false; bgs += "bg${bgs.size + 1}"; return true }
         override fun deleteBackground(id: String) { bgs.remove(id) }
         override fun listBackgrounds(): List<String> = bgs.toList()
+        override fun saveKhutbah(bytes: ByteArray, name: String): String? {
+            val id = com.salahview.core.settings.KhutbahLinks.nextUploadId(settings.khutbah.sources) ?: return null
+            settings = settings.copy(khutbah = settings.khutbah.copy(sources = settings.khutbah.sources + com.salahview.core.settings.KhutbahSource(id, name)))
+            return id
+        }
+        override fun deleteKhutbah(id: String) {
+            settings = settings.copy(khutbah = settings.khutbah.copy(sources = settings.khutbah.sources.filterNot { it.id == id }))
+        }
     }
     private val api = AdminApi(backend) { "123456" }
     private val server = MiniHttpServer(0, api::handle, maxBodyBytes = 64 * 1024, bindAddress = InetAddress.getLoopbackAddress())
@@ -154,5 +162,21 @@ class AdminApiTest {
             s.getOutputStream().write("NONSENSE\r\n\r\n".toByteArray())
             assertTrue(s.getInputStream().readBytes().toString(Charsets.UTF_8).startsWith("HTTP/1.1 400"))
         }
+    }
+
+    @Test
+    fun khutbahUploadNamesAndDeletes() {
+        val t = pair()
+        val mp3 = "ID3".toByteArray() + ByteArray(64)
+        val (code, body) = call("POST", "/api/khutbah?name=Jumu%27ah%20khutbah", token = t, type = "audio/mpeg", bytes = mp3)
+        assertEquals(200, code)
+        assertTrue(body.contains("k1"))
+        assertEquals("Jumu'ah khutbah", settings.khutbah.sources.single().name)
+        assertEquals(415, call("POST", "/api/khutbah?name=x", token = t, type = "audio/mpeg", bytes = "hello world".toByteArray()).first)
+        assertEquals(415, call("POST", "/api/khutbah", token = t, type = "text/html", bytes = mp3).first)
+        assertEquals(400, call("DELETE", "/api/khutbah?id=../etc", token = t).first)
+        assertEquals(200, call("DELETE", "/api/khutbah?id=k1", token = t).first)
+        assertTrue(settings.khutbah.sources.isEmpty())
+        assertEquals(401, call("POST", "/api/khutbah", type = "audio/mpeg", bytes = mp3).first)
     }
 }

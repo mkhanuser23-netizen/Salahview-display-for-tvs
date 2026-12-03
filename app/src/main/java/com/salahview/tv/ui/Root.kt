@@ -65,6 +65,7 @@ fun SalahViewRoot(vm: MainViewModel, onExit: () -> Unit) {
     var menuOpen by remember { mutableStateOf(false) }
     var recoveryOpen by remember { mutableStateOf(false) }
     var rerunSetup by rememberSaveable { mutableStateOf(false) }
+    val khutbahState by vm.khutbah.state.collectAsStateWithLifecycle()
 
     val night = frame?.state?.isNight == true
     ThemeScope(effective, night) {
@@ -85,6 +86,14 @@ fun SalahViewRoot(vm: MainViewModel, onExit: () -> Unit) {
                 onRecovery = { recoveryOpen = true },
                 onExit = onExit,
                 navigate = { menuOpen = false; screen = it },
+            )
+        }
+        if (khutbahState !is com.salahview.tv.audio.KhutbahState.Idle) {
+            com.salahview.tv.ui.khutbah.KhutbahScreen(
+                khutbahState, settings.khutbah.sources, frame?.state,
+                nowMs = frame.let { System.currentTimeMillis() }, // re-read on every 1 s frame
+                onStop = { vm.khutbah.stop() },
+                onPlay = { vm.playKhutbah(it) },
             )
         }
         if (recoveryOpen) {
@@ -148,6 +157,9 @@ private fun DashboardHost(
                 // A waiting update goes first, so OK → OK installs it.
                 updateMenuLabel(update)?.let { label -> add(MenuItem(label) { vm.updates.install() }) }
                 add(MenuItem(stringResource(R.string.menu_back)) { onMenu(false) })
+                if (settings.khutbah.sources.isNotEmpty()) {
+                    add(MenuItem(stringResource(R.string.menu_khutbah)) { onMenu(false); vm.playKhutbah() })
+                }
                 add(MenuItem(stringResource(R.string.menu_watch_tv)) { navigate(Screen.WATCH_TV) })
                 add(MenuItem(stringResource(R.string.menu_settings)) { navigate(Screen.SETTINGS) })
                 add(MenuItem(stringResource(R.string.menu_calendar)) { navigate(Screen.CALENDAR) })

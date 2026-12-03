@@ -49,7 +49,7 @@ class HttpResponse(
 class MiniHttpServer(
     private val requestedPort: Int,
     private val handler: (HttpRequest) -> HttpResponse,
-    private val maxBodyBytes: Int = 8 * 1024 * 1024,
+    private val maxBodyBytes: Int = 40 * 1024 * 1024,
     private val allowClient: (InetAddress) -> Boolean = ::isLocalNetwork,
     private val bindAddress: InetAddress? = null,
 ) {

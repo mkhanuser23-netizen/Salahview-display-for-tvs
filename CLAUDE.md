@@ -65,6 +65,14 @@ Android TV prayer-time display (Kotlin, Jetpack Compose). Owner sideloads it on 
   live `ThemePreview` on the Theme page (scaled Dashboard); updater pre-downloads (`UpdateState.Ready`) and
   the update item is first in the menu. Settings `Category.EXTRAS` → `ExtrasPage`. Screenshots 55–60.
 
+- 1.5.0: khutbah player. `KhutbahSettings`/`KhutbahSource` (core `settings/Settings.kt`; ids k1..k8 = uploads in
+  `files/khutbah/<id>`, l1..l8 = https links) + `settings/KhutbahLinks` (URL check, playlist/feed parsing, ids),
+  sanitized in `SettingsValidator`. Admin API `POST /api/khutbah?name=` (≤40 MB; adhan/photos capped at 8 MB) and
+  `DELETE /api/khutbah?id=`. Player `audio/KhutbahPlayer` (state flow, https-only redirects, media focus, 3 h cap);
+  `MainViewModel.playKhutbah/addKhutbahLink/removeKhutbahSource/maybeAutoKhutbah` (Friday auto-play);
+  full-screen `ui/khutbah/KhutbahScreen` drawn by `Root.kt` over everything while not Idle; menu item when sources
+  exist; Settings `Category.KHUTBAH` → `KhutbahPage`; phone panel "Khutbah" section. Screenshots 61–65.
+
 ## Content rules (important)
 - Never invent religious text. Qur'an text comes verbatim from `quran-json` (Uthmani) and
   `quran-madina-html` (IndoPak); no hadith bundled. See `docs/CONTENT_SOURCES.md`.
@@ -78,7 +86,7 @@ sends the owner a short summary with screenshots. Do NOT dispatch the release wo
 replies "go" (grandmother's TV installs updates). Keep it simple and remote-friendly.
 
 Backlog (in order):
-- [ ] Urdu khutbah player: Settings → "Khutbah" with a **source dropdown** of owner-added sources
+- [x] Urdu khutbah player (1.5.0): Settings → "Khutbah" with a **source dropdown** of owner-added sources
   (audio/MP3/stream/podcast URLs entered in the phone panel, or audio files uploaded like the adhan).
   Menu → "Listen to khutbah"; optional auto-play on Friday at a set time; stop with BACK/OK.
   Do NOT bundle or hard-code copyrighted broadcasts (e.g. QTV) and never invent URLs — only play what the

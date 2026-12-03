@@ -71,6 +71,21 @@
     <div class="row"><input type="file" id="fajrFile" accept="audio/*"><button class="ghost" id="uploadFajr" type="button">Upload</button><button class="ghost" id="deleteFajr" type="button">Remove</button></div>
     <p id="audioMsg" class="msg"></p>
   </section>
+  <section>
+    <h2>Khutbah</h2>
+    <p><small>Add khutbah sources you have permission to use: an https link to an MP3, a live stream, a playlist (.m3u/.pls) or a podcast feed (the newest episode plays), or upload a recording (mp3/m4a/ogg/wav, max 40 MB). On the TV: Menu → "Listen to khutbah". Up to 8 sources.</small></p>
+    <label><span>Play on the TV</span><select id="khSel"></select></label>
+    <div id="khList"></div>
+    <p><b>Add a link</b></p>
+    <div class="row"><input id="khName" placeholder="Name (e.g. Friday khutbah)" maxlength="60"><input id="khUrl" type="url" placeholder="https://…"><button class="ghost" id="khAddLink" type="button">Add link</button></div>
+    <p><b>Upload a recording</b></p>
+    <div class="row"><input id="khUpName" placeholder="Name" maxlength="60"><input type="file" id="khFile" accept="audio/*"><button class="ghost" id="khUpload" type="button">Upload</button></div>
+    <label><span>Play automatically on Friday</span><input type="checkbox" id="khAuto"></label>
+    <label><span>Start time (HH:mm)</span><input type="time" id="khTime"></label>
+    <label><span>Khutbah volume (0.05–1)</span><input type="number" step="0.05" min="0.05" max="1" id="khVol"></label>
+    <p><small>Links and the settings above are saved with "Save to TV". Uploads are saved straight away.</small></p>
+    <p id="khMsg" class="msg"></p>
+  </section>
 </main>
 <div class="bar hidden" id="bar"><span id="saveMsg" class="msg"></span><button id="saveBtn">Save to TV</button></div>
 
@@ -191,8 +206,52 @@ function buildForm() {
     }
     host.append(sec);
   }
-  renderJumuah(); renderAnns();
+  renderJumuah(); renderAnns(); renderKhutbah();
 }
+
+function renderKhutbah() {
+  const k = settings.khutbah; const host = $("khList"); host.innerHTML = "";
+  const sel = $("khSel"); sel.innerHTML = "";
+  if (!k.sources.length) { host.append(el("p", {}, el("small", { textContent: "No sources yet." }))); sel.append(el("option", { textContent: "—", value: "" })); }
+  k.sources.forEach((src, i) => {
+    sel.append(el("option", { value: src.id, textContent: src.name, selected: src.id === (k.selectedId || k.sources[0].id) }));
+    const del = el("button", { className: "ghost", type: "button", textContent: "Remove" });
+    del.onclick = async () => {
+      if (src.url == null) { await api("DELETE", "/api/khutbah?id=" + src.id); await reloadKhutbah("Recording removed."); }
+      else { k.sources.splice(i, 1); if (k.selectedId === src.id) k.selectedId = null; renderKhutbah(); }
+    };
+    host.append(el("div", { className: "row" }, el("span", { textContent: src.name + " · " + (src.url == null ? "uploaded recording" : src.url) }), del));
+  });
+  sel.onchange = () => k.selectedId = sel.value || null;
+  $("khAuto").checked = k.autoPlayFriday; $("khAuto").onchange = () => k.autoPlayFriday = $("khAuto").checked;
+  $("khTime").value = k.autoPlayTime; $("khTime").onchange = () => k.autoPlayTime = $("khTime").value;
+  $("khVol").value = k.volume; $("khVol").onchange = () => k.volume = parseFloat($("khVol").value);
+}
+function khMsg(text, ok) { const m = $("khMsg"); m.textContent = text; m.className = "msg " + (ok ? "ok" : "err"); }
+async function reloadKhutbah(text) {
+  // Only the khutbah part is refreshed, so other unsaved edits on this page are kept.
+  const fresh = (await api("GET", "/api/settings")).data;
+  settings.khutbah.sources = fresh.khutbah.sources; settings.khutbah.selectedId = fresh.khutbah.selectedId;
+  renderKhutbah(); if (text) khMsg(text, true);
+}
+$("khAddLink").onclick = () => {
+  const k = settings.khutbah; const url = $("khUrl").value.trim();
+  if (!/^https:\/\/[^\s]+$/i.test(url) || url.length > 500) { khMsg("Enter a full https:// link.", false); return; }
+  if (k.sources.length >= 8) { khMsg("The list is full (8). Remove one first.", false); return; }
+  let n = 1; while (k.sources.some(s => s.id === "l" + n)) n++;
+  let name = $("khName").value.trim(); if (!name) { try { name = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { name = "Khutbah"; } }
+  k.sources.push({ id: "l" + n, name, url }); if (!k.selectedId) k.selectedId = "l" + n;
+  $("khUrl").value = ""; $("khName").value = ""; renderKhutbah(); khMsg("Added. Press \"Save to TV\".", true);
+};
+$("khUpload").onclick = async () => {
+  const f = $("khFile").files[0]; if (!f) return;
+  if (f.size > 40 * 1024 * 1024) { khMsg("File is larger than 40 MB.", false); return; }
+  khMsg("Uploading…", true);
+  const name = $("khUpName").value.trim() || f.name.replace(/\.[^.]+$/, "");
+  const r = await api("POST", "/api/khutbah?name=" + encodeURIComponent(name), await f.arrayBuffer(), f.type || "audio/mpeg");
+  if (r.status === 200) { $("khFile").value = ""; $("khUpName").value = ""; await reloadKhutbah("Uploaded."); }
+  else khMsg(r.status === 409 ? "The list is full (8). Remove one first." : (r.data.error || "Upload failed."), false);
+};
 
 function renderJumuah() {
   const host = $("jumuah"); host.innerHTML = "";

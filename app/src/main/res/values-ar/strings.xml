@@ -435,4 +435,27 @@
     <string name="cal_today">اليوم</string>
     <string name="cal_hint">يسار / يمين: تغيير الشهر · رجوع: إغلاق</string>
     <string name="th_preview">معاينة</string>
+    <string name="cat_khutbah">الخطبة</string>
+    <string name="menu_khutbah">الاستماع إلى الخطبة</string>
+    <string name="kh_title">الخطبة</string>
+    <string name="kh_connecting">جارٍ الاتصال…</string>
+    <string name="kh_playing_for">قيد التشغيل · %1$s</string>
+    <string name="kh_err_not_audio">هذا الرابط ليس ملفًا صوتيًا أو بثًا.</string>
+    <string name="kh_err_connection">تعذّر الاتصال. تحقّق من الإنترنت.</string>
+    <string name="kh_err_missing">التسجيل غير موجود. ارفعه مرة أخرى من الهاتف.</string>
+    <string name="kh_err_failed">تعذّر تشغيل هذا المصدر.</string>
+    <string name="kh_hint">موافق أو رجوع: إيقاف</string>
+    <string name="kh_hint_multi">موافق أو رجوع: إيقاف · يمين/يسار: مصدر آخر</string>
+    <string name="kh_none">لا توجد مصادر للخطبة بعد. أضف رابطًا أدناه أو ارفع تسجيلًا من لوحة الهاتف.</string>
+    <string name="kh_source">المصدر</string>
+    <string name="kh_listen_now">استمع الآن</string>
+    <string name="kh_add_link">إضافة رابط</string>
+    <string name="kh_add_link_hint">رابط https لملف MP3 أو بث أو قائمة تشغيل أو بودكاست</string>
+    <string name="kh_bad_url">أدخل رابطًا كاملًا يبدأ بـ https://</string>
+    <string name="kh_full">قائمة المصادر ممتلئة (8). احذف واحدًا لإضافة آخر.</string>
+    <string name="kh_remove">حذف مصدر</string>
+    <string name="kh_friday">الجمعة</string>
+    <string name="kh_auto">تشغيل تلقائي يوم الجمعة</string>
+    <string name="kh_auto_time">وقت البدء</string>
+    <string name="kh_phone_hint">تلميح: من لوحة الهاتف يمكنك رفع التسجيلات (MP3/M4A) وتسمية الروابط.</string>
 </resources>

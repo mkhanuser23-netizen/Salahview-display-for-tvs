@@ -73,6 +73,7 @@ fun SettingsPage(c: Category, s: PageScope) = when (c) {
     Category.CONTENT -> ContentPage(s)
     Category.ANNOUNCEMENTS -> AnnouncementsPage(s)
     Category.AUDIO -> AudioPage(s)
+    Category.KHUTBAH -> KhutbahPage(s)
     Category.WEATHER -> WeatherPage(s)
     Category.KIOSK -> KioskPage(s)
     Category.REMOTE -> RemotePage(s)
@@ -436,6 +437,58 @@ private fun ExtrasPage(s: PageScope) {
         })
     })
     InfoText(stringResource(R.string.ex_city_hint))
+}
+
+@Composable
+private fun KhutbahPage(s: PageScope) {
+    val k = s.settings.khutbah
+    val ui = LocalUi.current
+    val sel = k.selected
+    if (k.sources.isEmpty()) {
+        InfoText(stringResource(R.string.kh_none))
+    } else {
+        val srcT = stringResource(R.string.kh_source)
+        val names = k.sources.map { it.name }
+        val idx = k.sources.indexOf(sel).coerceAtLeast(0)
+        ValueRow("khSrc", srcT, names[idx], {
+            s.open(DialogSpec.Choice(srcT, names, idx) { i -> s.update { it.copy(khutbah = it.khutbah.copy(selectedId = it.khutbah.sources.getOrNull(i)?.id)) } })
+        })
+        ActionRow("khPlay", stringResource(R.string.kh_listen_now), { s.vm.playKhutbah() })
+    }
+    val linkT = stringResource(R.string.kh_add_link)
+    val badUrl = stringResource(R.string.kh_bad_url)
+    val fullT = stringResource(R.string.kh_full)
+    if (k.sources.size < com.salahview.core.settings.KhutbahSettings.MAX_SOURCES) {
+        ActionRow("khAdd", linkT, {
+            s.open(DialogSpec.TextInput(linkT, "https://", androidx.compose.ui.text.input.KeyboardType.Uri,
+                validate = { if (com.salahview.core.settings.KhutbahLinks.isAllowedUrl(it.trim())) null else badUrl }) { url ->
+                s.vm.addKhutbahLink(url.trim())
+            })
+        }, subtitle = stringResource(R.string.kh_add_link_hint))
+    } else {
+        InfoText(fullT)
+    }
+    if (k.sources.isNotEmpty()) {
+        val rmT = stringResource(R.string.kh_remove)
+        ActionRow("khRemove", rmT, {
+            s.open(DialogSpec.Choice(rmT, k.sources.map { it.name }, -1) { i -> k.sources.getOrNull(i)?.let { s.vm.removeKhutbahSource(it.id) } })
+        }, danger = true)
+    }
+    SectionTitle(stringResource(R.string.kh_friday))
+    ToggleRow("khAuto", stringResource(R.string.kh_auto), k.autoPlayFriday, { v -> s.update { it.copy(khutbah = it.khutbah.copy(autoPlayFriday = v)) } })
+    if (k.autoPlayFriday) {
+        val timeT = stringResource(R.string.kh_auto_time)
+        val t = hm(k.autoPlayTime)
+        ValueRow("khTime", timeT, t?.let { Formats.clock(it, ui.use24h, ui.numerals) } ?: k.autoPlayTime, {
+            s.open(DialogSpec.Time(timeT, t, allowClear = false) { nt ->
+                if (nt != null) s.update { it.copy(khutbah = it.khutbah.copy(autoPlayTime = TimeText.formatHm(nt))) }
+            })
+        })
+    }
+    StepperRow("khVol", stringResource(R.string.au_volume), stringResource(R.string.percent_value, num((k.volume * 100).roundToInt())),
+        { s.update { it.copy(khutbah = it.khutbah.copy(volume = (((it.khutbah.volume - 0.05f) * 20).roundToInt() / 20f).coerceIn(0.05f, 1f))) } },
+        { s.update { it.copy(khutbah = it.khutbah.copy(volume = (((it.khutbah.volume + 0.05f) * 20).roundToInt() / 20f).coerceIn(0.05f, 1f))) } })
+    InfoText(stringResource(R.string.kh_phone_hint))
 }
 
 @Composable

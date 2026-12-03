@@ -460,4 +460,27 @@
     <string name="cal_today">Today</string>
     <string name="cal_hint">LEFT / RIGHT: change month · BACK: close</string>
     <string name="th_preview">Preview</string>
+    <string name="cat_khutbah">Khutbah</string>
+    <string name="menu_khutbah">Listen to khutbah</string>
+    <string name="kh_title">Khutbah</string>
+    <string name="kh_connecting">Connecting…</string>
+    <string name="kh_playing_for">Playing · %1$s</string>
+    <string name="kh_err_not_audio">This link is not an audio file or stream.</string>
+    <string name="kh_err_connection">Could not connect. Check the internet.</string>
+    <string name="kh_err_missing">The recording is missing. Upload it again from the phone.</string>
+    <string name="kh_err_failed">Could not play this source.</string>
+    <string name="kh_hint">OK or BACK: stop</string>
+    <string name="kh_hint_multi">OK or BACK: stop · LEFT/RIGHT: other source</string>
+    <string name="kh_none">No khutbah sources yet. Add a link below, or upload a recording from the phone panel.</string>
+    <string name="kh_source">Source</string>
+    <string name="kh_listen_now">Listen now</string>
+    <string name="kh_add_link">Add a link</string>
+    <string name="kh_add_link_hint">https link to an MP3, stream, playlist or podcast</string>
+    <string name="kh_bad_url">Enter a full https:// link</string>
+    <string name="kh_full">Source list is full (8). Remove one to add another.</string>
+    <string name="kh_remove">Remove a source</string>
+    <string name="kh_friday">Friday</string>
+    <string name="kh_auto">Play automatically on Friday</string>
+    <string name="kh_auto_time">Start time</string>
+    <string name="kh_phone_hint">Tip: from the phone panel you can upload recordings (MP3/M4A) and name your links.</string>
 </resources>

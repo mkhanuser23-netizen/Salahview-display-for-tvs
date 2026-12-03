@@ -168,6 +168,34 @@ class AdminServerController(
         false
     }
 
+    override fun saveKhutbah(bytes: ByteArray, name: String): String? = synchronized(this) {
+        val id = com.salahview.core.settings.KhutbahLinks.nextUploadId(settings.current.khutbah.sources) ?: return null
+        if (settings.current.khutbah.sources.size >= com.salahview.core.settings.KhutbahSettings.MAX_SOURCES) return null
+        try {
+            val dir = File(context.filesDir, "khutbah").apply { mkdirs() }
+            val tmp = File(dir, "$id.tmp")
+            tmp.writeBytes(bytes)
+            val target = File(dir, id)
+            target.delete()
+            if (!tmp.renameTo(target)) return null
+            settings.update { st ->
+                val k = st.khutbah
+                st.copy(khutbah = k.copy(
+                    sources = k.sources + com.salahview.core.settings.KhutbahSource(id, name),
+                    selectedId = k.selectedId ?: id,
+                ))
+            }
+            id
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    override fun deleteKhutbah(id: String) {
+        File(context.filesDir, "khutbah/$id").delete()
+        settings.update { st -> st.copy(khutbah = st.khutbah.copy(sources = st.khutbah.sources.filterNot { it.id == id })) }
+    }
+
     override fun deleteAudio(slot: AudioSlot) {
         File(context.filesDir, "audio/${slot.fileName}").delete()
     }

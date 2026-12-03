@@ -201,4 +201,30 @@ class ScreenshotTest {
         extras = com.salahview.core.settings.ExtrasSettings(secondCity = karachi)), com.salahview.core.settings.LayoutPreset.FOCUS).let {
         shot("57_extras_focus_urdu_720p", it, frame(it, arafahEve, 16, 42))
     }
+
+    // --- 1.5.0: khutbah player (owner-added sources only; names here are placeholders) ---
+    private val khSources = listOf(
+        com.salahview.core.settings.KhutbahSource("k1", "Friday khutbah (recording)"),
+        com.salahview.core.settings.KhutbahSource("k2", "Masjid khutbah"),
+    )
+    private fun khShot(name: String, settings: SalahSettings, state: com.salahview.tv.audio.KhutbahState, nowMs: Long) {
+        val f = frame(settings, LocalDate.of(2026, 12, 4), 13, 2)
+        compose.setContent {
+            ThemeScope(settings, false) {
+                com.salahview.tv.ui.khutbah.KhutbahScreen(state, khSources, f.state, nowMs, {}, {})
+            }
+        }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/$name.png")
+    }
+    private fun khSettings(lang: AppLanguage) = base.copy(language = lang,
+        display = base.display.copy(animation = com.salahview.core.settings.AnimationLevel.OFF),
+        khutbah = com.salahview.core.settings.KhutbahSettings(sources = khSources))
+    @Test fun khutbah_playing() = khShot("61_khutbah_playing", khSettings(AppLanguage.ENGLISH),
+        com.salahview.tv.audio.KhutbahState.Playing(khSources[0], 1_000_000L), 1_000_000L + 754_000L)
+    @Test fun khutbah_urdu() = khShot("62_khutbah_urdu", khSettings(AppLanguage.URDU),
+        com.salahview.tv.audio.KhutbahState.Playing(khSources[1], 0L), 1_312_000L)
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun khutbah_error720() = khShot("63_khutbah_error_720p", khSettings(AppLanguage.ENGLISH),
+        com.salahview.tv.audio.KhutbahState.Error(khSources[0], com.salahview.tv.audio.KhutbahState.Reason.NO_CONNECTION), 0L)
 }

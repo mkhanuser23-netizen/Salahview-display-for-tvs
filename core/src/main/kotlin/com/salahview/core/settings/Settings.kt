@@ -36,6 +36,7 @@ data class SalahSettings(
     val background: BackgroundSettings = BackgroundSettings(),
     val layout: LayoutSettings = LayoutSettings(),
     val extras: ExtrasSettings = ExtrasSettings(),
+    val khutbah: KhutbahSettings = KhutbahSettings(),
 ) {
     companion object {
         const val CURRENT_SCHEMA = 1
@@ -458,3 +459,32 @@ data class SecondCity(
     val method: com.salahview.core.prayer.CalculationMethod = com.salahview.core.prayer.CalculationMethod.MUSLIM_WORLD_LEAGUE,
     val madhab: com.salahview.core.prayer.Madhab = com.salahview.core.prayer.Madhab.STANDARD,
 )
+
+
+/**
+ * 1.5 khutbah player. Sources are added by the owner only (https links or uploaded recordings);
+ * nothing is bundled. [selectedId] is the source that "Listen" and Friday auto-play use.
+ */
+@Serializable
+data class KhutbahSettings(
+    val sources: List<KhutbahSource> = emptyList(),
+    val selectedId: String? = null,
+    val autoPlayFriday: Boolean = false,
+    /** Local time (HH:mm) on Fridays. */
+    val autoPlayTime: String = "12:45",
+    val volume: Float = 0.9f,
+) {
+    val selected: KhutbahSource? get() = sources.firstOrNull { it.id == selectedId } ?: sources.firstOrNull()
+
+    companion object { const val MAX_SOURCES = 8 }
+}
+
+@Serializable
+data class KhutbahSource(
+    val id: String,
+    val name: String,
+    /** https link (audio file, stream, playlist or podcast feed); null for an uploaded file. */
+    val url: String? = null,
+) {
+    val isUpload: Boolean get() = url == null
+}

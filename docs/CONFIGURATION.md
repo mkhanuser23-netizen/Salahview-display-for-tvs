@@ -77,6 +77,19 @@ special days with a countdown in days.
 Updates: when a new version is published, the TV downloads it quietly; the menu then starts with
 **Install update** (press OK twice).
 
+## Khutbah (1.5)
+Only plays what **you** add — nothing is bundled and no broadcaster's stream is built in (for example,
+TV channels such as QTV own their broadcasts; add a link only if you have permission to use it).
+- **Sources** (up to 8): an **https** link to an MP3/M4A file, a live audio stream (incl. HLS), a playlist
+  (`.m3u`/`.pls`, the first entry plays) or a podcast feed (RSS/Atom, the newest episode plays); or a
+  **recording uploaded** from the phone panel (mp3/m4a/ogg/wav, max 40 MB). Plain `http://` links are refused.
+- Settings → **Khutbah**: choose the source, **Listen now**, add a link (typed with the remote), remove a
+  source, **Play automatically on Friday** at a set time (default 12:45), and the khutbah volume.
+- Menu → **Listen to khutbah** (shown once a source exists). A full-screen player shows the source, elapsed
+  time, clock and next prayer. **OK or BACK stops it**; LEFT/RIGHT switch to the other sources.
+- It plays as media with audio focus (pauses for other apps taking focus), stops on its own after 3 hours,
+  and the adhan/iqamah chime still work as before.
+
 ## Background
 Settings → **Background** (or the phone panel):
 - **Geometric pattern** (default) with adjustable **pattern strength** (off, subtle, medium, strong).
@@ -124,7 +137,8 @@ first-time setup again, reset all settings.
 3. Enter the 6-digit pairing code shown on the TV.
 
 The panel edits location, prayer method and offsets, iqamah, Jumu'ah, Ramadan/Eid, display,
-night mode, content, announcements, audio (including uploading an adhan file) and weather.
+night mode, content, announcements, audio (including uploading an adhan file), khutbah sources
+(links and uploaded recordings) and weather.
 It cannot change the kiosk PIN or the panel itself. The service is also advertised via
 DNS-SD as "SalahView" (`_http._tcp`); a plain `salahview.local` host name is **not**
 guaranteed to resolve on every phone/router, so the TV always shows its IP address.

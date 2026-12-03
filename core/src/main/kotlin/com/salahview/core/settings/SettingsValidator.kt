@@ -181,7 +181,21 @@ object SettingsValidator {
             port = s.remoteAdmin.port.takeIf { it in 1024..65535 } ?: 8080,
             pairingCode = s.remoteAdmin.pairingCode.filter(Char::isDigit).take(6).takeIf { it.length == 6 } ?: "",
         )
+        val kh = s.khutbah.let { k ->
+            val sources = k.sources
+                .filter { it.id.matches(Regex("^[a-z0-9]{1,16}$")) && (it.url == null || KhutbahLinks.isAllowedUrl(it.url)) }
+                .distinctBy { it.id }
+                .take(KhutbahSettings.MAX_SOURCES)
+                .map { it.copy(name = it.name.trim().take(60).ifBlank { "Khutbah" }) }
+            k.copy(
+                sources = sources,
+                selectedId = k.selectedId?.takeIf { id -> sources.any { it.id == id } },
+                autoPlayTime = k.autoPlayTime.takeIf { TimeText.parseHm(it) != null } ?: "12:45",
+                volume = k.volume.finiteOr(0.9f).coerceIn(0.05f, 1f),
+            )
+        }
         return s.copy(
+            khutbah = kh,
             schemaVersion = SalahSettings.CURRENT_SCHEMA,
             location = loc, prayer = pr, iqamah = iq, jumuah = ju, ramadan = ra, eid = eid, states = st,
             display = di, night = ni, content = co, audio = au, background = bg, weather = we, kiosk = ki, remoteAdmin = rem,

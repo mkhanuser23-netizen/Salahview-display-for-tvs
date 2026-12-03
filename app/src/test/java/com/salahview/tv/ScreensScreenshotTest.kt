@@ -75,6 +75,25 @@ class ScreensScreenshotTest {
         compose.onRoot().captureRoboImage("build/screenshots/60_settings_extras.png")
     }
 
+    @Test fun settings_khutbah() {
+        val vm = vm()
+        val s = base.copy(khutbah = com.salahview.core.settings.KhutbahSettings(
+            sources = listOf(com.salahview.core.settings.KhutbahSource("k1", "Friday khutbah (recording)"),
+                com.salahview.core.settings.KhutbahSource("l1", "example.com", "https://example.com/khutbah.mp3")),
+            autoPlayFriday = true))
+        compose.setContent { ThemeScope(s, false) { SettingsScreen(vm, s, {}, {}, com.salahview.tv.ui.settings.Category.KHUTBAH) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/64_settings_khutbah.png")
+    }
+
+    @Test fun settings_khutbahUrdu() {
+        val vm = vm()
+        val s = base.copy(language = AppLanguage.URDU)
+        compose.setContent { ThemeScope(s, false) { SettingsScreen(vm, s, {}, {}, com.salahview.tv.ui.settings.Category.KHUTBAH) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/65_settings_khutbah_urdu_empty.png")
+    }
+
     @Test fun setup_welcome() {
         val s = SalahSettings()
         compose.setContent { ThemeScope(s, false) { SetupWizard(s, {}, {}) } }

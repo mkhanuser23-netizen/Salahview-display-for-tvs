@@ -41,6 +41,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val weather = container.weather
     val admin = container.admin
     val audio = container.audio
+    val khutbah = container.khutbah
     val demo = container.demo
     val updates = container.updates
     val backgrounds = container.backgrounds
@@ -93,6 +94,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 emit(Frame(state, playlist.getOrNull(idx), slot, e.demo))
                 maybePlayAudio(state, s, e.demo != null)
                 maybeRemindIqamah(state, s, e.demo != null)
+                if (e.demo == null) maybeAutoKhutbah(state, s)
                 val ms = 1000 - Math.floorMod(now.toEpochMilli(), 1000L)
                 delay(ms.coerceIn(20L, 1000L) + 2)
             }
@@ -121,6 +123,56 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (!s.audio.enabled || !s.audio.playsFor(e.prayer)) return
         if (s.audio.muteDuringNight && state.isNight && !isDemo) return
         audio.play(s.audio, e.prayer)
+    }
+
+    private var lastKhutbahKey: String? = null
+
+    /** Friday auto-play of the selected khutbah source at the owner's chosen time. */
+    private fun maybeAutoKhutbah(state: DisplayState, s: SalahSettings) {
+        val k = s.khutbah
+        if (!k.autoPlayFriday) return
+        val source = k.selected ?: return
+        val local = state.localNow
+        if (local.dayOfWeek != java.time.DayOfWeek.FRIDAY) return
+        val at = com.salahview.core.time.TimeText.parseHm(k.autoPlayTime) ?: return
+        val since = Duration.between(local.toLocalDate().atTime(at), local.toLocalDateTime()).seconds
+        if (since !in 0..60) return
+        val key = local.toLocalDate().toString()
+        if (key == lastKhutbahKey) return
+        lastKhutbahKey = key
+        if (khutbah.state.value is com.salahview.tv.audio.KhutbahState.Idle) khutbah.play(source, k.volume)
+    }
+
+    /** Adds an owner-typed https link as a khutbah source (named after its host) and selects it. */
+    fun addKhutbahLink(url: String, name: String? = null) {
+        if (!com.salahview.core.settings.KhutbahLinks.isAllowedUrl(url)) return
+        updateSettings { st ->
+            val id = com.salahview.core.settings.KhutbahLinks.nextLinkId(st.khutbah.sources) ?: return@updateSettings st
+            val label = name?.takeIf { it.isNotBlank() } ?: runCatching { java.net.URI(url).host?.removePrefix("www.") }.getOrNull() ?: "Khutbah"
+            val src = com.salahview.core.settings.KhutbahSource(id, label.take(60), url)
+            st.copy(khutbah = st.khutbah.copy(sources = st.khutbah.sources + src, selectedId = id))
+        }
+    }
+
+    /** Removes a source (and its uploaded file); stops it first if it is playing. */
+    fun removeKhutbahSource(id: String) {
+        val playing = when (val st = khutbah.state.value) {
+            is com.salahview.tv.audio.KhutbahState.Loading -> st.source.id
+            is com.salahview.tv.audio.KhutbahState.Playing -> st.source.id
+            is com.salahview.tv.audio.KhutbahState.Error -> st.source.id
+            else -> null
+        }
+        if (playing == id) khutbah.stop()
+        updateSettings { st ->
+            val left = st.khutbah.sources.filterNot { it.id == id }
+            st.copy(khutbah = st.khutbah.copy(sources = left, selectedId = st.khutbah.selectedId.takeIf { s -> left.any { it.id == s } }))
+        }
+        if (com.salahview.core.settings.KhutbahLinks.isUploadId(id)) runCatching { khutbah.uploadFile(id).delete() }
+    }
+
+    fun playKhutbah(source: com.salahview.core.settings.KhutbahSource? = null) {
+        val k = settingsRepo.current.khutbah
+        (source ?: k.selected)?.let { khutbah.play(it, k.volume) }
     }
 
     private var lastReminderKey: String? = null

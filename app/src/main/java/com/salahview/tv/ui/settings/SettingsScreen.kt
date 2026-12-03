@@ -43,7 +43,7 @@ import com.salahview.tv.ui.theme.LocalPalette
 enum class Category(val title: Int) {
     LOCATION(R.string.cat_location), PRAYER(R.string.cat_prayer), IQAMAH(R.string.cat_iqamah), JUMUAH(R.string.cat_jumuah),
     RAMADAN_EID(R.string.cat_ramadan_eid), DISPLAY(R.string.cat_display), THEME(R.string.cat_theme), BACKGROUND(R.string.cat_background), NIGHT(R.string.cat_night), LANGUAGE(R.string.cat_language),
-    CONTENT(R.string.cat_content), ANNOUNCEMENTS(R.string.cat_announcements), AUDIO(R.string.cat_audio), EXTRAS(R.string.cat_extras), WEATHER(R.string.cat_weather),
+    CONTENT(R.string.cat_content), ANNOUNCEMENTS(R.string.cat_announcements), AUDIO(R.string.cat_audio), KHUTBAH(R.string.cat_khutbah), EXTRAS(R.string.cat_extras), WEATHER(R.string.cat_weather),
     KIOSK(R.string.cat_kiosk), REMOTE(R.string.cat_remote), ABOUT(R.string.cat_about),
 }
 

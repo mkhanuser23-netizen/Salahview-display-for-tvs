@@ -435,4 +435,27 @@
     <string name="cal_today">آج</string>
     <string name="cal_hint">بائیں / دائیں: مہینہ بدلیں · واپس: بند کریں</string>
     <string name="th_preview">پیش منظر</string>
+    <string name="cat_khutbah">خطبہ</string>
+    <string name="menu_khutbah">خطبہ سنیں</string>
+    <string name="kh_title">خطبہ</string>
+    <string name="kh_connecting">جڑ رہا ہے…</string>
+    <string name="kh_playing_for">چل رہا ہے · %1$s</string>
+    <string name="kh_err_not_audio">یہ لنک آڈیو فائل یا اسٹریم نہیں ہے۔</string>
+    <string name="kh_err_connection">رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کریں۔</string>
+    <string name="kh_err_missing">ریکارڈنگ موجود نہیں۔ فون سے دوبارہ اپ لوڈ کریں۔</string>
+    <string name="kh_err_failed">یہ ذریعہ نہیں چل سکا۔</string>
+    <string name="kh_hint">OK یا BACK: بند کریں</string>
+    <string name="kh_hint_multi">OK یا BACK: بند کریں · دائیں/بائیں: دوسرا ذریعہ</string>
+    <string name="kh_none">ابھی کوئی خطبہ ذریعہ نہیں۔ نیچے لنک شامل کریں یا فون پینل سے ریکارڈنگ اپ لوڈ کریں۔</string>
+    <string name="kh_source">ذریعہ</string>
+    <string name="kh_listen_now">ابھی سنیں</string>
+    <string name="kh_add_link">لنک شامل کریں</string>
+    <string name="kh_add_link_hint">MP3، اسٹریم، پلے لسٹ یا پوڈکاسٹ کا https لنک</string>
+    <string name="kh_bad_url">مکمل https:// لنک لکھیں</string>
+    <string name="kh_full">ذرائع کی فہرست بھری ہوئی ہے (8)۔ نیا شامل کرنے کے لیے ایک ہٹائیں۔</string>
+    <string name="kh_remove">ذریعہ ہٹائیں</string>
+    <string name="kh_friday">جمعہ</string>
+    <string name="kh_auto">جمعہ کو خود بخود چلائیں</string>
+    <string name="kh_auto_time">شروع ہونے کا وقت</string>
+    <string name="kh_phone_hint">مشورہ: فون پینل سے آپ ریکارڈنگز (MP3/M4A) اپ لوڈ کر سکتے ہیں اور لنکس کے نام رکھ سکتے ہیں۔</string>
 </resources>
