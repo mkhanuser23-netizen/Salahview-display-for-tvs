@@ -70,6 +70,25 @@ Android TV prayer-time display (Kotlin, Jetpack Compose). Owner sideloads it on 
   `quran-madina-html` (IndoPak); no hadith bundled. See `docs/CONTENT_SOURCES.md`.
 - English translation (Saheeh International) is copyrighted — flag before any commercial use.
 
+## Weekly update routine (scheduled every Friday 00:00 Asia/Dubai)
+Owner agreed: each run takes the NEXT unchecked item below (one big or two small), builds it with EN/AR/UR
+strings, tests (`./gradlew test lintDebug assembleDebug`, 0 lint errors), reviews screenshots, bumps the
+version, updates docs + this file (tick the item), commits and pushes to the dev branch — then STOPS and
+sends the owner a short summary with screenshots. Do NOT dispatch the release workflow until the owner
+replies "go" (grandmother's TV installs updates). Keep it simple and remote-friendly.
+
+Backlog (in order):
+- [ ] Urdu khutbah player: Settings → "Khutbah" with a **source dropdown** of owner-added sources
+  (audio/MP3/stream/podcast URLs entered in the phone panel, or audio files uploaded like the adhan).
+  Menu → "Listen to khutbah"; optional auto-play on Friday at a set time; stop with BACK/OK.
+  Do NOT bundle or hard-code copyrighted broadcasts (e.g. QTV) and never invent URLs — only play what the
+  owner adds. Validate https URLs/content types; keep audio focus behaviour like `PrayerAudioPlayer`.
+- [ ] Spoken prayer names (Android TTS, Urdu/Arabic/English if a voice exists; fall back silently).
+- [ ] Large-text mode (one switch; bigger, simpler dashboard).
+- [ ] Family messages from the phone panel shown on the TV (with expiry).
+- [ ] Weekly prayer timetable screen (next 7 days) from the menu.
+- [ ] Tasbih counter screen (OK counts; daily reset).
+
 ## Ideas not done yet
 (Background page edits do not mark the theme Custom; second city is TV-only, not in the phone panel.)
 Large-text mode; spoken prayer names; touch support for
