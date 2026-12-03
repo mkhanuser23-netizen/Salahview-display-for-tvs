@@ -2,6 +2,7 @@ package com.salahview.tv.ui.dashboard
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,8 +43,27 @@ import com.salahview.tv.ui.theme.LocalPalette
 import com.salahview.tv.ui.theme.LocalUi
 
 /** One calm line under the clock describing the current period. */
+/** Name of a special day ("Day of Arafah", "Tomorrow: Ashura"). */
 @Composable
-fun StatusLine(s: DisplayState, modifier: Modifier = Modifier) {
+fun dayBannerText(b: com.salahview.core.calendar.DayBanner): String {
+    val name = stringResource(
+        when (b.day) {
+            com.salahview.core.calendar.IslamicDay.ISLAMIC_NEW_YEAR -> R.string.day_new_year
+            com.salahview.core.calendar.IslamicDay.ASHURA -> R.string.day_ashura
+            com.salahview.core.calendar.IslamicDay.RAMADAN_START -> R.string.day_ramadan_start
+            com.salahview.core.calendar.IslamicDay.LAST_TEN_NIGHTS -> R.string.day_last_ten
+            com.salahview.core.calendar.IslamicDay.EID_AL_FITR -> R.string.day_eid_fitr
+            com.salahview.core.calendar.IslamicDay.DAY_OF_ARAFAH -> R.string.day_arafah
+            com.salahview.core.calendar.IslamicDay.EID_AL_ADHA -> R.string.day_eid_adha
+            com.salahview.core.calendar.IslamicDay.DAYS_OF_TASHREEQ -> R.string.day_tashreeq
+            com.salahview.core.calendar.IslamicDay.WHITE_DAYS -> R.string.day_white_days
+        },
+    )
+    return if (b.tomorrow) stringResource(R.string.day_tomorrow, name) else name
+}
+
+@Composable
+fun StatusLine(s: DisplayState, modifier: Modifier = Modifier, banner: com.salahview.core.calendar.DayBanner? = null) {
     val p = LocalPalette.current
     val ui = LocalUi.current
     val zone = s.today.zone
@@ -66,6 +86,19 @@ fun StatusLine(s: DisplayState, modifier: Modifier = Modifier) {
             StarMark(p.goldSoft, 6.dp)
             Spacer(Modifier.width(10.dp))
             T(stringResource(R.string.jumuah_today), size = 15.sp, color = p.gold, maxLines = 1)
+        }
+        if (banner != null) {
+            Spacer(Modifier.width(14.dp))
+            Row(
+                Modifier.background(p.gold.copy(alpha = 0.14f), androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+                    .border(1.dp, p.gold.copy(alpha = 0.45f), androidx.compose.foundation.shape.RoundedCornerShape(14.dp))
+                    .padding(horizontal = 12.dp, vertical = 3.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                com.salahview.tv.ui.components.Crescent(p.gold, 11.dp)
+                Spacer(Modifier.width(7.dp))
+                T(dayBannerText(banner), size = 14.sp, color = p.gold, maxLines = 1)
+            }
         }
     }
 }

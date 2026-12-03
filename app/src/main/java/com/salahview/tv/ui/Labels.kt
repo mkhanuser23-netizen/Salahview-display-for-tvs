@@ -66,6 +66,12 @@ object Labels {
         return Formats.digits("${d.dayOfMonth} $m ${d.year}", ui.numerals)
     }
 
+    /** "14 May" — used when the top bar is busy (second city shown). */
+    fun gregorianShort(d: LocalDate, ui: UiPrefs): String {
+        val m = (if (ui.isUrdu) MONTHS_UR else if (ui.isRtl) MONTHS_AR else MONTHS_EN)[d.monthValue - 1]
+        return Formats.digits("${d.dayOfMonth} $m", ui.numerals)
+    }
+
     fun hijri(h: HijriDate, ui: UiPrefs): String {
         val m = if (ui.isUrdu) h.monthInfo.urdu else if (ui.isRtl) h.monthInfo.arabic else h.monthInfo.english
         val suffix = if (ui.isUrdu) "ھ" else if (ui.isRtl) "هـ" else "AH"

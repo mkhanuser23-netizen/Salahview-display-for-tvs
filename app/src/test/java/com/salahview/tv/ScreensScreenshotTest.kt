@@ -55,6 +55,26 @@ class ScreensScreenshotTest {
         compose.onRoot().captureRoboImage("build/screenshots/26_settings_theme.png")
     }
 
+    @Test fun calendar() {
+        compose.setContent { ThemeScope(base, false) { com.salahview.tv.ui.calendar.CalendarScreen(base, java.time.LocalDate.of(2026, 12, 3)) {} } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/58_calendar.png")
+    }
+
+    @Test fun calendarUrdu() {
+        val s = base.copy(language = AppLanguage.URDU)
+        compose.setContent { ThemeScope(s, false) { com.salahview.tv.ui.calendar.CalendarScreen(s, java.time.LocalDate.of(2026, 12, 3)) {} } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/59_calendar_urdu.png")
+    }
+
+    @Test fun settings_extras() {
+        val vm = vm()
+        compose.setContent { ThemeScope(base, false) { SettingsScreen(vm, base, {}, {}, com.salahview.tv.ui.settings.Category.EXTRAS) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/60_settings_extras.png")
+    }
+
     @Test fun setup_welcome() {
         val s = SalahSettings()
         compose.setContent { ThemeScope(s, false) { SetupWizard(s, {}, {}) } }

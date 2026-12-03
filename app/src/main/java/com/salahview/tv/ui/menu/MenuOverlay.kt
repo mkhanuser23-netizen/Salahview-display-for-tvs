@@ -26,7 +26,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.salahview.tv.R
-import com.salahview.tv.ui.components.StarMark
 import com.salahview.tv.ui.components.T
 import com.salahview.tv.ui.components.TvSurface
 import com.salahview.tv.ui.theme.LocalPalette
@@ -48,18 +47,29 @@ fun MenuOverlay(items: List<MenuItem>, onDismiss: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                StarMark(p.gold, 9.dp)
-                Spacer(Modifier.width(10.dp))
-                T("SalahView", size = 20.sp, weight = FontWeight.Light)
+                com.salahview.tv.ui.components.BrandMark(34.dp)
+                Spacer(Modifier.width(12.dp))
+                Column {
+                    Row {
+                        T("Salah", size = 22.sp, weight = FontWeight.Normal)
+                        T("View", size = 22.sp, weight = FontWeight.Normal, color = p.gold)
+                    }
+                    T(com.salahview.tv.BuildConfig.VERSION_NAME.substringBefore("-"), size = 11.sp, color = p.textFaint)
+                }
             }
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(20.dp))
             items.forEachIndexed { i, item ->
                 TvSurface(
                     onClick = item.action,
                     modifier = Modifier.fillMaxWidth(),
                     focusRequester = if (i == 0) first else null,
                 ) { f ->
-                    T(item.label, size = 17.sp, color = if (f) p.text else p.textDim, modifier = Modifier.padding(horizontal = 16.dp, vertical = 11.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
+                        Box(Modifier.padding(start = 6.dp).width(3.dp).height(22.dp)
+                            .background(if (f) p.gold else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(2.dp)))
+                        T(item.label, size = 17.sp, color = if (f) p.text else p.textDim, maxLines = 1,
+                            modifier = Modifier.padding(start = 11.dp, end = 14.dp, top = 7.dp, bottom = 7.dp))
+                    }
                 }
             }
             Spacer(Modifier.weight(1f))

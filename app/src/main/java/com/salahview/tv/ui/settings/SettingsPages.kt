@@ -1,5 +1,15 @@
 package com.salahview.tv.ui.settings
 
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
 import com.salahview.core.settings.Accent
 import com.salahview.core.settings.ClockPosition
 import com.salahview.core.settings.ContentPosition
@@ -56,6 +66,7 @@ fun SettingsPage(c: Category, s: PageScope) = when (c) {
     Category.RAMADAN_EID -> RamadanEidPage(s)
     Category.DISPLAY -> DisplayPage(s)
     Category.THEME -> ThemePage(s)
+    Category.EXTRAS -> ExtrasPage(s)
     Category.BACKGROUND -> BackgroundPage(s)
     Category.NIGHT -> NightPage(s)
     Category.LANGUAGE -> LanguagePage(s)
@@ -383,10 +394,55 @@ private fun DisplayPage(s: PageScope) {
     ToggleRow("dimPrayer", stringResource(R.string.di_dim_prayer), st.dimDuringPrayer, { v -> s.update { it.copy(states = it.states.copy(dimDuringPrayer = v)) } })
 }
 
+/** Live, scaled-down copy of the main screen with the current theme (updates as parts change). */
+@Composable
+private fun ThemePreview(s: PageScope) {
+    val frame = s.vm.frame.collectAsState().value ?: return
+    val weather = s.vm.weather.view.collectAsState().value
+    val photos = s.vm.backgrounds.photos.collectAsState().value
+    val p = com.salahview.tv.ui.theme.LocalPalette.current
+    val scale = 0.42f
+    androidx.compose.foundation.layout.Box(
+        Modifier.padding(vertical = 6.dp).size((960 * scale).dp, (540 * scale).dp)
+            .border(1.dp, p.surfaceBorder, androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)),
+    ) {
+        androidx.compose.foundation.layout.Box(
+            Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).requiredSize(960.dp, 540.dp)
+                .graphicsLayer { scaleX = scale; scaleY = scale; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0f) },
+        ) {
+            com.salahview.tv.ui.dashboard.Dashboard(frame, s.settings, weather, null, photos = photos)
+        }
+    }
+}
+
+@Composable
+private fun ExtrasPage(s: PageScope) {
+    val x = s.settings.extras
+    ToggleRow("exSpecial", stringResource(R.string.ex_special), x.specialDays, { v -> s.update { it.copy(extras = it.extras.copy(specialDays = v)) } })
+    val cityT = stringResource(R.string.ex_city)
+    val cities = com.salahview.tv.data.CityPresets.ALL
+    val names = listOf(stringResource(R.string.off)) + cities.map { (if (com.salahview.tv.ui.theme.LocalUi.current.isRtl) it.cityArabic else it.city) + " · " + it.country }
+    val current = x.secondCity?.let { sc -> cities.indexOfFirst { it.city == sc.city && it.zone == sc.timeZoneId } + 1 } ?: 0
+    ValueRow("exCity", cityT, names[current.coerceAtLeast(0)], {
+        s.open(DialogSpec.Choice(cityT, names, current.coerceAtLeast(0)) { i ->
+            s.update { st ->
+                val c = cities.getOrNull(i - 1)
+                st.copy(extras = st.extras.copy(secondCity = c?.let {
+                    com.salahview.core.settings.SecondCity(it.city, it.cityArabic, it.latitude, it.longitude, it.zone,
+                        it.method ?: com.salahview.core.prayer.CalculationMethod.MUSLIM_WORLD_LEAGUE, it.madhab ?: com.salahview.core.prayer.Madhab.STANDARD)
+                }))
+            }
+        })
+    })
+    InfoText(stringResource(R.string.ex_city_hint))
+}
+
 @Composable
 private fun ThemePage(s: PageScope) {
     val l = s.settings.layout
     InfoText(stringResource(R.string.th_hint))
+    ThemePreview(s)
     val presetT = stringResource(R.string.th_preset)
     val presets = listOf(R.string.preset_CLASSIC, R.string.preset_FOCUS, R.string.preset_MASJID_BOARD, R.string.preset_NIGHT_MOSQUE,
         R.string.preset_PURPLE_HALO, R.string.preset_GOLDEN_LANTERN, R.string.preset_AURORA, R.string.preset_CUSTOM).map { stringResource(it) }
@@ -545,6 +601,11 @@ private fun AnnouncementsPage(s: PageScope) {
 @Composable
 private fun AudioPage(s: PageScope) {
     val a = s.settings.audio
+    val steps = listOf(0, 1, 2, 3, 5, 10, 15)
+    StepperRow("auRemind", stringResource(R.string.au_reminder),
+        if (a.iqamahReminderMinutes == 0) stringResource(R.string.off) else stringResource(R.string.au_reminder_before, minutes(a.iqamahReminderMinutes)),
+        { s.update { st -> st.copy(audio = st.audio.copy(iqamahReminderMinutes = steps.lastOrNull { it < st.audio.iqamahReminderMinutes } ?: 0)) } },
+        { s.update { st -> st.copy(audio = st.audio.copy(iqamahReminderMinutes = steps.firstOrNull { it > st.audio.iqamahReminderMinutes } ?: 15)) } })
     ToggleRow("auOn", stringResource(R.string.au_enabled), a.enabled, { v -> s.update { it.copy(audio = it.audio.copy(enabled = v)) } })
     val hasCustom = s.vm.audio.hasCustomAudio()
     val srcT = stringResource(R.string.au_source)

@@ -42,6 +42,7 @@ fun TopBar(
     showWeather: Boolean,
     compactClock: Boolean,
     modifier: Modifier = Modifier,
+    second: com.salahview.core.schedule.SecondCityInfo? = null,
 ) {
     val p = LocalPalette.current
     val ui = LocalUi.current
@@ -49,7 +50,7 @@ fun TopBar(
     val city = if (ui.isRtl && loc.cityArabic.isNotBlank()) loc.cityArabic else loc.city
     val country = if (ui.isRtl && loc.countryArabic.isNotBlank()) loc.countryArabic else loc.country
     Row(modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
-        StarMark(p.gold, 9.dp)
+        com.salahview.tv.ui.components.BrandMark(18.dp)
         Spacer(Modifier.width(9.dp))
         T(if (country.isBlank()) city else city + (if (ui.isRtl) "، " else ", ") + country, size = 17.sp, color = p.text, maxLines = 1)
         if (s.today.approximated) {
@@ -67,11 +68,11 @@ fun TopBar(
                 val temp = snap.temperature(settings.weather.unit).roundToInt()
                 T(Formats.digits("$temp°", ui.numerals) + if (settings.weather.unit == TemperatureUnit.FAHRENHEIT) "F" else "",
                     size = 17.sp, color = p.text, family = ui.numberFont)
-                if (!compactClock) {
+                if (!compactClock && second == null) {
                     Spacer(Modifier.width(8.dp))
                     T(stringResource(Labels.weather(snap.condition)), size = 13.sp, color = p.textDim, maxLines = 1)
                 }
-                if (!compactClock && settings.weather.showHumidity && snap.humidity != null) {
+                if (!compactClock && second == null && settings.weather.showHumidity && snap.humidity != null) {
                     Spacer(Modifier.width(10.dp))
                     T(stringResource(R.string.humidity, Formats.digits(snap.humidity.toString(), ui.numerals)), size = 13.sp, color = p.textFaint, maxLines = 1)
                 }
@@ -83,12 +84,26 @@ fun TopBar(
                 T(stringResource(R.string.weather_offline), size = 11.sp, color = p.textFaint)
             }
         }
+        if (second != null) {
+            Spacer(Modifier.width(16.dp))
+            Box(Modifier.size(1.dp, 16.dp).background(p.surfaceBorder))
+            Spacer(Modifier.width(14.dp))
+            val name = if (ui.isRtl && second.city.cityArabic.isNotBlank()) second.city.cityArabic else second.city.city
+            T(name, size = 14.sp, color = p.textDim, maxLines = 1)
+            Spacer(Modifier.width(7.dp))
+            T(Formats.clock(s.now.atZone(second.zone).toLocalTime(), ui.use24h, ui.numerals), size = 16.sp, color = p.text,
+                family = ui.numberFont, features = "tnum", maxLines = 1)
+            if (!compactClock) {
+                Spacer(Modifier.width(7.dp))
+                T(Labels.prayer(second.nextPrayer) + " " + Labels.time(second.nextTime, second.zone, ui), size = 13.sp, color = p.goldSoft, maxLines = 1)
+            }
+        }
         Spacer(Modifier.weight(1f))
         if (compactClock) {
             T(Formats.clock(s.localNow.toLocalTime(), ui.use24h, ui.numerals), size = 20.sp, color = p.text, family = ui.numberFont, features = "tnum")
             Spacer(Modifier.width(16.dp))
         }
-        T(Labels.weekday(s.today.date, ui) + "  " + Labels.gregorian(s.today.date, ui), size = 16.sp, color = p.textDim, maxLines = 1)
+        T(Labels.weekday(s.today.date, ui) + "  " + (if (second != null) Labels.gregorianShort(s.today.date, ui) else Labels.gregorian(s.today.date, ui)), size = 16.sp, color = p.textDim, maxLines = 1)
         Spacer(Modifier.width(12.dp))
         if (s.ramadan != null && s.today.isRamadan) {
             Crescent(p.gold, 13.dp)

@@ -92,6 +92,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 val slot = Math.floorDiv(now.epochSecond, s.content.rotationSeconds.toLong())
                 emit(Frame(state, playlist.getOrNull(idx), slot, e.demo))
                 maybePlayAudio(state, s, e.demo != null)
+                maybeRemindIqamah(state, s, e.demo != null)
                 val ms = 1000 - Math.floorMod(now.toEpochMilli(), 1000L)
                 delay(ms.coerceIn(20L, 1000L) + 2)
             }
@@ -120,6 +121,27 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (!s.audio.enabled || !s.audio.playsFor(e.prayer)) return
         if (s.audio.muteDuringNight && state.isNight && !isDemo) return
         audio.play(s.audio, e.prayer)
+    }
+
+    private var lastReminderKey: String? = null
+
+    /** Soft chime N minutes before each iqamah (Settings → Audio → Iqamah reminder). */
+    private fun maybeRemindIqamah(state: DisplayState, s: SalahSettings, isDemo: Boolean) {
+        val minutes = s.audio.iqamahReminderMinutes
+        if (minutes <= 0 || !s.iqamah.enabled) return
+        if (s.audio.muteDuringNight && state.isNight && !isDemo) return
+        for (prayer in com.salahview.core.prayer.Prayer.entries) {
+            val e = state.today.event(prayer) ?: continue
+            val iq = e.iqamah ?: continue
+            val at = iq.minusSeconds(minutes * 60L)
+            val since = Duration.between(at, state.now).seconds
+            if (since !in 0..60) continue
+            val key = "$prayer-${iq.epochSecond}"
+            if (key == lastReminderKey) return
+            lastReminderKey = key
+            audio.play(s.audio.copy(source = com.salahview.core.settings.AudioSource.CHIME), null)
+            return
+        }
     }
 
     fun onClockChanged() { clockEpoch.value++ }

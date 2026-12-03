@@ -33,6 +33,8 @@ sealed interface UpdateState {
     data class UpToDate(val version: String) : UpdateState
     data class Available(val release: ReleaseInfo) : UpdateState
     data class Downloading(val release: ReleaseInfo, val percent: Int) : UpdateState
+    /** Downloaded in the background; one press installs it. */
+    data class Ready(val release: ReleaseInfo, val file: File) : UpdateState
     /** Android must allow SalahView to install apps first (one-time system setting). */
     data class NeedsPermission(val release: ReleaseInfo) : UpdateState
     data class Failed(val release: ReleaseInfo?) : UpdateState
@@ -77,7 +79,7 @@ class UpdateManager(
     fun checkNow() {
         if (!supported) return
         val busy = _state.value
-        if (busy is UpdateState.Downloading || busy is UpdateState.Checking) return
+        if (busy is UpdateState.Downloading || busy is UpdateState.Checking || busy is UpdateState.Ready) return
         job = scope.launch(Dispatchers.IO) {
             _state.value = UpdateState.Checking
             val release = try {
@@ -90,6 +92,14 @@ class UpdateManager(
                 release != null -> UpdateState.UpToDate(installedVersion)
                 else -> UpdateState.Failed(null)
             }
+            // Fetch it quietly now, so installing later is a single press.
+            if (release != null && _state.value is UpdateState.Available) {
+                _state.value = try {
+                    UpdateState.Ready(release, download(release, quiet = true))
+                } catch (_: Exception) {
+                    UpdateState.Available(release)
+                }
+            }
         }
     }
 
@@ -97,6 +107,7 @@ class UpdateManager(
     fun install() {
         val release = when (val s = _state.value) {
             is UpdateState.Available -> s.release
+            is UpdateState.Ready -> s.release
             is UpdateState.NeedsPermission -> s.release
             is UpdateState.Failed -> s.release ?: return
             else -> return
@@ -109,7 +120,7 @@ class UpdateManager(
         job = scope.launch(Dispatchers.IO) {
             try {
                 val file = download(release)
-                _state.value = UpdateState.Available(release)
+                _state.value = UpdateState.Ready(release, file)
                 launchInstaller(file)
             } catch (_: Exception) {
                 _state.value = UpdateState.Failed(release)
@@ -127,10 +138,11 @@ class UpdateManager(
         }
     }
 
-    private fun download(release: ReleaseInfo): File {
+    private fun download(release: ReleaseInfo, quiet: Boolean = false): File {
         val dir = File(context.cacheDir, "updates").apply { mkdirs() }
-        dir.listFiles()?.forEach { it.delete() }
         val target = File(dir, "SalahView-${release.version}.apk")
+        if (target.isFile && target.length() == release.sizeBytes) return target // already fetched
+        dir.listFiles()?.forEach { it.delete() }
         val tmp = File(dir, "download.tmp")
         var connection = open(release.apkUrl)
         // GitHub redirects release downloads to its CDN; follow HTTPS redirects only.
@@ -152,7 +164,7 @@ class UpdateManager(
                     out.write(buf, 0, n)
                     total += n
                     if (total > release.sizeBytes + 1024) throw IOException("larger than announced")
-                    _state.value = UpdateState.Downloading(release, ((total * 100) / release.sizeBytes).toInt().coerceIn(0, 100))
+                    if (!quiet) _state.value = UpdateState.Downloading(release, ((total * 100) / release.sizeBytes).toInt().coerceIn(0, 100))
                 }
                 if (total != release.sizeBytes) throw IOException("incomplete download")
             }

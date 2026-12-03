@@ -412,4 +412,27 @@
     <string name="scene_PURPLE_HALO">جامنی ہالہ</string>
     <string name="scene_LANTERN_ARCH">سنہری فانوس</string>
     <string name="scene_AURORA">شفقِ قطبی</string>
+    <string name="update_ready">اپ ڈیٹ %1$s تیار ہے · OK دبائیں، پھر اپ ڈیٹ انسٹال کریں</string>
+    <string name="day_new_year">اسلامی نیا سال</string>
+    <string name="day_ashura">یومِ عاشور</string>
+    <string name="day_ramadan_start">رمضان کا پہلا دن</string>
+    <string name="day_last_ten">رمضان کا آخری عشرہ</string>
+    <string name="day_eid_fitr">عید الفطر</string>
+    <string name="day_arafah">یومِ عرفہ</string>
+    <string name="day_eid_adha">عید الاضحیٰ</string>
+    <string name="day_tashreeq">ایامِ تشریق</string>
+    <string name="day_white_days">ایامِ بیض</string>
+    <string name="day_tomorrow">کل: %1$s</string>
+    <string name="au_reminder">اقامت سے پہلے یاددہانی</string>
+    <string name="au_reminder_before">%1$s پہلے</string>
+    <string name="cat_extras">اضافی</string>
+    <string name="ex_special">اسلامی خاص دن دکھائیں</string>
+    <string name="ex_city">دوسرے شہر کی گھڑی</string>
+    <string name="ex_city_hint">کسی دوسرے شہر کا وقت اور اگلی نماز دکھاتا ہے، جیسے بیرونِ ملک رشتہ دار۔</string>
+    <string name="menu_calendar">اسلامی کیلنڈر</string>
+    <string name="cal_upcoming">آنے والے دن</string>
+    <string name="cal_in_days">%1$s دن میں</string>
+    <string name="cal_today">آج</string>
+    <string name="cal_hint">بائیں / دائیں: مہینہ بدلیں · واپس: بند کریں</string>
+    <string name="th_preview">پیش منظر</string>
 </resources>

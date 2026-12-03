@@ -437,4 +437,27 @@
     <string name="scene_PURPLE_HALO">Purple halo</string>
     <string name="scene_LANTERN_ARCH">Golden lanterns</string>
     <string name="scene_AURORA">Aurora</string>
+    <string name="update_ready">Update %1$s is ready · press OK, then Install update</string>
+    <string name="day_new_year">Islamic New Year</string>
+    <string name="day_ashura">Ashura</string>
+    <string name="day_ramadan_start">First day of Ramadan</string>
+    <string name="day_last_ten">Last ten nights of Ramadan</string>
+    <string name="day_eid_fitr">Eid al-Fitr</string>
+    <string name="day_arafah">Day of Arafah</string>
+    <string name="day_eid_adha">Eid al-Adha</string>
+    <string name="day_tashreeq">Days of Tashreeq</string>
+    <string name="day_white_days">The White Days (13–15)</string>
+    <string name="day_tomorrow">Tomorrow: %1$s</string>
+    <string name="au_reminder">Iqamah reminder chime</string>
+    <string name="au_reminder_before">%1$s before</string>
+    <string name="cat_extras">Extras</string>
+    <string name="ex_special">Special Islamic days on screen</string>
+    <string name="ex_city">Second city clock</string>
+    <string name="ex_city_hint">Shows the time and next prayer in another city, e.g. family abroad.</string>
+    <string name="menu_calendar">Islamic calendar</string>
+    <string name="cal_upcoming">Coming up</string>
+    <string name="cal_in_days">in %1$s days</string>
+    <string name="cal_today">Today</string>
+    <string name="cal_hint">LEFT / RIGHT: change month · BACK: close</string>
+    <string name="th_preview">Preview</string>
 </resources>

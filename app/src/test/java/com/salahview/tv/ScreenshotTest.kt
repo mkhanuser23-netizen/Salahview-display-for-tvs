@@ -185,4 +185,20 @@ class ScreenshotTest {
     @Test fun theme_masjidUrdu() = themeShot("52_theme_masjid_urdu", com.salahview.core.settings.LayoutPreset.MASJID_BOARD, AppLanguage.URDU)
     @Test fun theme_focusRamadan() = preset(com.salahview.core.settings.LayoutPreset.FOCUS).let { shot("53_theme_focus_ramadan", it, frame(it, LocalDate.of(2027, 2, 15), 14, 2)) }
     @Test fun theme_nightMosqueFriday() = preset(com.salahview.core.settings.LayoutPreset.NIGHT_MOSQUE).let { shot("54_theme_night_mosque_friday", it, frame(it, LocalDate.of(2026, 12, 4), 11, 5, contentId = "q62-9")) }
+
+    // --- 1.4.0: special-day banner + second city ---
+    private val karachi = com.salahview.core.settings.SecondCity("Karachi", "كراتشي", 24.8607, 67.0011, "Asia/Karachi",
+        com.salahview.core.prayer.CalculationMethod.KARACHI, com.salahview.core.prayer.Madhab.HANAFI)
+    private val arafahEve get() = com.salahview.core.hijri.HijriCalendar.toGregorian(com.salahview.core.hijri.HijriDate(1448, 12, 9)).minusDays(1)
+    @Test fun extras_bannerAndSecondCity() = base.copy(extras = com.salahview.core.settings.ExtrasSettings(secondCity = karachi)).let {
+        shot("55_extras_arafah_eve_karachi", it, frame(it, arafahEve, 16, 42, contentId = "q13-28"))
+    }
+    @Test fun extras_whiteDaysArabic() = base.copy(language = AppLanguage.ARABIC, extras = com.salahview.core.settings.ExtrasSettings(secondCity = karachi)).let {
+        shot("56_extras_white_days_arabic", it, frame(it, com.salahview.core.hijri.HijriCalendar.toGregorian(com.salahview.core.hijri.HijriDate(1448, 7, 14)), 16, 42, contentId = "q13-28"))
+    }
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun extras_focusUrdu720() = com.salahview.core.settings.LayoutPresets.apply(base.copy(language = AppLanguage.URDU,
+        extras = com.salahview.core.settings.ExtrasSettings(secondCity = karachi)), com.salahview.core.settings.LayoutPreset.FOCUS).let {
+        shot("57_extras_focus_urdu_720p", it, frame(it, arafahEve, 16, 42))
+    }
 }

@@ -83,7 +83,7 @@ fun WatchTvScreen(onBack: () -> Unit) {
             Spacer(Modifier.width(44.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    StarMark(p.gold, 9.dp)
+                    com.salahview.tv.ui.components.BrandMark(24.dp)
                     Spacer(Modifier.width(10.dp))
                     T(stringResource(R.string.watch_tv_title), size = 28.sp, weight = FontWeight.Light)
                 }

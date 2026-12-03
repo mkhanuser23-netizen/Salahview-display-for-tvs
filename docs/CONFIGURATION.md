@@ -63,6 +63,20 @@ Settings → **Theme & layout** (or the phone panel → *Theme & layout*). There
 Every style keeps the iqamah times visible. Choosing a ready-made theme replaces the background;
 pick another background afterwards on the Background page if you like.
 
+## Extras (1.4)
+Settings → **Extras**:
+- **Special Islamic days on screen**: a small gold label next to the status line on Islamic New Year,
+  Ashura, the first day of Ramadan, the last ten nights, Day of Arafah, the Days of Tashreeq and the
+  White Days (13–15 of each month); the day before an important day it says "Tomorrow: …".
+  Dates follow the Hijri adjustment (Settings → Prayer times). Names only — no text is added about them.
+- **Second city clock**: pick a city to show its local time and next prayer in the top bar.
+Settings → **Audio** → **Iqamah reminder chime**: a soft chime 1–15 minutes before each iqamah
+(works even when the adhan sound is off; respects "mute at night").
+Menu → **Islamic calendar**: the Hijri month with Gregorian dates (LEFT/RIGHT change month) and the next
+special days with a countdown in days.
+Updates: when a new version is published, the TV downloads it quietly; the menu then starts with
+**Install update** (press OK twice).
+
 ## Background
 Settings → **Background** (or the phone panel):
 - **Geometric pattern** (default) with adjustable **pattern strength** (off, subtle, medium, strong).

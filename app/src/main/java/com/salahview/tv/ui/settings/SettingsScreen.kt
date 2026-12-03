@@ -43,7 +43,7 @@ import com.salahview.tv.ui.theme.LocalPalette
 enum class Category(val title: Int) {
     LOCATION(R.string.cat_location), PRAYER(R.string.cat_prayer), IQAMAH(R.string.cat_iqamah), JUMUAH(R.string.cat_jumuah),
     RAMADAN_EID(R.string.cat_ramadan_eid), DISPLAY(R.string.cat_display), THEME(R.string.cat_theme), BACKGROUND(R.string.cat_background), NIGHT(R.string.cat_night), LANGUAGE(R.string.cat_language),
-    CONTENT(R.string.cat_content), ANNOUNCEMENTS(R.string.cat_announcements), AUDIO(R.string.cat_audio), WEATHER(R.string.cat_weather),
+    CONTENT(R.string.cat_content), ANNOUNCEMENTS(R.string.cat_announcements), AUDIO(R.string.cat_audio), EXTRAS(R.string.cat_extras), WEATHER(R.string.cat_weather),
     KIOSK(R.string.cat_kiosk), REMOTE(R.string.cat_remote), ABOUT(R.string.cat_about),
 }
 
@@ -94,7 +94,7 @@ fun SettingsScreen(vm: MainViewModel, settings: SalahSettings, onClose: () -> Un
             // Category rail
             Column(Modifier.width(220.dp).fillMaxHeight()) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 12.dp, bottom = 12.dp)) {
-                    StarMark(p.gold, 9.dp)
+                    com.salahview.tv.ui.components.BrandMark(24.dp)
                     Spacer(Modifier.width(10.dp))
                     T(stringResource(R.string.settings_title), size = 22.sp, weight = FontWeight.Light)
                 }

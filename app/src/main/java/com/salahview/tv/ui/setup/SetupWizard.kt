@@ -77,7 +77,7 @@ fun SetupWizard(settings: SalahSettings, update: ((SalahSettings) -> SalahSettin
             // Narrative column
             Column(Modifier.width(330.dp).fillMaxHeight()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    StarMark(p.gold, 10.dp)
+                    com.salahview.tv.ui.components.BrandMark(40.dp)
                     Spacer(Modifier.width(10.dp))
                     T("SalahView", size = 18.sp, color = p.gold, letterSpacing = 0.1.em)
                 }

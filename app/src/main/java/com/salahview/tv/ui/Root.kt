@@ -47,7 +47,7 @@ import com.salahview.tv.ui.theme.Palette
 import com.salahview.tv.ui.theme.TvCanvas
 import com.salahview.tv.ui.theme.UiPrefs
 
-enum class Screen { DASHBOARD, SETTINGS, QIBLA, DEMO, WATCH_TV }
+enum class Screen { DASHBOARD, SETTINGS, QIBLA, DEMO, WATCH_TV, CALENDAR }
 
 /** Konami-style owner recovery sequence on the dashboard (documented in the setup guide). */
 private val RECOVERY = listOf(Key.DirectionUp, Key.DirectionUp, Key.DirectionDown, Key.DirectionDown,
@@ -75,6 +75,7 @@ fun SalahViewRoot(vm: MainViewModel, onExit: () -> Unit) {
         when (screen) {
             Screen.SETTINGS -> SettingsScreen(vm, settings, onClose = { screen = Screen.DASHBOARD }, onRerunSetup = { rerunSetup = true })
             Screen.QIBLA -> QiblaScreen(effective) { screen = Screen.DASHBOARD }
+            Screen.CALENDAR -> com.salahview.tv.ui.calendar.CalendarScreen(effective, frame?.state?.today?.date ?: java.time.LocalDate.now()) { screen = Screen.DASHBOARD }
             Screen.WATCH_TV -> WatchTvScreen { screen = Screen.DASHBOARD }
             Screen.DEMO -> DemoScreen(onPick = { vm.startDemo(it); screen = Screen.DASHBOARD }, onBack = { screen = Screen.DASHBOARD })
             Screen.DASHBOARD -> DashboardHost(
@@ -144,10 +145,12 @@ private fun DashboardHost(
         if (menuOpen) {
             val demoActive = frame?.demo != null
             val items = buildList {
-                add(MenuItem(stringResource(R.string.menu_back)) { onMenu(false) })
+                // A waiting update goes first, so OK → OK installs it.
                 updateMenuLabel(update)?.let { label -> add(MenuItem(label) { vm.updates.install() }) }
+                add(MenuItem(stringResource(R.string.menu_back)) { onMenu(false) })
                 add(MenuItem(stringResource(R.string.menu_watch_tv)) { navigate(Screen.WATCH_TV) })
                 add(MenuItem(stringResource(R.string.menu_settings)) { navigate(Screen.SETTINGS) })
+                add(MenuItem(stringResource(R.string.menu_calendar)) { navigate(Screen.CALENDAR) })
                 add(MenuItem(stringResource(R.string.menu_qibla)) { navigate(Screen.QIBLA) })
                 if (demoActive) add(MenuItem(stringResource(R.string.menu_exit_demo)) { vm.stopDemo(); onMenu(false) })
                 add(MenuItem(stringResource(R.string.menu_demo)) { navigate(Screen.DEMO) })
@@ -178,6 +181,7 @@ fun ThemeScope(settings: SalahSettings, night: Boolean, content: @Composable () 
 @Composable
 private fun updateMenuLabel(u: UpdateState): String? = when (u) {
     is UpdateState.Available -> stringResource(R.string.menu_update, u.release.version)
+    is UpdateState.Ready -> stringResource(R.string.menu_update, u.release.version)
     is UpdateState.NeedsPermission -> stringResource(R.string.menu_update, u.release.version)
     is UpdateState.Downloading -> stringResource(R.string.update_downloading, u.percent.toString())
     is UpdateState.Failed -> u.release?.let { stringResource(R.string.menu_update, it.version) }
@@ -189,6 +193,7 @@ private fun updateMenuLabel(u: UpdateState): String? = when (u) {
 private fun UpdateNotice(u: UpdateState, modifier: Modifier) {
     val text = when (u) {
         is UpdateState.Available -> stringResource(R.string.update_available, u.release.version)
+        is UpdateState.Ready -> stringResource(R.string.update_ready, u.release.version)
         is UpdateState.Downloading -> stringResource(R.string.update_downloading, u.percent.toString())
         is UpdateState.NeedsPermission -> stringResource(R.string.update_allow_install)
         is UpdateState.Failed -> if (u.release != null) stringResource(R.string.update_failed) else null

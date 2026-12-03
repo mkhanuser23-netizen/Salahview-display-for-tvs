@@ -111,8 +111,12 @@ fun Dashboard(
                     .graphicsLayer { translationX = shift.x.dp.toPx(); translationY = shift.y.dp.toPx() }
                     .padding(horizontal = sideMargin, vertical = margin),
             ) {
+                val second = settings.extras.secondCity
+                val secondClock = androidx.compose.runtime.remember(second, settings.prayer) {
+                    second?.let { com.salahview.core.schedule.SecondCityClock(settings, it) }
+                }
                 TopBar(
-                    s, settings, weather,
+                    s, settings, weather, second = secondClock?.at(s.now),
                     showWeather = !(night && nightStyle == NightStyle.MINIMAL),
                     compactClock = mode != Mode.MAIN,
                 )
@@ -173,7 +177,7 @@ private fun MainArea(frame: Frame, settings: SalahSettings, minimal: Boolean) {
             Spacer(Modifier.height(8.dp))
             BigClock(s.localNow, settings.display.clockStyle, settings.display.showSeconds, size = clockSize)
             Spacer(Modifier.height(14.dp))
-            StatusLine(s)
+            StatusLine(s, banner = dayBanner(s, settings))
             if (s.ramadan != null) {
                 Spacer(Modifier.height(10.dp))
                 RamadanStrip(s, settings)
@@ -202,13 +206,20 @@ private fun MainArea(frame: Frame, settings: SalahSettings, minimal: Boolean) {
     }
 }
 
+@Composable
+private fun dayBanner(s: DisplayState, settings: SalahSettings): com.salahview.core.calendar.DayBanner? {
+    if (!settings.extras.specialDays) return null
+    val adj = settings.prayer.hijriAdjustmentDays
+    return androidx.compose.runtime.remember(s.today.date, adj) { com.salahview.core.calendar.IslamicDays.banner(s.today.date, adj) }
+}
+
 /** Centre layout: clock across the top, the next prayer as a wide band beneath it. */
 @Composable
 private fun CenterArea(frame: Frame, settings: SalahSettings) {
     val s = frame.state
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         BigClock(s.localNow, settings.display.clockStyle, settings.display.showSeconds, size = if (s.ramadan != null || settings.layout.contentPosition == ContentPosition.BOTTOM) 64.sp else 84.sp)
-        StatusLine(s)
+        StatusLine(s, banner = dayBanner(s, settings))
         if (s.ramadan != null) {
             Spacer(Modifier.height(6.dp))
             RamadanStrip(s, settings)

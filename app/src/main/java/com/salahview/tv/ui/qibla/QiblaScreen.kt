@@ -105,7 +105,7 @@ fun QiblaScreen(settings: SalahSettings, onBack: () -> Unit) {
             Spacer(Modifier.width(50.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    StarMark(p.gold, 9.dp)
+                    com.salahview.tv.ui.components.BrandMark(24.dp)
                     Spacer(Modifier.width(10.dp))
                     T(stringResource(R.string.qibla_title), size = 28.sp, weight = FontWeight.Light)
                 }

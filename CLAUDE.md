@@ -55,13 +55,23 @@ Android TV prayer-time display (Kotlin, Jetpack Compose). Owner sideloads it on 
   manual x positions in drawBehind, see timeline). Settings: `Category.THEME` → `ThemePage`.
   Screenshots 40–54 + 26_settings_theme.
 
+- 1.4.0: new logo (arched window + crescent + five prayer dots): `tools/generate_brand_assets.py` (vectors incl.
+  `ic_launcher_monochrome`, PNG mipmaps, TV banner, store art) and the same geometry in Compose
+  `ui/components/BrandMark.kt` (used in top bar, menu, settings, qibla, watch TV, setup). Features:
+  `core/calendar/IslamicDays` (named days by Hijri date, `banner()`, `upcoming()`; names only), `StatusLine(banner)`;
+  `ui/calendar/CalendarScreen` (menu → Islamic calendar); `ExtrasSettings` (specialDays, secondCity) +
+  `core/schedule/SecondCityClock` shown in `TopBar(second)` (top bar drops weather text/Gregorian year then);
+  `AudioSettings.iqamahReminderMinutes` → `MainViewModel.maybeRemindIqamah` (plays the built-in chime);
+  live `ThemePreview` on the Theme page (scaled Dashboard); updater pre-downloads (`UpdateState.Ready`) and
+  the update item is first in the menu. Settings `Category.EXTRAS` → `ExtrasPage`. Screenshots 55–60.
+
 ## Content rules (important)
 - Never invent religious text. Qur'an text comes verbatim from `quran-json` (Uthmani) and
   `quran-madina-html` (IndoPak); no hadith bundled. See `docs/CONTENT_SOURCES.md`.
 - English translation (Saheeh International) is copyrighted — flag before any commercial use.
 
 ## Ideas not done yet
-(Themes: a "preview while choosing" for presets could be nice; Background page edits do not mark the theme Custom.)
-Reminder chime before iqamah; Islamic calendar day banners; large-text mode; touch support for
+(Background page edits do not mark the theme Custom; second city is TV-only, not in the phone panel.)
+Large-text mode; spoken prayer names; touch support for
 tablets; web version for non-Android TVs; Google Play release (signed key, licences); mosque
 multi-screen mode; Urdu Qur'an translation (needs a licensed source).

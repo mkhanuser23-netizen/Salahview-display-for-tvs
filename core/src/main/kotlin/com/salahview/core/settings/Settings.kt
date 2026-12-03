@@ -35,6 +35,7 @@ data class SalahSettings(
     val updates: UpdateSettings = UpdateSettings(),
     val background: BackgroundSettings = BackgroundSettings(),
     val layout: LayoutSettings = LayoutSettings(),
+    val extras: ExtrasSettings = ExtrasSettings(),
 ) {
     companion object {
         const val CURRENT_SCHEMA = 1
@@ -286,6 +287,8 @@ data class AudioSettings(
     val volume: Float = 0.8f,
     /** Do not play audio while night mode is active. */
     val muteDuringNight: Boolean = true,
+    /** Soft chime this many minutes before each iqamah (0 = off). Independent of [enabled]. */
+    val iqamahReminderMinutes: Int = 0,
 ) {
     fun playsFor(prayer: Prayer) = when (prayer) {
         Prayer.FAJR -> fajr
@@ -435,4 +438,23 @@ data class RemoteAdminSettings(
     val port: Int = 8080,
     /** 6-digit pairing code shown on the TV and entered on the phone. */
     val pairingCode: String = "",
+)
+
+
+/** 1.4 extras: special-day banners and a second city's prayer times. */
+@Serializable
+data class ExtrasSettings(
+    val specialDays: Boolean = true,
+    val secondCity: SecondCity? = null,
+)
+
+@Serializable
+data class SecondCity(
+    val city: String,
+    val cityArabic: String = "",
+    val latitude: Double,
+    val longitude: Double,
+    val timeZoneId: String,
+    val method: com.salahview.core.prayer.CalculationMethod = com.salahview.core.prayer.CalculationMethod.MUSLIM_WORLD_LEAGUE,
+    val madhab: com.salahview.core.prayer.Madhab = com.salahview.core.prayer.Madhab.STANDARD,
 )

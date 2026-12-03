@@ -167,7 +167,7 @@ object SettingsValidator {
             photoDim = s.background.photoDim.finiteOr(0.6f).coerceIn(0.35f, 0.85f),
             photoRotateMinutes = s.background.photoRotateMinutes.coerceIn(0, 24 * 60),
         )
-        val au = s.audio.copy(volume = s.audio.volume.finiteOr(0.8f).coerceIn(0.05f, 1f))
+        val au = s.audio.copy(volume = s.audio.volume.finiteOr(0.8f).coerceIn(0.05f, 1f), iqamahReminderMinutes = s.audio.iqamahReminderMinutes.coerceIn(0, 15))
         val we = s.weather.copy(
             refreshMinutes = s.weather.refreshMinutes.coerceIn(15, 360),
             baseUrl = s.weather.baseUrl.trim().trimEnd('/').let { if (isSafeHttpsUrl(it)) it else defaults.weather.baseUrl },

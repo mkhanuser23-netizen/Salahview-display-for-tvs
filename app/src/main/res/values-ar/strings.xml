@@ -412,4 +412,27 @@
     <string name="scene_PURPLE_HALO">هالة بنفسجية</string>
     <string name="scene_LANTERN_ARCH">فوانيس ذهبية</string>
     <string name="scene_AURORA">الشفق القطبي</string>
+    <string name="update_ready">التحديث %1$s جاهز · اضغط OK ثم تثبيت التحديث</string>
+    <string name="day_new_year">رأس السنة الهجرية</string>
+    <string name="day_ashura">يوم عاشوراء</string>
+    <string name="day_ramadan_start">أول أيام رمضان</string>
+    <string name="day_last_ten">العشر الأواخر من رمضان</string>
+    <string name="day_eid_fitr">عيد الفطر</string>
+    <string name="day_arafah">يوم عرفة</string>
+    <string name="day_eid_adha">عيد الأضحى</string>
+    <string name="day_tashreeq">أيام التشريق</string>
+    <string name="day_white_days">الأيام البيض</string>
+    <string name="day_tomorrow">غدًا: %1$s</string>
+    <string name="au_reminder">تنبيه قبل الإقامة</string>
+    <string name="au_reminder_before">قبل %1$s</string>
+    <string name="cat_extras">إضافات</string>
+    <string name="ex_special">إظهار المناسبات الإسلامية</string>
+    <string name="ex_city">ساعة مدينة ثانية</string>
+    <string name="ex_city_hint">يعرض الوقت والصلاة القادمة في مدينة أخرى.</string>
+    <string name="menu_calendar">التقويم الهجري</string>
+    <string name="cal_upcoming">المناسبات القادمة</string>
+    <string name="cal_in_days">بعد %1$s يومًا</string>
+    <string name="cal_today">اليوم</string>
+    <string name="cal_hint">يسار / يمين: تغيير الشهر · رجوع: إغلاق</string>
+    <string name="th_preview">معاينة</string>
 </resources>
