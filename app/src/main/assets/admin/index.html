@@ -160,7 +160,9 @@ const FIELDS = [
   ["Audio", [
     ["audio.enabled","Play sound at prayer time","bool"],
     ["audio.source","Sound","select",[["CHIME","Built-in chime"],["CUSTOM_FILE","Uploaded audio"]]],
-    ["audio.volume","Volume (0.05–1)","number"],["audio.muteDuringNight","Silent in night mode","bool"]]],
+    ["audio.volume","Volume (0.05–1)","number"],["audio.muteDuringNight","Silent in night mode","bool"],
+    ["audio.spokenNames","Say the prayer name at adhan time (TV voice)","bool"],
+    ["audio.spokenVoice","Voice language","select",[["AUTO","Same as the app"],["URDU","اردو"],["ARABIC","العربية"],["ENGLISH","English"]]]]],
   ["Weather", [["weather.enabled","Show weather","bool"],["weather.refreshMinutes","Refresh (min)","int"],
     ["weather.unit","Unit","select",[["CELSIUS","°C"],["FAHRENHEIT","°F"]]]]],
 ];

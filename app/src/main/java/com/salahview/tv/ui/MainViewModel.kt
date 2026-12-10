@@ -42,6 +42,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val admin = container.admin
     val audio = container.audio
     val khutbah = container.khutbah
+    val speaker = container.speaker
     val demo = container.demo
     val updates = container.updates
     val backgrounds = container.backgrounds
@@ -120,9 +121,21 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         lastPlayedKey = key
         // Only right at the adhan: never replay a missed adhan after a restart or wake-up.
         if (Duration.between(e.adhan, state.now).seconds > 90) return
-        if (!s.audio.enabled || !s.audio.playsFor(e.prayer)) return
+        if (!s.audio.playsFor(e.prayer)) return
         if (s.audio.muteDuringNight && state.isNight && !isDemo) return
-        audio.play(s.audio, e.prayer)
+        val adhan = s.audio.enabled
+        if (s.audio.spokenNames) {
+            // Say the name first; the adhan (if on) follows when speaking ends or fails.
+            speaker.speak(e.prayer, e.isJumuah, s.audio.spokenVoice, s.language, s.audio.volume) { if (adhan) audio.play(s.audio, e.prayer) }
+        } else if (adhan) {
+            audio.play(s.audio, e.prayer)
+        }
+    }
+
+    /** Settings → Audio → "Test voice". */
+    fun testVoice() {
+        val s = settingsRepo.current
+        speaker.speak(com.salahview.core.prayer.Prayer.ASR, false, s.audio.spokenVoice, s.language, s.audio.volume)
     }
 
     private var lastKhutbahKey: String? = null

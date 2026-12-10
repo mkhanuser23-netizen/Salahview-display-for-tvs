@@ -458,4 +458,15 @@
     <string name="kh_auto">جمعہ کو خود بخود چلائیں</string>
     <string name="kh_auto_time">شروع ہونے کا وقت</string>
     <string name="kh_phone_hint">مشورہ: فون پینل سے آپ ریکارڈنگز (MP3/M4A) اپ لوڈ کر سکتے ہیں اور لنکس کے نام رکھ سکتے ہیں۔</string>
+    <string name="sp_section">نماز کا نام بول کر</string>
+    <string name="sp_enabled">نماز کا نام بولیں</string>
+    <string name="sp_enabled_sub">اذان کے وقت، جیسے: «عصر کی نماز کا وقت ہو گیا ہے»</string>
+    <string name="sp_voice">آواز کی زبان</string>
+    <string name="sp_voice_auto">ایپ کی زبان جیسی</string>
+    <string name="sp_test">آواز آزمائیں</string>
+    <string name="sp_checking">دیکھ رہے ہیں کہ اس ٹی وی میں کون سی آوازیں ہیں…</string>
+    <string name="sp_none">اس ٹی وی میں اس زبان کی آواز نہیں، اس لیے کچھ نہیں بولا جائے گا۔ ٹی وی کی ترتیبات (ٹیکسٹ ٹو اسپیچ) سے آوازیں شامل کر سکتے ہیں۔</string>
+    <string name="sp_fallback_english">منتخب زبان کی آواز اس ٹی وی میں نہیں؛ انگریزی استعمال ہوگی۔</string>
+    <string name="sp_ok">آواز تیار ہے۔ اذان سے پہلے بولے گی (اگر اذان آن ہو) اور نیچے کی نمازوں کے سوئچ کے مطابق چلے گی۔</string>
+    <string name="sp_adhan_section">اذان کی آواز</string>
 </resources>

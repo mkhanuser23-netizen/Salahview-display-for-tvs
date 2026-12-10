@@ -117,6 +117,14 @@ rotation speed. Announcements (English and optional Arabic, optional date window
 added on the TV or from the phone panel.
 
 ## Audio
+**Spoken prayer names (1.6):** Settings → Audio → **Say the prayer name**. At each adhan time the TV says, for
+example, "It is time for the Asr prayer" (Urdu: «عصر کی نماز کا وقت ہو گیا ہے», Arabic: «حان الآن وقت صلاة العصر»;
+on Fridays it says Jumu'ah). It uses the TV's own text-to-speech voice: **Voice language** = same as the app,
+Urdu, Arabic or English. If the TV has no voice for that language English is used; if it has no voice at all
+nothing is spoken. The settings page shows which case applies; voices can be added in the TV's Android settings
+(Text-to-speech). It works with or without the adhan sound — when the adhan is on, the name is spoken first and
+the adhan follows. It follows the per-prayer switches and "Silent in night mode". **Test voice** says it once.
+
 Off by default. When enabled: built-in gentle chime or an uploaded adhan recording (upload
 from the phone panel). A **separate Fajr adhan** can also be uploaded (phone panel → Fajr
 adhan); if none is uploaded, Fajr uses the regular adhan. Also: per-prayer selection, relative volume, silent during night mode, test

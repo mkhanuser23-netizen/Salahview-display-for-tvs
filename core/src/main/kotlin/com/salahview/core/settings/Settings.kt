@@ -235,6 +235,8 @@ data class NightSettings(
 )
 
 @Serializable
+enum class SpokenVoice { AUTO, URDU, ARABIC, ENGLISH }
+
 enum class AppLanguage(val tag: String) { ENGLISH("en"), ARABIC("ar"), URDU("ur") }
 
 @Serializable
@@ -290,6 +292,10 @@ data class AudioSettings(
     val muteDuringNight: Boolean = true,
     /** Soft chime this many minutes before each iqamah (0 = off). Independent of [enabled]. */
     val iqamahReminderMinutes: Int = 0,
+    /** Say the prayer's name aloud at the adhan time (Android text-to-speech). Independent of [enabled]. */
+    val spokenNames: Boolean = false,
+    /** Which voice to use; AUTO follows the app language. Falls back to English, then silence. */
+    val spokenVoice: SpokenVoice = SpokenVoice.AUTO,
 ) {
     fun playsFor(prayer: Prayer) = when (prayer) {
         Prayer.FAJR -> fajr

@@ -458,4 +458,15 @@
     <string name="kh_auto">تشغيل تلقائي يوم الجمعة</string>
     <string name="kh_auto_time">وقت البدء</string>
     <string name="kh_phone_hint">تلميح: من لوحة الهاتف يمكنك رفع التسجيلات (MP3/M4A) وتسمية الروابط.</string>
+    <string name="sp_section">نطق أسماء الصلوات</string>
+    <string name="sp_enabled">نطق اسم الصلاة</string>
+    <string name="sp_enabled_sub">عند وقت الأذان، مثل: «حان الآن وقت صلاة العصر»</string>
+    <string name="sp_voice">لغة الصوت</string>
+    <string name="sp_voice_auto">مثل لغة التطبيق</string>
+    <string name="sp_test">تجربة الصوت</string>
+    <string name="sp_checking">جارٍ التحقق من الأصوات المتوفرة على هذا التلفاز…</string>
+    <string name="sp_none">لا يوجد صوت لهذه اللغة على هذا التلفاز، لذلك لن يُنطق شيء. يمكنك إضافة أصوات من إعدادات التلفاز (تحويل النص إلى كلام).</string>
+    <string name="sp_fallback_english">لا يوجد صوت للغة المختارة على هذا التلفاز؛ ستُستخدم الإنجليزية.</string>
+    <string name="sp_ok">الصوت جاهز. يُنطق قبل الأذان (إن كان مفعّلًا) ويتبع مفاتيح الصلوات أدناه.</string>
+    <string name="sp_adhan_section">صوت الأذان</string>
 </resources>

@@ -94,6 +94,22 @@ class ScreensScreenshotTest {
         compose.onRoot().captureRoboImage("build/screenshots/65_settings_khutbah_urdu_empty.png")
     }
 
+    @Test fun settings_spokenNames() {
+        val vm = vm()
+        val s = base.copy(audio = base.audio.copy(spokenNames = true))
+        compose.setContent { ThemeScope(s, false) { SettingsScreen(vm, s, {}, {}, com.salahview.tv.ui.settings.Category.AUDIO) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/66_settings_spoken_names.png")
+    }
+
+    @Test fun settings_spokenNamesUrdu() {
+        val vm = vm()
+        val s = base.copy(language = AppLanguage.URDU, audio = base.audio.copy(spokenNames = true))
+        compose.setContent { ThemeScope(s, false) { SettingsScreen(vm, s, {}, {}, com.salahview.tv.ui.settings.Category.AUDIO) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/67_settings_spoken_names_urdu.png")
+    }
+
     @Test fun setup_welcome() {
         val s = SalahSettings()
         compose.setContent { ThemeScope(s, false) { SetupWizard(s, {}, {}) } }

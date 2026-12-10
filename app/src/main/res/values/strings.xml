@@ -483,4 +483,15 @@
     <string name="kh_auto">Play automatically on Friday</string>
     <string name="kh_auto_time">Start time</string>
     <string name="kh_phone_hint">Tip: from the phone panel you can upload recordings (MP3/M4A) and name your links.</string>
+    <string name="sp_section">Spoken prayer names</string>
+    <string name="sp_enabled">Say the prayer name</string>
+    <string name="sp_enabled_sub">At the adhan time, e.g. “It is time for the Asr prayer”</string>
+    <string name="sp_voice">Voice language</string>
+    <string name="sp_voice_auto">Same as the app</string>
+    <string name="sp_test">Test voice</string>
+    <string name="sp_checking">Checking which voices this TV has…</string>
+    <string name="sp_none">This TV has no voice for this language, so nothing will be spoken. You can add voices in the TV\'s settings (Text-to-speech).</string>
+    <string name="sp_fallback_english">No voice for the chosen language on this TV; English will be used.</string>
+    <string name="sp_ok">Voice ready. Plays before the adhan (if the adhan is on) and follows the prayer switches below.</string>
+    <string name="sp_adhan_section">Adhan sound</string>
 </resources>

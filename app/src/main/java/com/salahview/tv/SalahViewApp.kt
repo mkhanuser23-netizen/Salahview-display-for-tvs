@@ -32,6 +32,7 @@ class AppContainer(app: Application) {
     val weather = WeatherService(app, settings.settings, demo.state, appScope)
     val audio = PrayerAudioPlayer(app)
     val khutbah = com.salahview.tv.audio.KhutbahPlayer(app, appScope)
+    val speaker = com.salahview.tv.audio.PrayerSpeaker(app)
     val backgrounds = BackgroundRepository(app)
     val admin = AdminServerController(app, settings, backgrounds, appScope)
     val updates = UpdateManager(app, settings.settings, weather.isOnline, appScope)

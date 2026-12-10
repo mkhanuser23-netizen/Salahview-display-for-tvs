@@ -659,6 +659,28 @@ private fun AudioPage(s: PageScope) {
         if (a.iqamahReminderMinutes == 0) stringResource(R.string.off) else stringResource(R.string.au_reminder_before, minutes(a.iqamahReminderMinutes)),
         { s.update { st -> st.copy(audio = st.audio.copy(iqamahReminderMinutes = steps.lastOrNull { it < st.audio.iqamahReminderMinutes } ?: 0)) } },
         { s.update { st -> st.copy(audio = st.audio.copy(iqamahReminderMinutes = steps.firstOrNull { it > st.audio.iqamahReminderMinutes } ?: 15)) } })
+    SectionTitle(stringResource(R.string.sp_section))
+    ToggleRow("spOn", stringResource(R.string.sp_enabled), a.spokenNames, { v -> s.update { it.copy(audio = it.audio.copy(spokenNames = v)) } },
+        subtitle = stringResource(R.string.sp_enabled_sub))
+    if (a.spokenNames) {
+        androidx.compose.runtime.LaunchedEffect(Unit) { s.vm.speaker.warmUp() }
+        val voices by s.vm.speaker.voices.collectAsState()
+        val voiceT = stringResource(R.string.sp_voice)
+        val names = listOf(stringResource(R.string.sp_voice_auto), "اردو", "العربية", "English")
+        ValueRow("spVoice", voiceT, names[a.spokenVoice.ordinal], {
+            s.open(DialogSpec.Choice(voiceT, names, a.spokenVoice.ordinal) { i -> s.update { it.copy(audio = it.audio.copy(spokenVoice = com.salahview.core.settings.SpokenVoice.entries[i])) } })
+        })
+        ActionRow("spTest", stringResource(R.string.sp_test), { s.vm.testVoice() })
+        val wanted = com.salahview.core.audio.SpokenNames.languages(a.spokenVoice, s.settings.language)
+        val v = voices
+        InfoText(when {
+            v == null -> stringResource(R.string.sp_checking)
+            v.isEmpty() || wanted.none { it in v } -> stringResource(R.string.sp_none)
+            wanted.first() !in v -> stringResource(R.string.sp_fallback_english)
+            else -> stringResource(R.string.sp_ok)
+        })
+    }
+    SectionTitle(stringResource(R.string.sp_adhan_section))
     ToggleRow("auOn", stringResource(R.string.au_enabled), a.enabled, { v -> s.update { it.copy(audio = it.audio.copy(enabled = v)) } })
     val hasCustom = s.vm.audio.hasCustomAudio()
     val srcT = stringResource(R.string.au_source)
