@@ -38,6 +38,7 @@ All screenshots are rendered by the automated test suite from the real app code
 - **English and Arabic** with proper right-to-left layout, Arabic-Indic numerals option.
 - **Qur'an in Madinah (Uthmani) or IndoPak (South Asian) script.**
 - **English, Arabic and Urdu** interface; **separate Fajr adhan**; **in-app updates** for sideloaded installs.
+- **1.7**: **large-text mode** — one switch (also in the menu) for a bigger, simpler screen.
 - **1.6**: **spoken prayer names** — the TV says "It is time for the Asr prayer" in Urdu, Arabic or English
   at the adhan time (uses the TV's voice; silent if none).
 - **1.5**: **khutbah player** — play khutbah recordings or https links/streams/podcasts that you add (phone

@@ -49,6 +49,13 @@ style, animation (full/reduced/off), brightness, overscan margin, numerals (0123
 bilingual names, burn-in protection, the small "how to watch TV" line (English and Urdu), pre-prayer window, prayer-time screen and its duration,
 prayer-in-progress and after-prayer durations, calm display during prayer.
 
+## Large text (1.7)
+One switch: Settings → Display → **Large text**, or simply Menu → **Large text: turn on / turn off**
+(also in the phone panel). The main screen then shows only the clock, the date (weekday, Hijri and
+Gregorian), the next prayer with its time and countdown, and the five prayer times in big cells — no
+verses, weather or extra lines. On Fridays the Jumu'ah cell shows the first Jumu'ah time. The adhan,
+iqamah and prayer-in-progress screens, night mode and backgrounds work as before.
+
 ## Theme & layout
 Settings → **Theme & layout** (or the phone panel → *Theme & layout*). There is no fixed layout:
 - **Ready-made theme** sets everything at once (layout, accent and background):

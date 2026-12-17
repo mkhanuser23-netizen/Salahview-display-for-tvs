@@ -355,6 +355,8 @@ fun themeLabels() = ThemeId.entries.map {
 private fun DisplayPage(s: PageScope) {
     val d = s.settings.display
     val st = s.settings.states
+    ToggleRow("large", stringResource(R.string.di_large), d.largeText, { v -> s.update { it.copy(display = it.display.copy(largeText = v)) } },
+        subtitle = stringResource(R.string.di_large_sub))
     val themeT = stringResource(R.string.di_theme)
     val themes = themeLabels()
     ValueRow("theme", themeT, themes[d.theme.ordinal], { s.open(DialogSpec.Choice(themeT, themes, d.theme.ordinal) { i -> s.update { it.copy(display = it.display.copy(theme = ThemeId.entries[i])) } }) })

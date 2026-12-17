@@ -115,12 +115,15 @@ fun Dashboard(
                 val secondClock = androidx.compose.runtime.remember(second, settings.prayer) {
                     second?.let { com.salahview.core.schedule.SecondCityClock(settings, it) }
                 }
-                TopBar(
-                    s, settings, weather, second = secondClock?.at(s.now),
-                    showWeather = !(night && nightStyle == NightStyle.MINIMAL),
-                    compactClock = mode != Mode.MAIN,
-                )
-                Spacer(Modifier.height(10.dp))
+                val large = settings.display.largeText
+                if (!large || mode != Mode.MAIN) {
+                    TopBar(
+                        s, settings, weather, second = secondClock?.at(s.now),
+                        showWeather = !(night && nightStyle == NightStyle.MINIMAL),
+                        compactClock = mode != Mode.MAIN,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                }
                 AnimatedContent(
                     targetState = mode,
                     transitionSpec = { fadeIn(tween(if (ui.motion) 1200 else 0)) togetherWith fadeOut(tween(if (ui.motion) 800 else 0)) },
@@ -130,16 +133,19 @@ fun Dashboard(
                     when (m) {
                         Mode.PRAYER_TIME -> PrayerTimeScreen(s)
                         Mode.IN_PRAYER -> InPrayerScreen(s)
-                        Mode.MAIN -> MainArea(frame, settings, minimal = night && nightStyle == NightStyle.MINIMAL)
+                        Mode.MAIN -> if (large) LargeTextMain(s, settings, minimal = night && nightStyle == NightStyle.MINIMAL)
+                            else MainArea(frame, settings, minimal = night && nightStyle == NightStyle.MINIMAL)
                     }
                 }
                 val lay = settings.layout
                 val minimal = night && nightStyle == NightStyle.MINIMAL
-                if (mode == Mode.MAIN && !minimal && lay.contentPosition == ContentPosition.BOTTOM) {
+                if (!large && mode == Mode.MAIN && !minimal && lay.contentPosition == ContentPosition.BOTTOM) {
                     BottomContent(frame, settings, Modifier.padding(top = 8.dp))
                 }
-                Spacer(Modifier.height(10.dp))
-                PrayerList(s, lay.prayerListStyle, showIqamah = settings.iqamah.enabled)
+                if (!large || mode != Mode.MAIN) {
+                    Spacer(Modifier.height(10.dp))
+                    PrayerList(s, lay.prayerListStyle, showIqamah = settings.iqamah.enabled)
+                }
             }
         }
         if (brightness < 0.999f) {

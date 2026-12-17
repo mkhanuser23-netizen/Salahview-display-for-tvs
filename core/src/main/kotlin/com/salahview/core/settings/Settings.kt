@@ -210,6 +210,8 @@ data class DisplaySettings(
     /** Show Arabic prayer names alongside English (and vice-versa). */
     val bilingualNames: Boolean = true,
     val burnInProtection: Boolean = true,
+    /** Large-text mode: a bigger, simpler main screen (clock, next prayer, five prayer times only). */
+    val largeText: Boolean = false,
 )
 
 @Serializable

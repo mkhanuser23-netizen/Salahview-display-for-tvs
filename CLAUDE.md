@@ -77,6 +77,10 @@ Android TV prayer-time display (Kotlin, Jetpack Compose). Owner sideloads it on 
   religious text); app `audio/PrayerSpeaker` (lazy TextToSpeech, `voices` flow, media focus, 20 s cap, `then`
   callback runs once so the adhan follows). `MainViewModel.maybePlayAudio` speaks first, then the adhan;
   `testVoice()`. Settings → Audio top section (+ status line). Phone panel fields. Screenshots 66–67.
+- 1.7.0: large-text mode. `DisplaySettings.largeText`; `ui/dashboard/LargeText.kt` (`LargeTextMain`: clock + dates,
+  `NextBox`, `LargeTimes` with Jumu'ah time on Fridays) replaces TopBar/MainArea/PrayerList in `Dashboard` only for
+  Mode.MAIN (prayer-time screens unchanged). Toggle in Settings → Display, menu item in `Root.kt`, phone panel.
+  Screenshots 68–71.
 
 ## Content rules (important)
 - Never invent religious text. Qur'an text comes verbatim from `quran-json` (Uthmani) and
@@ -97,13 +101,13 @@ Backlog (in order):
   Do NOT bundle or hard-code copyrighted broadcasts (e.g. QTV) and never invent URLs — only play what the
   owner adds. Validate https URLs/content types; keep audio focus behaviour like `PrayerAudioPlayer`.
 - [x] Spoken prayer names (1.6.0) (Android TTS, Urdu/Arabic/English if a voice exists; fall back silently).
-- [ ] Large-text mode (one switch; bigger, simpler dashboard).
+- [x] Large-text mode (1.7.0) (one switch; bigger, simpler dashboard).
 - [ ] Family messages from the phone panel shown on the TV (with expiry).
 - [ ] Weekly prayer timetable screen (next 7 days) from the menu.
 - [ ] Tasbih counter screen (OK counts; daily reset).
 
 ## Ideas not done yet
 (Background page edits do not mark the theme Custom; second city is TV-only, not in the phone panel.)
-Large-text mode; touch support for
+Touch support for
 tablets; web version for non-Android TVs; Google Play release (signed key, licences); mosque
 multi-screen mode; Urdu Qur'an translation (needs a licensed source).

@@ -469,4 +469,8 @@
     <string name="sp_fallback_english">لا يوجد صوت للغة المختارة على هذا التلفاز؛ ستُستخدم الإنجليزية.</string>
     <string name="sp_ok">الصوت جاهز. يُنطق قبل الأذان (إن كان مفعّلًا) ويتبع مفاتيح الصلوات أدناه.</string>
     <string name="sp_adhan_section">صوت الأذان</string>
+    <string name="di_large">نص كبير</string>
+    <string name="di_large_sub">شاشة أكبر وأبسط: الساعة والصلاة القادمة وأوقات الصلوات الخمس</string>
+    <string name="menu_large_on">نص كبير: تشغيل</string>
+    <string name="menu_large_off">نص كبير: إيقاف</string>
 </resources>

@@ -163,6 +163,10 @@ private fun DashboardHost(
                 add(MenuItem(stringResource(R.string.menu_watch_tv)) { navigate(Screen.WATCH_TV) })
                 add(MenuItem(stringResource(R.string.menu_settings)) { navigate(Screen.SETTINGS) })
                 add(MenuItem(stringResource(R.string.menu_calendar)) { navigate(Screen.CALENDAR) })
+                val large = settings.display.largeText
+                add(MenuItem(stringResource(if (large) R.string.menu_large_off else R.string.menu_large_on)) {
+                    vm.updateSettings { it.copy(display = it.display.copy(largeText = !large)) }; onMenu(false)
+                })
                 add(MenuItem(stringResource(R.string.menu_qibla)) { navigate(Screen.QIBLA) })
                 if (demoActive) add(MenuItem(stringResource(R.string.menu_exit_demo)) { vm.stopDemo(); onMenu(false) })
                 add(MenuItem(stringResource(R.string.menu_demo)) { navigate(Screen.DEMO) })

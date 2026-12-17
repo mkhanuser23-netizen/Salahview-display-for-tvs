@@ -469,4 +469,8 @@
     <string name="sp_fallback_english">منتخب زبان کی آواز اس ٹی وی میں نہیں؛ انگریزی استعمال ہوگی۔</string>
     <string name="sp_ok">آواز تیار ہے۔ اذان سے پہلے بولے گی (اگر اذان آن ہو) اور نیچے کی نمازوں کے سوئچ کے مطابق چلے گی۔</string>
     <string name="sp_adhan_section">اذان کی آواز</string>
+    <string name="di_large">بڑا متن</string>
+    <string name="di_large_sub">بڑی اور سادہ اسکرین: گھڑی، اگلی نماز اور پانچوں نمازوں کے اوقات</string>
+    <string name="menu_large_on">بڑا متن: آن کریں</string>
+    <string name="menu_large_off">بڑا متن: بند کریں</string>
 </resources>

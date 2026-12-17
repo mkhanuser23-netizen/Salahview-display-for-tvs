@@ -494,4 +494,8 @@
     <string name="sp_fallback_english">No voice for the chosen language on this TV; English will be used.</string>
     <string name="sp_ok">Voice ready. Plays before the adhan (if the adhan is on) and follows the prayer switches below.</string>
     <string name="sp_adhan_section">Adhan sound</string>
+    <string name="di_large">Large text</string>
+    <string name="di_large_sub">A bigger, simpler screen: clock, next prayer and the five prayer times</string>
+    <string name="menu_large_on">Large text: turn on</string>
+    <string name="menu_large_off">Large text: turn off</string>
 </resources>

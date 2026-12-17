@@ -227,4 +227,14 @@ class ScreenshotTest {
     @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
     @Test fun khutbah_error720() = khShot("63_khutbah_error_720p", khSettings(AppLanguage.ENGLISH),
         com.salahview.tv.audio.KhutbahState.Error(khSources[0], com.salahview.tv.audio.KhutbahState.Reason.NO_CONNECTION), 0L)
+
+    // --- 1.7.0: large-text mode ---
+    private fun large(lang: AppLanguage = AppLanguage.ENGLISH) = base.copy(language = lang, display = base.display.copy(largeText = true))
+    @Test fun large_english() = large().let { shot("68_large_text", it, frame(it, LocalDate.of(2026, 12, 17), 14, 2)) }
+    @Test fun large_urdu() = large(AppLanguage.URDU).let { shot("69_large_text_urdu", it, frame(it, LocalDate.of(2026, 12, 17), 14, 2)) }
+    @Test fun large_friday12h() = large().let { s -> s.copy(display = s.display.copy(use24HourClock = false)) }.let {
+        shot("70_large_text_friday_12h", it, frame(it, LocalDate.of(2026, 12, 18), 11, 5))
+    }
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun large_arabic720() = large(AppLanguage.ARABIC).let { shot("71_large_text_arabic_720p", it, frame(it, LocalDate.of(2026, 12, 17), 20, 40)) }
 }
