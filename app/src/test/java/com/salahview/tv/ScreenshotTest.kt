@@ -237,4 +237,26 @@ class ScreenshotTest {
     }
     @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
     @Test fun large_arabic720() = large(AppLanguage.ARABIC).let { shot("71_large_text_arabic_720p", it, frame(it, LocalDate.of(2026, 12, 17), 20, 40)) }
+
+    // --- 1.8.0: family messages ---
+    private fun withMsgs(st: SalahSettings, date: LocalDate, h: Int, m: Int, vararg msgs: Pair<String, String>): SalahSettings {
+        val now = date.atTime(h, m, 18).atZone(zone).toInstant().toEpochMilli()
+        return st.copy(messages = msgs.mapIndexed { i, (from, text) ->
+            com.salahview.core.settings.FamilyMessage("m$i", text, from, now - 60_000L * (i + 1), now + 3_600_000L)
+        })
+    }
+    private val d25 = LocalDate.of(2026, 12, 25)
+    @Test fun message_classic() = withMsgs(base, d25, 16, 42, "Ali" to "Salaam Nani! Coming to see you at 6 pm, insha'Allah.").let {
+        shot("72_family_message", it, frame(it, d25, 16, 42, contentId = "q13-28"))
+    }
+    @Test fun message_largeUrdu() = withMsgs(base.copy(language = AppLanguage.URDU, display = base.display.copy(largeText = true)), d25, 16, 42,
+        "علی" to "السلام علیکم نانی جان! آج شام چھ بجے آ رہے ہیں۔").let {
+        shot("73_family_message_large_urdu", it, frame(it, d25, 16, 42))
+    }
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun message_masjidArabic720() = com.salahview.core.settings.LayoutPresets.apply(
+        withMsgs(base.copy(language = AppLanguage.ARABIC), d25, 16, 42, "سارة" to "سنتصل بك بعد صلاة المغرب", "Ali" to "Second message"),
+        com.salahview.core.settings.LayoutPreset.MASJID_BOARD).let {
+        shot("74_family_message_masjid_arabic_720p", it, frame(it, d25, 16, 42))
+    }
 }

@@ -439,6 +439,16 @@ private fun ExtrasPage(s: PageScope) {
         })
     })
     InfoText(stringResource(R.string.ex_city_hint))
+    SectionTitle(stringResource(R.string.ex_messages))
+    val now = System.currentTimeMillis()
+    val active = com.salahview.core.settings.FamilyMessage.active(s.settings.messages, now)
+    if (active.isEmpty()) InfoText(stringResource(R.string.ex_messages_none))
+    active.forEach { m ->
+        ActionRow("msg-${m.id}", stringResource(R.string.msg_delete, m.text.take(40)), {
+            s.update { st -> st.copy(messages = st.messages.filterNot { it.id == m.id }) }
+        }, subtitle = m.from.ifBlank { null }, danger = true)
+    }
+    InfoText(stringResource(R.string.ex_messages_hint))
 }
 
 @Composable

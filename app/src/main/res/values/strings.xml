@@ -498,4 +498,10 @@
     <string name="di_large_sub">A bigger, simpler screen: clock, next prayer and the five prayer times</string>
     <string name="menu_large_on">Large text: turn on</string>
     <string name="menu_large_off">Large text: turn off</string>
+    <string name="msg_from">From %1$s</string>
+    <string name="menu_clear_messages">Hide family messages</string>
+    <string name="ex_messages">Family messages</string>
+    <string name="ex_messages_none">No messages right now.</string>
+    <string name="msg_delete">Delete: %1$s</string>
+    <string name="ex_messages_hint">Family can send a short message from the phone panel (Family message). It shows on the main screen until the time they choose.</string>
 </resources>

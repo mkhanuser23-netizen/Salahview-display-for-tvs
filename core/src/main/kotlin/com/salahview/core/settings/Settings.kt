@@ -37,6 +37,8 @@ data class SalahSettings(
     val layout: LayoutSettings = LayoutSettings(),
     val extras: ExtrasSettings = ExtrasSettings(),
     val khutbah: KhutbahSettings = KhutbahSettings(),
+    /** Short notes from family, sent from the phone panel; each shows until it expires. */
+    val messages: List<FamilyMessage> = emptyList(),
 ) {
     companion object {
         const val CURRENT_SCHEMA = 1
@@ -235,6 +237,29 @@ data class NightSettings(
     /** Leave night mode this many minutes before Fajr. */
     val wakeBeforeFajrMinutes: Int = 30,
 )
+
+@Serializable
+data class FamilyMessage(
+    val id: String,
+    val text: String,
+    /** Who sent it (optional), e.g. "Ali". */
+    val from: String = "",
+    val createdAtMs: Long = 0,
+    val expiresAtMs: Long = 0,
+) {
+    fun isActive(nowMs: Long) = nowMs < expiresAtMs
+
+    companion object {
+        const val MAX = 5
+        const val MAX_TEXT = 200
+        const val MAX_FROM = 30
+        /** Longest allowed lifetime: one week. */
+        const val MAX_HOURS = 24 * 7
+
+        /** Active messages, newest first. */
+        fun active(list: List<FamilyMessage>, nowMs: Long) = list.filter { it.isActive(nowMs) }.sortedByDescending { it.createdAtMs }
+    }
+}
 
 @Serializable
 enum class SpokenVoice { AUTO, URDU, ARABIC, ENGLISH }

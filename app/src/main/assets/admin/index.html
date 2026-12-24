@@ -44,6 +44,16 @@
 
 <main id="app" class="hidden">
   <section><h2>Today</h2><table class="times" id="today"></table></section>
+  <section>
+    <h2>Family message</h2>
+    <p><small>Send a short note to the TV (up to 200 characters). It appears on the main screen until the time you choose. Up to 5 at once; they take turns.</small></p>
+    <div class="row"><input id="msgText" maxlength="200" placeholder="e.g. Salaam Nani, coming at 6!"></div>
+    <div class="row"><input id="msgFrom" maxlength="30" placeholder="From (your name)">
+      <select id="msgHours"><option value="1">1 hour</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="24" selected>1 day</option><option value="72">3 days</option><option value="168">1 week</option></select>
+      <button class="ghost" id="msgSend" type="button">Send to TV</button></div>
+    <div id="msgList"></div>
+    <p id="msgMsg" class="msg"></p>
+  </section>
   <div id="form"></div>
   <section>
     <h2>Jumu'ah times</h2>
@@ -209,8 +219,33 @@ function buildForm() {
     }
     host.append(sec);
   }
-  renderJumuah(); renderAnns(); renderKhutbah();
+  renderJumuah(); renderAnns(); renderKhutbah(); renderMessages();
 }
+
+function renderMessages() {
+  const host = $("msgList"); host.innerHTML = "";
+  const now = Date.now();
+  const list = (settings.messages || []).filter(m => m.expiresAtMs > now);
+  if (!list.length) host.append(el("p", {}, el("small", { textContent: "No messages on the TV." })));
+  list.forEach(m => {
+    const del = el("button", { className: "ghost", type: "button", textContent: "Delete" });
+    del.onclick = async () => { await api("DELETE", "/api/message?id=" + m.id); await reloadMessages("Deleted."); };
+    const until = new Date(m.expiresAtMs).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" });
+    host.append(el("div", { className: "row" }, el("span", { textContent: (m.from ? m.from + ": " : "") + m.text + "  (until " + until + ")" }), del));
+  });
+}
+async function reloadMessages(text, ok = true) {
+  settings.messages = (await api("GET", "/api/settings")).data.messages || [];
+  renderMessages();
+  if (text) { const e = $("msgMsg"); e.textContent = text; e.className = "msg " + (ok ? "ok" : "err"); }
+}
+$("msgSend").onclick = async () => {
+  const text = $("msgText").value.trim();
+  if (!text) return;
+  const r = await api("POST", "/api/message", { text, from: $("msgFrom").value.trim(), hours: parseInt($("msgHours").value, 10) });
+  if (r.status === 200) { $("msgText").value = ""; await reloadMessages("Sent. It is on the TV now."); }
+  else await reloadMessages(r.data.error || "Could not send.", false);
+};
 
 function renderKhutbah() {
   const k = settings.khutbah; const host = $("khList"); host.innerHTML = "";

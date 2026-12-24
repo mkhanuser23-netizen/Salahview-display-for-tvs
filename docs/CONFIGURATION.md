@@ -49,6 +49,14 @@ style, animation (full/reduced/off), brightness, overscan margin, numerals (0123
 bilingual names, burn-in protection, the small "how to watch TV" line (English and Urdu), pre-prayer window, prayer-time screen and its duration,
 prayer-in-progress and after-prayer durations, calm display during prayer.
 
+## Family messages (1.8)
+Phone panel → **Family message**: type a short note (up to 200 characters), your name, and how long it should
+stay (1 hour … 1 week), then **Send to TV**. It appears straight away as a gold band on the main screen
+("From Ali · …"), also in large-text mode; up to 5 messages take turns every 12 seconds. It is hidden on the
+adhan/prayer screens and in night mode's minimal/dark styles, and disappears on its own when it expires.
+Remove one from the phone panel (Delete), from Settings → Extras → Family messages, or press OK on the remote
+and choose **Hide family messages** in the menu.
+
 ## Large text (1.7)
 One switch: Settings → Display → **Large text**, or simply Menu → **Large text: turn on / turn off**
 (also in the phone panel). The main screen then shows only the clock, the date (weekday, Hijri and
@@ -153,7 +161,7 @@ first-time setup again, reset all settings.
 
 The panel edits location, prayer method and offsets, iqamah, Jumu'ah, Ramadan/Eid, display,
 night mode, content, announcements, audio (including uploading an adhan file), khutbah sources
-(links and uploaded recordings) and weather.
+(links and uploaded recordings), family messages and weather.
 It cannot change the kiosk PIN or the panel itself. The service is also advertised via
 DNS-SD as "SalahView" (`_http._tcp`); a plain `salahview.local` host name is **not**
 guaranteed to resolve on every phone/router, so the TV always shows its IP address.

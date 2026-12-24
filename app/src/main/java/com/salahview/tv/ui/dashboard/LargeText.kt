@@ -40,27 +40,29 @@ import com.salahview.tv.ui.theme.LocalUi
 internal fun LargeTextMain(s: DisplayState, settings: SalahSettings, minimal: Boolean) {
     val p = LocalPalette.current
     val ui = LocalUi.current
+    val msg = !minimal && currentFamilyMessage(settings.messages, s.now.toEpochMilli()) != null
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                BigClock(s.localNow, settings.display.clockStyle, showSeconds = false, size = 150.sp)
+                BigClock(s.localNow, settings.display.clockStyle, showSeconds = false, size = if (msg) 118.sp else 150.sp)
                 Spacer(Modifier.height(6.dp))
                 T(Labels.weekday(s.localNow.toLocalDate(), ui) + "  ·  " + Labels.hijri(s.hijri, ui), size = 28.sp, color = p.text, maxLines = 1)
                 Spacer(Modifier.height(4.dp))
                 T(Labels.gregorian(s.localNow.toLocalDate(), ui), size = 22.sp, color = p.textDim, maxLines = 1)
             }
             Spacer(Modifier.width(24.dp))
-            NextBox(s, Modifier.width(380.dp))
+            NextBox(s, Modifier.width(380.dp), compact = msg)
         }
         if (!minimal) {
-            Spacer(Modifier.height(14.dp))
+            FamilyMessageBand(settings.messages, s.now.toEpochMilli(), large = true, modifier = Modifier.padding(top = 10.dp))
+            Spacer(Modifier.height(if (msg) 10.dp else 14.dp))
             LargeTimes(s)
         }
     }
 }
 
 @Composable
-private fun NextBox(s: DisplayState, modifier: Modifier) {
+private fun NextBox(s: DisplayState, modifier: Modifier, compact: Boolean) {
     val p = LocalPalette.current
     val ui = LocalUi.current
     val t = s.target
@@ -68,14 +70,14 @@ private fun NextBox(s: DisplayState, modifier: Modifier) {
     val name = if (t.kind == TargetKind.SUNRISE) stringResource(R.string.prayer_sunrise) else Labels.prayer(t.prayer, t.kind == TargetKind.JUMUAH)
     Column(
         modifier.background(p.surface, RoundedCornerShape(22.dp)).border(2.dp, p.gold.copy(alpha = 0.7f), RoundedCornerShape(22.dp))
-            .padding(horizontal = 20.dp, vertical = 18.dp),
+            .padding(horizontal = 20.dp, vertical = if (compact) 10.dp else 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         T(header, size = 24.sp, color = p.gold, maxLines = 1)
-        T(name, size = 56.sp, color = p.text, maxLines = 1, align = TextAlign.Center)
-        T(Labels.time(t.time, s.today.zone, ui), size = 36.sp, color = p.textDim, family = ui.numberFont, features = "tnum", maxLines = 1)
-        Spacer(Modifier.height(6.dp))
-        T(Formats.countdown(s.remaining, ui.numerals), size = 52.sp, color = p.gold, family = ui.numberFont, features = "tnum",
+        T(name, size = if (compact) 44.sp else 56.sp, color = p.text, maxLines = 1, align = TextAlign.Center)
+        T(Labels.time(t.time, s.today.zone, ui), size = if (compact) 30.sp else 36.sp, color = p.textDim, family = ui.numberFont, features = "tnum", maxLines = 1)
+        Spacer(Modifier.height(if (compact) 2.dp else 6.dp))
+        T(Formats.countdown(s.remaining, ui.numerals), size = if (compact) 42.sp else 52.sp, color = p.gold, family = ui.numberFont, features = "tnum",
             weight = FontWeight.Light, maxLines = 1)
     }
 }

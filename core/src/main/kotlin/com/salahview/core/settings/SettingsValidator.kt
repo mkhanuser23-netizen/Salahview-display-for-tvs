@@ -196,6 +196,12 @@ object SettingsValidator {
         }
         return s.copy(
             khutbah = kh,
+            messages = s.messages
+                .filter { Regex("^m[0-9a-z]{1,16}$").matches(it.id) && it.text.isNotBlank() }
+                .distinctBy { it.id }
+                .map { it.copy(text = it.text.trim().take(FamilyMessage.MAX_TEXT), from = it.from.trim().take(FamilyMessage.MAX_FROM)) }
+                .sortedByDescending { it.createdAtMs }
+                .take(FamilyMessage.MAX),
             schemaVersion = SalahSettings.CURRENT_SCHEMA,
             location = loc, prayer = pr, iqamah = iq, jumuah = ju, ramadan = ra, eid = eid, states = st,
             display = di, night = ni, content = co, audio = au, background = bg, weather = we, kiosk = ki, remoteAdmin = rem,

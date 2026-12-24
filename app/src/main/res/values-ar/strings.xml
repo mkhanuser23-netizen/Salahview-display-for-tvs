@@ -473,4 +473,10 @@
     <string name="di_large_sub">شاشة أكبر وأبسط: الساعة والصلاة القادمة وأوقات الصلوات الخمس</string>
     <string name="menu_large_on">نص كبير: تشغيل</string>
     <string name="menu_large_off">نص كبير: إيقاف</string>
+    <string name="msg_from">من %1$s</string>
+    <string name="menu_clear_messages">إخفاء رسائل العائلة</string>
+    <string name="ex_messages">رسائل العائلة</string>
+    <string name="ex_messages_none">لا توجد رسائل الآن.</string>
+    <string name="msg_delete">حذف: %1$s</string>
+    <string name="ex_messages_hint">يمكن للعائلة إرسال رسالة قصيرة من لوحة الهاتف (رسالة عائلية). تظهر على الشاشة الرئيسية حتى الوقت الذي يختارونه.</string>
 </resources>

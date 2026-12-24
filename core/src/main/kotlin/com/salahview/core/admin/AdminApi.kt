@@ -1,6 +1,7 @@
 package com.salahview.core.admin
 
 import com.salahview.core.security.Pin
+import com.salahview.core.settings.FamilyMessage
 import com.salahview.core.settings.SalahSettings
 import com.salahview.core.settings.SettingsCodec
 import com.salahview.core.settings.SettingsValidator
@@ -89,6 +90,13 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
             if (!id.matches(Regex("^bg[0-9]{1,2}$"))) HttpResponse.json(400, """{"error":"bad id"}""")
             else { backend.deleteBackground(id); HttpResponse.json(200, """{"ok":true}""") }
         }
+        "POST /api/message" -> postMessage(req)
+        "DELETE /api/message" -> {
+            val id = req.query.split('&').firstOrNull { it.startsWith("id=") }?.substringAfter('=').orEmpty()
+            val cur = backend.currentSettings()
+            if (cur.messages.none { it.id == id }) HttpResponse.json(404, """{"error":"no such message"}""")
+            else { backend.applySettings(cur.copy(messages = cur.messages.filterNot { it.id == id })); HttpResponse.json(200, """{"ok":true}""") }
+        }
         "POST /api/logout" -> { tokens.remove(bearer(req)); HttpResponse.json(200, """{"ok":true}""") }
         else -> HttpResponse.json(404, """{"error":"not found"}""")
     }
@@ -134,6 +142,25 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
         return SettingsCodec.encode(safe)
     }
 
+    /** {"text": "...", "from": "Ali", "hours": 3} — shows on the TV for that many hours (max one week). */
+    private fun postMessage(req: HttpRequest): HttpResponse {
+        val o = try { json.parseToJsonElement(req.bodyText()) as? JsonObject } catch (_: Exception) { null }
+            ?: return HttpResponse.json(400, """{"error":"invalid JSON"}""")
+        val text = o["text"]?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
+        if (text.isEmpty()) return HttpResponse.json(422, """{"error":"message is empty"}""")
+        if (text.length > FamilyMessage.MAX_TEXT) return HttpResponse.json(422, """{"error":"message is longer than ${FamilyMessage.MAX_TEXT} characters"}""")
+        val from = o["from"]?.jsonPrimitive?.contentOrNull?.trim().orEmpty().take(FamilyMessage.MAX_FROM)
+        val hours = o["hours"]?.jsonPrimitive?.contentOrNull?.toIntOrNull()?.coerceIn(1, FamilyMessage.MAX_HOURS) ?: 24
+        val now = backend.nowMillis()
+        val cur = backend.currentSettings()
+        val id = "m" + java.lang.Long.toString(now, 36)
+        val msg = FamilyMessage(id, text, from, now, now + hours * 3_600_000L)
+        // Drop expired ones; keep the newest MAX.
+        val list = (listOf(msg) + cur.messages.filter { it.isActive(now) && it.id != id }).take(FamilyMessage.MAX)
+        backend.applySettings(SettingsValidator.sanitize(cur.copy(messages = list)))
+        return HttpResponse.json(200, buildJsonObject { put("ok", true); put("id", id); put("expiresAtMs", msg.expiresAtMs) }.toString())
+    }
+
     private fun putSettings(req: HttpRequest): HttpResponse {
         val incoming = try {
             SettingsCodec.json.decodeFromString(SalahSettings.serializer(), req.bodyText())
@@ -146,6 +173,8 @@ class AdminApi(private val backend: AdminBackend, private val pairingCode: () ->
             setupCompleted = current.setupCompleted,
             kiosk = current.kiosk,
             remoteAdmin = current.remoteAdmin,
+            // Family messages are managed only through /api/message, so a stale page can't undo a send/delete.
+            messages = current.messages,
             weather = incoming.weather.copy(
                 apiKey = if (incoming.weather.apiKey == API_KEY_PLACEHOLDER) current.weather.apiKey else incoming.weather.apiKey,
             ),

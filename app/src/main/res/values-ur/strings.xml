@@ -473,4 +473,10 @@
     <string name="di_large_sub">بڑی اور سادہ اسکرین: گھڑی، اگلی نماز اور پانچوں نمازوں کے اوقات</string>
     <string name="menu_large_on">بڑا متن: آن کریں</string>
     <string name="menu_large_off">بڑا متن: بند کریں</string>
+    <string name="msg_from">%1$s کی طرف سے</string>
+    <string name="menu_clear_messages">خاندان کے پیغامات ہٹائیں</string>
+    <string name="ex_messages">خاندان کے پیغامات</string>
+    <string name="ex_messages_none">ابھی کوئی پیغام نہیں۔</string>
+    <string name="msg_delete">حذف کریں: %1$s</string>
+    <string name="ex_messages_hint">گھر والے فون پینل (خاندانی پیغام) سے مختصر پیغام بھیج سکتے ہیں۔ یہ ان کے چنے ہوئے وقت تک مرکزی اسکرین پر رہتا ہے۔</string>
 </resources>

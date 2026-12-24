@@ -179,4 +179,25 @@ class AdminApiTest {
         assertTrue(settings.khutbah.sources.isEmpty())
         assertEquals(401, call("POST", "/api/khutbah", type = "audio/mpeg", bytes = mp3).first)
     }
+
+    @Test
+    fun familyMessagesSendExpireAndSurviveStalePut() {
+        val t = pair()
+        val (code, body) = call("POST", "/api/message", """{"text":"  Salaam Nani, coming at 6!  ","from":"Ali","hours":3}""", token = t)
+        assertEquals(200, code)
+        val m = settings.messages.single()
+        assertEquals("Salaam Nani, coming at 6!", m.text)
+        assertEquals("Ali", m.from)
+        assertEquals(3 * 3_600_000L, m.expiresAtMs - m.createdAtMs)
+        assertTrue(body.contains(m.id))
+        assertEquals(422, call("POST", "/api/message", """{"text":"   "}""", token = t).first)
+        assertEquals(422, call("POST", "/api/message", """{"text":"${"x".repeat(201)}"}""", token = t).first)
+        // A PUT from a page loaded before the message was sent must not delete it.
+        val stale = SettingsCodec.encode(settings.copy(messages = emptyList()))
+        assertEquals(200, call("PUT", "/api/settings", stale, token = t).first)
+        assertEquals(1, settings.messages.size)
+        assertEquals(404, call("DELETE", "/api/message?id=nope", token = t).first)
+        assertEquals(200, call("DELETE", "/api/message?id=${m.id}", token = t).first)
+        assertTrue(settings.messages.isEmpty())
+    }
 }

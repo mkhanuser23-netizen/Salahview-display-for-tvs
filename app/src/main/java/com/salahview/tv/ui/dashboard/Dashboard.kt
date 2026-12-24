@@ -142,6 +142,9 @@ fun Dashboard(
                 if (!large && mode == Mode.MAIN && !minimal && lay.contentPosition == ContentPosition.BOTTOM) {
                     BottomContent(frame, settings, Modifier.padding(top = 8.dp))
                 }
+                if (!large && mode == Mode.MAIN && !minimal) {
+                    FamilyMessageBand(settings.messages, s.now.toEpochMilli(), large = false, modifier = Modifier.padding(top = 8.dp))
+                }
                 if (!large || mode != Mode.MAIN) {
                     Spacer(Modifier.height(10.dp))
                     PrayerList(s, lay.prayerListStyle, showIqamah = settings.iqamah.enabled)

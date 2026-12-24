@@ -81,6 +81,12 @@ Android TV prayer-time display (Kotlin, Jetpack Compose). Owner sideloads it on 
   `NextBox`, `LargeTimes` with Jumu'ah time on Fridays) replaces TopBar/MainArea/PrayerList in `Dashboard` only for
   Mode.MAIN (prayer-time screens unchanged). Toggle in Settings → Display, menu item in `Root.kt`, phone panel.
   Screenshots 68–71.
+- 1.8.0: family messages. `SalahSettings.messages: List<FamilyMessage>` (id m…, text ≤200, from ≤30, created/expires
+  epoch ms, max 5; `FamilyMessage.active`), sanitized in `SettingsValidator`. Admin `POST /api/message`
+  {text, from, hours≤168} / `DELETE /api/message?id=`; PUT /api/settings keeps the TV's messages (stale pages can't
+  undo). TV: `ui/dashboard/FamilyMessageBand.kt` (rotates every 12 s) above the prayer list and in `LargeTextMain`
+  (which shrinks clock/NextBox while a message shows); menu "Hide family messages"; Settings → Extras list with
+  delete. Phone panel "Family message" section. Screenshots 72–74.
 
 ## Content rules (important)
 - Never invent religious text. Qur'an text comes verbatim from `quran-json` (Uthmani) and
@@ -102,7 +108,7 @@ Backlog (in order):
   owner adds. Validate https URLs/content types; keep audio focus behaviour like `PrayerAudioPlayer`.
 - [x] Spoken prayer names (1.6.0) (Android TTS, Urdu/Arabic/English if a voice exists; fall back silently).
 - [x] Large-text mode (1.7.0) (one switch; bigger, simpler dashboard).
-- [ ] Family messages from the phone panel shown on the TV (with expiry).
+- [x] Family messages (1.8.0) from the phone panel shown on the TV (with expiry).
 - [ ] Weekly prayer timetable screen (next 7 days) from the menu.
 - [ ] Tasbih counter screen (OK counts; daily reset).
 

@@ -163,6 +163,11 @@ private fun DashboardHost(
                 add(MenuItem(stringResource(R.string.menu_watch_tv)) { navigate(Screen.WATCH_TV) })
                 add(MenuItem(stringResource(R.string.menu_settings)) { navigate(Screen.SETTINGS) })
                 add(MenuItem(stringResource(R.string.menu_calendar)) { navigate(Screen.CALENDAR) })
+                if (frame?.let { com.salahview.core.settings.FamilyMessage.active(settings.messages, it.state.now.toEpochMilli()).isNotEmpty() } == true) {
+                    add(MenuItem(stringResource(R.string.menu_clear_messages)) {
+                        vm.updateSettings { it.copy(messages = emptyList()) }; onMenu(false)
+                    })
+                }
                 val large = settings.display.largeText
                 add(MenuItem(stringResource(if (large) R.string.menu_large_off else R.string.menu_large_on)) {
                     vm.updateSettings { it.copy(display = it.display.copy(largeText = !large)) }; onMenu(false)
