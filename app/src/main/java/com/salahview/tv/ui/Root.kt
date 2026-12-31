@@ -47,7 +47,7 @@ import com.salahview.tv.ui.theme.Palette
 import com.salahview.tv.ui.theme.TvCanvas
 import com.salahview.tv.ui.theme.UiPrefs
 
-enum class Screen { DASHBOARD, SETTINGS, QIBLA, DEMO, WATCH_TV, CALENDAR }
+enum class Screen { DASHBOARD, SETTINGS, QIBLA, DEMO, WATCH_TV, CALENDAR, WEEK }
 
 /** Konami-style owner recovery sequence on the dashboard (documented in the setup guide). */
 private val RECOVERY = listOf(Key.DirectionUp, Key.DirectionUp, Key.DirectionDown, Key.DirectionDown,
@@ -77,6 +77,7 @@ fun SalahViewRoot(vm: MainViewModel, onExit: () -> Unit) {
             Screen.SETTINGS -> SettingsScreen(vm, settings, onClose = { screen = Screen.DASHBOARD }, onRerunSetup = { rerunSetup = true })
             Screen.QIBLA -> QiblaScreen(effective) { screen = Screen.DASHBOARD }
             Screen.CALENDAR -> com.salahview.tv.ui.calendar.CalendarScreen(effective, frame?.state?.today?.date ?: java.time.LocalDate.now()) { screen = Screen.DASHBOARD }
+            Screen.WEEK -> com.salahview.tv.ui.week.WeekScreen(effective, frame?.state?.today?.date ?: java.time.LocalDate.now()) { screen = Screen.DASHBOARD }
             Screen.WATCH_TV -> WatchTvScreen { screen = Screen.DASHBOARD }
             Screen.DEMO -> DemoScreen(onPick = { vm.startDemo(it); screen = Screen.DASHBOARD }, onBack = { screen = Screen.DASHBOARD })
             Screen.DASHBOARD -> DashboardHost(
@@ -163,6 +164,7 @@ private fun DashboardHost(
                 add(MenuItem(stringResource(R.string.menu_watch_tv)) { navigate(Screen.WATCH_TV) })
                 add(MenuItem(stringResource(R.string.menu_settings)) { navigate(Screen.SETTINGS) })
                 add(MenuItem(stringResource(R.string.menu_calendar)) { navigate(Screen.CALENDAR) })
+                add(MenuItem(stringResource(R.string.menu_week)) { navigate(Screen.WEEK) })
                 if (frame?.let { com.salahview.core.settings.FamilyMessage.active(settings.messages, it.state.now.toEpochMilli()).isNotEmpty() } == true) {
                     add(MenuItem(stringResource(R.string.menu_clear_messages)) {
                         vm.updateSettings { it.copy(messages = emptyList()) }; onMenu(false)

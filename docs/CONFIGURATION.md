@@ -49,6 +49,11 @@ style, animation (full/reduced/off), brightness, overscan margin, numerals (0123
 bilingual names, burn-in protection, the small "how to watch TV" line (English and Urdu), pre-prayer window, prayer-time screen and its duration,
 prayer-in-progress and after-prayer durations, calm display during prayer.
 
+## Next 7 days (1.9)
+Press OK on the remote → **Prayer times: next 7 days**. One row per day (today in gold) with Fajr, sunrise,
+Dhuhr, Asr, Maghrib and Isha; on Fridays the Dhuhr column shows the first Jumu'ah time. LEFT / RIGHT shows
+the following weeks (up to 4 ahead), BACK closes. Times use the same settings as the main screen.
+
 ## Family messages (1.8)
 Phone panel → **Family message**: type a short note (up to 200 characters), your name, and how long it should
 stay (1 hour … 1 week), then **Send to TV**. It appears straight away as a gold band on the main screen

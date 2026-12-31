@@ -479,4 +479,7 @@
     <string name="ex_messages_none">لا توجد رسائل الآن.</string>
     <string name="msg_delete">حذف: %1$s</string>
     <string name="ex_messages_hint">يمكن للعائلة إرسال رسالة قصيرة من لوحة الهاتف (رسالة عائلية). تظهر على الشاشة الرئيسية حتى الوقت الذي يختارونه.</string>
+    <string name="menu_week">مواقيت الصلاة: الأيام السبعة القادمة</string>
+    <string name="week_title">الأيام السبعة القادمة</string>
+    <string name="week_hint">يسار / يمين: تغيير الأسبوع · رجوع: إغلاق</string>
 </resources>

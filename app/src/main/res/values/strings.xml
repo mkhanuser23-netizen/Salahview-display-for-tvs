@@ -504,4 +504,7 @@
     <string name="ex_messages_none">No messages right now.</string>
     <string name="msg_delete">Delete: %1$s</string>
     <string name="ex_messages_hint">Family can send a short message from the phone panel (Family message). It shows on the main screen until the time they choose.</string>
+    <string name="menu_week">Prayer times: next 7 days</string>
+    <string name="week_title">Next 7 days</string>
+    <string name="week_hint">LEFT / RIGHT: change week · BACK: close</string>
 </resources>

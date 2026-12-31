@@ -68,6 +68,27 @@ class ScreensScreenshotTest {
         compose.onRoot().captureRoboImage("build/screenshots/59_calendar_urdu.png")
     }
 
+    @Test fun week() {
+        compose.setContent { ThemeScope(base, false) { com.salahview.tv.ui.week.WeekScreen(base, java.time.LocalDate.of(2026, 12, 3)) {} } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/75_week.png")
+    }
+
+    @Test fun weekUrdu() {
+        val s = base.copy(language = AppLanguage.URDU)
+        compose.setContent { ThemeScope(s, false) { com.salahview.tv.ui.week.WeekScreen(s, java.time.LocalDate.of(2026, 12, 3)) {} } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/76_week_urdu.png")
+    }
+
+    @Config(qualifiers = "w960dp-h540dp-land-tvdpi")
+    @Test fun weekArabic720() {
+        val s = base.copy(language = AppLanguage.ARABIC)
+        compose.setContent { ThemeScope(s, false) { com.salahview.tv.ui.week.WeekScreen(s, java.time.LocalDate.of(2026, 12, 3)) {} } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/screenshots/77_week_arabic_720p.png")
+    }
+
     @Test fun settings_extras() {
         val vm = vm()
         compose.setContent { ThemeScope(base, false) { SettingsScreen(vm, base, {}, {}, com.salahview.tv.ui.settings.Category.EXTRAS) } }

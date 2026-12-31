@@ -479,4 +479,7 @@
     <string name="ex_messages_none">ابھی کوئی پیغام نہیں۔</string>
     <string name="msg_delete">حذف کریں: %1$s</string>
     <string name="ex_messages_hint">گھر والے فون پینل (خاندانی پیغام) سے مختصر پیغام بھیج سکتے ہیں۔ یہ ان کے چنے ہوئے وقت تک مرکزی اسکرین پر رہتا ہے۔</string>
+    <string name="menu_week">نماز کے اوقات: اگلے 7 دن</string>
+    <string name="week_title">اگلے 7 دن</string>
+    <string name="week_hint">بائیں / دائیں: ہفتہ بدلیں · واپس: بند کریں</string>
 </resources>

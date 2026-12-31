@@ -87,6 +87,9 @@ Android TV prayer-time display (Kotlin, Jetpack Compose). Owner sideloads it on 
   undo). TV: `ui/dashboard/FamilyMessageBand.kt` (rotates every 12 s) above the prayer list and in `LargeTextMain`
   (which shrinks clock/NextBox while a message shows); menu "Hide family messages"; Settings → Extras list with
   delete. Phone panel "Family message" section. Screenshots 72–74.
+- 1.9.0: next 7 days. `ui/week/WeekScreen` (Root `Screen.WEEK`, menu item after Islamic calendar): builds its own
+  `ScheduleEngine(effective)` for 7 days, today highlighted, Friday Dhuhr cell = first Jumu'ah time; LEFT/RIGHT page
+  weeks (0..4, mirrored in RTL). Screenshots 75–77.
 
 ## Content rules (important)
 - Never invent religious text. Qur'an text comes verbatim from `quran-json` (Uthmani) and
@@ -109,7 +112,7 @@ Backlog (in order):
 - [x] Spoken prayer names (1.6.0) (Android TTS, Urdu/Arabic/English if a voice exists; fall back silently).
 - [x] Large-text mode (1.7.0) (one switch; bigger, simpler dashboard).
 - [x] Family messages (1.8.0) from the phone panel shown on the TV (with expiry).
-- [ ] Weekly prayer timetable screen (next 7 days) from the menu.
+- [x] Weekly prayer timetable screen (1.9.0) (next 7 days) from the menu.
 - [ ] Tasbih counter screen (OK counts; daily reset).
 
 ## Ideas not done yet
